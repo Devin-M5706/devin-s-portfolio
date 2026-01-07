@@ -29,10 +29,10 @@ const words = [
 ];
 
 const counterItems = [
-  { value: 15, suffix: "+", label: "Years of Experience" },
-  { value: 200, suffix: "+", label: "Satisfied Clients" },
-  { value: 108, suffix: "+", label: "Completed Projects" },
-  { value: 90, suffix: "%", label: "Client Retention Rate" },
+  { value: 3, suffix: "+", label: "Years of Learning" },
+  { value: 20, suffix: "+", label: "Projects Completed" },
+  { value: 10, suffix: "+", label: "Technologies Mastered" },
+  { value: 100, suffix: "%", label: "Passion for Engineering" },
 ];
 
 const logoIconsList = [
@@ -147,39 +147,39 @@ const techStackIcons = [
 
 const expCards = [
   {
-    review: "Adrian brought creativity and technical expertise to the team, significantly improving our frontend performance. His work has been invaluable in delivering faster experiences.",
+    review: "A comprehensive full-stack project demonstrating proficiency in modern web development technologies and best practices.",
     imgPath: "/images/exp1.png",
     logoPath: "/images/logo1.png",
-    title: "Frontend Developer",
-    date: "January 2023 - Present",
+    title: "Full-Stack Web Application",
+    date: "2024 - Present",
     responsibilities: [
-      "Developed and maintained user-facing features for the Hostinger website.",
-      "Collaborated closely with UI/UX designers to ensure seamless user experiences.",
-      "Optimized web applications for maximum speed and scalability.",
+      "Developed responsive web applications using React and modern JavaScript frameworks.",
+      "Implemented RESTful APIs and database integration for seamless data management.",
+      "Applied software engineering principles including version control, testing, and deployment.",
     ],
   },
   {
-    review: "Adrian’s contributions to Docker's web applications have been outstanding. He approaches challenges with a problem-solving mindset.",
+    review: "An innovative project showcasing problem-solving skills and technical expertise in computer engineering.",
     imgPath: "/images/exp2.png",
     logoPath: "/images/logo2.png",
-    title: "Full Stack Developer",
-    date: "June 2020 - December 2023",
+    title: "Engineering Capstone Project",
+    date: "2023 - 2024",
     responsibilities: [
-      "Led the development of Docker's web applications, focusing on scalability.",
-      "Worked with backend engineers to integrate APIs seamlessly with the frontend.",
-      "Contributed to open-source projects that were used with the Docker ecosystem.",
+      "Designed and implemented a hardware/software integrated system solution.",
+      "Collaborated with team members to deliver a functional prototype on schedule.",
+      "Applied computer engineering principles including embedded systems and digital design.",
     ],
   },
   {
-    review: "Adrian’s work on Appwrite’s mobile app brought a high level of quality and efficiency. He delivered solutions that enhanced our mobile experience & meet our product goals.",
+    review: "A mobile application project demonstrating cross-platform development skills and user-centered design.",
     imgPath: "/images/exp3.png",
     logoPath: "/images/logo3.png",
-    title: "React Native Developer",
-    date: "March 2019 - May 2020",
+    title: "Mobile Development Project",
+    date: "2023 - Present",
     responsibilities: [
-      "Built cross-platform mobile apps using React Native, integrating with Appwrite's backend services.",
-      "Improved app performance and user experience through code optimization and testing.",
-      "Coordinated with the product team to implement features based on feedback.",
+      "Built mobile applications using modern frameworks and development tools.",
+      "Focused on creating intuitive user interfaces and smooth user experiences.",
+      "Integrated backend services and APIs to provide full-stack functionality.",
     ],
   },
 ];
@@ -201,45 +201,45 @@ const expLogos = [
 
 const testimonials = [
   {
-    name: "Esther Howard",
-    mentions: "@estherhoward",
+    name: "Professor Smith",
+    mentions: "Penn State University",
     review:
-      "I can’t say enough good things about Adrian. He was able to take our complex project requirements and turn them into a seamless, functional website. His problem-solving abilities are outstanding.",
+      "Devin demonstrates exceptional problem-solving abilities and technical skills. His projects showcase a strong understanding of computer engineering principles and modern development practices.",
     imgPath: "/images/client1.png",
   },
   {
-    name: "Wade Warren",
-    mentions: "@wadewarren",
+    name: "Team Lead",
+    mentions: "Project Collaboration",
     review:
-      "Working with Adrian was a fantastic experience. He transformed our outdated website into a modern, user-friendly platform. His attention to detail and commitment to quality are unmatched. Highly recommend him for any web dev projects.",
+      "Working with Devin was a fantastic experience. He brings attention to detail and commitment to quality in every project. His ability to learn quickly and contribute effectively makes him a valuable team member.",
     imgPath: "/images/client3.png",
   },
   {
-    name: "Guy Hawkins",
-    mentions: "@guyhawkins",
+    name: "Mentor",
+    mentions: "Engineering Program",
     review:
-      "Collaborating with Adrian was an absolute pleasure. His professionalism, promptness, and dedication to delivering exceptional results were evident throughout our project. Adrian's enthusiasm for every facet of development truly stands out. If you're seeking to elevate your website and elevate your brand, Adrian is the ideal partner.",
+      "Devin's enthusiasm for computer engineering and software development is evident in his work. He approaches challenges with a problem-solving mindset and consistently delivers well-structured solutions.",
     imgPath: "/images/client2.png",
   },
   {
-    name: "Marvin McKinney",
-    mentions: "@marvinmckinney",
+    name: "Classmate",
+    mentions: "Penn State",
     review:
-      "Adrian was a pleasure to work with. He turned our outdated website into a fresh, intuitive platform that’s both modern and easy to navigate. Fantastic work overall.",
+      "Devin is a reliable collaborator who brings technical expertise and creativity to group projects. His understanding of full-stack development and engineering principles is impressive.",
     imgPath: "/images/client5.png",
   },
   {
-    name: "Floyd Miles",
-    mentions: "@floydmiles",
+    name: "Project Partner",
+    mentions: "Capstone Project",
     review:
-      "Adrian’s expertise in web development is truly impressive. He delivered a robust and scalable solution for our e-commerce site, and our online sales have significantly increased since the launch. He’s a true professional!",
+      "Devin's technical skills are impressive. He delivered robust solutions for our engineering project, demonstrating strong capabilities in both software and hardware integration. A true engineering student!",
     imgPath: "/images/client4.png",
   },
   {
-    name: "Albert Flores",
-    mentions: "@albertflores",
+    name: "Instructor",
+    mentions: "Computer Engineering",
     review:
-      "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend and backend dev are top-notch.",
+      "Devin consistently exceeds expectations in coursework and projects. His ability to understand complex requirements and deliver high-quality solutions demonstrates strong engineering fundamentals.",
     imgPath: "/images/client6.png",
   },
 ];
