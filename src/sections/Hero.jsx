@@ -4,7 +4,6 @@ import gsap from "gsap";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
-import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const STARS = Array.from({ length: 75 }, (_, i) => ({
   id: i,
@@ -122,10 +121,60 @@ const Hero = () => {
           </div>
         </header>
 
-        {/* RIGHT: 3D Model or Visual */}
+        {/* RIGHT: Frieren key visual */}
         <figure>
-          <div className="hero-3d-layout">
-            <HeroExperience />
+          <div className="hero-3d-layout" style={{ overflow: "hidden" }}>
+            {/* Gradient blend — left edge fades into the dark background */}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background:
+                  "linear-gradient(90deg, var(--frieren-deep) 0%, rgba(6,10,20,0.55) 30%, rgba(6,10,20,0.1) 60%, transparent 100%)",
+                zIndex: 2,
+                pointerEvents: "none",
+              }}
+            />
+            {/* Bottom fade */}
+            <div
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: "35%",
+                background:
+                  "linear-gradient(to top, var(--frieren-deep) 0%, transparent 100%)",
+                zIndex: 2,
+                pointerEvents: "none",
+              }}
+            />
+            {/* Top fade */}
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                height: "15%",
+                background:
+                  "linear-gradient(to bottom, var(--frieren-deep) 0%, transparent 100%)",
+                zIndex: 2,
+                pointerEvents: "none",
+              }}
+            />
+            <img
+              src="/images/frieren/frieren-s2-visual.png"
+              alt="Frieren — Beyond Journey's End"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center top",
+                opacity: 0.9,
+                filter: "saturate(0.85) brightness(0.9)",
+              }}
+            />
           </div>
         </figure>
       </div>

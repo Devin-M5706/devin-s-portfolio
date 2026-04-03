@@ -82,7 +82,10 @@ const AppShowcase = () => {
         <div className="showcaselayout">
           <div ref={rydeRef} className="first-project-wrapper">
             <div className="image-wrapper">
-              <img src="/images/project1.png" alt="Ryde App Interface" />
+              <img
+                src="/images/frieren/frieren-era-meteors.png"
+                alt="Full-Stack Web Application"
+              />
             </div>
             <div className="text-content">
               <h2>Full-Stack Web Application</h2>
@@ -102,8 +105,8 @@ const AppShowcase = () => {
             <div className="project" ref={libraryRef}>
               <div className="image-wrapper bg-[#0d1e14]">
                 <img
-                  src="/images/project2.png"
-                  alt="Library Management Platform"
+                  src="/images/frieren/frieren-flowers.png"
+                  alt="Engineering Capstone"
                 />
               </div>
               <h2>Engineering Capstone</h2>
@@ -111,7 +114,10 @@ const AppShowcase = () => {
 
             <div className="project" ref={ycDirectoryRef}>
               <div className="image-wrapper bg-[#1a1428]">
-                <img src="/images/project3.png" alt="YC Directory App" />
+                <img
+                  src="/images/frieren/frieren-journey.png"
+                  alt="Mobile Application"
+                />
               </div>
               <h2>Mobile Application</h2>
             </div>

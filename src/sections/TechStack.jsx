@@ -36,8 +36,34 @@ const TechStack = () => {
   });
 
   return (
-    <div id="skills" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
+    <div
+      id="skills"
+      className="flex-center section-padding"
+      style={{ position: "relative", overflow: "hidden" }}
+    >
+      {/* Frieren with staff — decorative far-right ghost figure */}
+      <img
+        src="/images/frieren/frieren-with-staff.png"
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          right: "-2rem",
+          bottom: 0,
+          height: "85%",
+          width: "auto",
+          objectFit: "contain",
+          objectPosition: "bottom right",
+          opacity: 0.06,
+          filter: "grayscale(0.3) saturate(0.5) brightness(1.2)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
+      <div
+        className="w-full h-full md:px-10 px-5"
+        style={{ position: "relative", zIndex: 1 }}
+      >
         <TitleHeader
           chapter="— III —"
           title="The Spellbook"
