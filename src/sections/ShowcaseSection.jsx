@@ -84,19 +84,23 @@ const AppShowcase = () => {
             <div className="image-wrapper">
               <img
                 src="/images/frieren/frieren-era-meteors.png"
-                alt="Full-Stack Web Application"
+                alt="Minecraft Redstone Neural Network"
               />
             </div>
             <div className="text-content">
-              <h2>Full-Stack Web Application</h2>
+              <h2>Minecraft Redstone Neural Network</h2>
               <p className="text-white-50 md:text-xl">
-                A full-stack endeavor forged with React, APIs, and modern
-                engineering — built to solve real problems and ship real value.
+                A fully functional neural network built inside Minecraft using
+                only redstone logic — 784 inputs, 10-node hidden layer, 10
+                output classes. 83% accuracy on MNIST digit classification. No
+                code. Pure in-game logic gates. 500K+ LinkedIn impressions,
+                comment from Yann LeCun.
               </p>
               <div className="flex gap-2 flex-wrap mt-2">
-                <span className="project-badge">React</span>
-                <span className="project-badge">Node.js</span>
-                <span className="project-badge">Full-Stack</span>
+                <span className="project-badge">Neural Networks</span>
+                <span className="project-badge">MNIST</span>
+                <span className="project-badge">From Scratch</span>
+                <span className="project-badge">500K+ Impressions</span>
               </div>
             </div>
           </div>
@@ -106,20 +110,20 @@ const AppShowcase = () => {
               <div className="image-wrapper bg-[#0d1e14]">
                 <img
                   src="/images/frieren/frieren-flowers.png"
-                  alt="Engineering Capstone"
+                  alt="handsforhearts.health — Apple Watch cardiac arrest detection"
                 />
               </div>
-              <h2>Engineering Capstone</h2>
+              <h2>handsforhearts.health</h2>
             </div>
 
             <div className="project" ref={ycDirectoryRef}>
               <div className="image-wrapper bg-[#1a1428]">
                 <img
                   src="/images/frieren/frieren-journey.png"
-                  alt="Mobile Application"
+                  alt="Pokémon Emerald RL Agent — built from scratch"
                 />
               </div>
-              <h2>Mobile Application</h2>
+              <h2>Pokémon Emerald RL Agent</h2>
             </div>
           </div>
         </div>

@@ -85,7 +85,7 @@ const Hero = () => {
 
             <div className="hero-text">
               <h1>
-                Shaping
+                Casting
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -105,12 +105,13 @@ const Hero = () => {
                 </span>
               </h1>
               <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+              <h1>that Ship Real Value</h1>
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I'm Devin Myers, a Computer Engineering student at Penn State
-              with a passion for building innovative projects.
+              Hi, I'm Devin Myers — CE student at Penn State (Class of 2028),
+              AI/ML builder, and daily content creator. I build neural networks
+              in Minecraft and RL agents from scratch.
             </p>
 
             <Button
