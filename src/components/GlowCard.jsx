@@ -35,12 +35,25 @@ const GlowCard = ({ card, index, children }) => {
       <div className="glow"></div>
       <div className="flex items-center gap-1 mb-5">
         {Array.from({ length: 5 }, (_, i) => (
-          <img key={i} src="/images/star.png" alt="star" className="size-5" />
+          <span
+            key={i}
+            style={{ color: "var(--frieren-amber)", fontSize: "0.9rem" }}
+          >
+            ✦
+          </span>
         ))}
       </div>
       <div className="mb-5">
         <p className="text-white-50 text-lg">{card.review}</p>
       </div>
+      <div
+        style={{
+          height: "1px",
+          background:
+            "linear-gradient(90deg, transparent, rgba(196,146,64,0.25), transparent)",
+          margin: "1rem 0",
+        }}
+      />
       {children}
     </div>
   );

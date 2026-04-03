@@ -1,22 +1,24 @@
+// ─── Navigation ───────────────────────────────────────────────────────────────
 const navLinks = [
   {
-    name: "Work",
+    name: "Artifacts",
     link: "#work",
   },
   {
-    name: "Experience",
+    name: "Chronicle",
     link: "#experience",
   },
   {
-    name: "Skills",
+    name: "Spellbook",
     link: "#skills",
   },
   {
-    name: "Testimonials",
+    name: "Echoes",
     link: "#testimonials",
   },
 ];
 
+// ─── Hero Word Slider ─────────────────────────────────────────────────────────
 const words = [
   { text: "Ideas", imgPath: "/images/ideas.svg" },
   { text: "Concepts", imgPath: "/images/concepts.svg" },
@@ -28,67 +30,49 @@ const words = [
   { text: "Code", imgPath: "/images/code.svg" },
 ];
 
+// ─── Animated Counter Stats ───────────────────────────────────────────────────
 const counterItems = [
   { value: 3, suffix: "+", label: "Years of Learning" },
-  { value: 20, suffix: "+", label: "Projects Completed" },
-  { value: 10, suffix: "+", label: "Technologies Mastered" },
+  { value: 20, suffix: "+", label: "Artifacts Crafted" },
+  { value: 10, suffix: "+", label: "Spells Mastered" },
   { value: 100, suffix: "%", label: "Passion for Engineering" },
 ];
 
+// ─── Logo / Tech Marquee ──────────────────────────────────────────────────────
 const logoIconsList = [
-  {
-    imgPath: "/images/logos/company-logo-1.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-2.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-3.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-4.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-5.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-6.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-7.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-8.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-9.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-10.png",
-  },
-  {
-    imgPath: "/images/logos/company-logo-11.png",
-  },
+  { imgPath: "/images/logos/company-logo-1.png" },
+  { imgPath: "/images/logos/company-logo-2.png" },
+  { imgPath: "/images/logos/company-logo-3.png" },
+  { imgPath: "/images/logos/company-logo-4.png" },
+  { imgPath: "/images/logos/company-logo-5.png" },
+  { imgPath: "/images/logos/company-logo-6.png" },
+  { imgPath: "/images/logos/company-logo-7.png" },
+  { imgPath: "/images/logos/company-logo-8.png" },
+  { imgPath: "/images/logos/company-logo-9.png" },
+  { imgPath: "/images/logos/company-logo-10.png" },
+  { imgPath: "/images/logos/company-logo-11.png" },
 ];
 
+// ─── Core Abilities (FeatureCards) ────────────────────────────────────────────
 const abilities = [
   {
     imgPath: "/images/seo.png",
-    title: "Quality Focus",
-    desc: "Delivering high-quality results while maintaining attention to every detail.",
+    title: "Precision Casting",
+    desc: "Delivering high-quality results with attention to every detail — like a mage who never rushes a spell.",
   },
   {
     imgPath: "/images/chat.png",
-    title: "Reliable Communication",
-    desc: "Keeping you updated at every step to ensure transparency and clarity.",
+    title: "Clear Communion",
+    desc: "Keeping collaborators informed at every step, so nothing is lost in translation across the journey.",
   },
   {
     imgPath: "/images/time.png",
-    title: "On-Time Delivery",
-    desc: "Making sure projects are completed on schedule, with quality & attention to detail.",
+    title: "On-Time Arrival",
+    desc: "Projects completed on schedule — because even a thousand-year-old mage respects a deadline.",
   },
 ];
 
+// ─── Tech Stack (Spellbook) ───────────────────────────────────────────────────
 const techStackImgs = [
   {
     name: "React Developer",
@@ -145,60 +129,56 @@ const techStackIcons = [
   },
 ];
 
+// ─── Experience / Chronicle Cards ─────────────────────────────────────────────
 const expCards = [
   {
-    review: "A comprehensive full-stack project demonstrating proficiency in modern web development technologies and best practices.",
+    review:
+      "A comprehensive full-stack endeavor demonstrating mastery of modern web technologies — the kind of artifact a seasoned guild would commission.",
     imgPath: "/images/exp1.png",
     logoPath: "/images/logo1.png",
     title: "Full-Stack Web Application",
-    date: "2024 - Present",
+    date: "2024 – Present",
     responsibilities: [
       "Developed responsive web applications using React and modern JavaScript frameworks.",
       "Implemented RESTful APIs and database integration for seamless data management.",
-      "Applied software engineering principles including version control, testing, and deployment.",
+      "Applied engineering principles including version control, testing, and continuous deployment.",
     ],
   },
   {
-    review: "An innovative project showcasing problem-solving skills and technical expertise in computer engineering.",
+    review:
+      "An innovative undertaking that showcases problem-solving across both the physical and digital realms — hardware and software in harmony.",
     imgPath: "/images/exp2.png",
     logoPath: "/images/logo2.png",
     title: "Engineering Capstone Project",
-    date: "2023 - 2024",
+    date: "2023 – 2024",
     responsibilities: [
       "Designed and implemented a hardware/software integrated system solution.",
-      "Collaborated with team members to deliver a functional prototype on schedule.",
+      "Collaborated with teammates to deliver a functional prototype on schedule.",
       "Applied computer engineering principles including embedded systems and digital design.",
     ],
   },
   {
-    review: "A mobile application project demonstrating cross-platform development skills and user-centered design.",
+    review:
+      "A cross-platform expedition into mobile development, focused on creating intuitive experiences that feel effortless to the traveler.",
     imgPath: "/images/exp3.png",
     logoPath: "/images/logo3.png",
     title: "Mobile Development Project",
-    date: "2023 - Present",
+    date: "2023 – Present",
     responsibilities: [
-      "Built mobile applications using modern frameworks and development tools.",
-      "Focused on creating intuitive user interfaces and smooth user experiences.",
-      "Integrated backend services and APIs to provide full-stack functionality.",
+      "Built mobile applications using modern frameworks and cross-platform development tools.",
+      "Focused on crafting intuitive user interfaces and smooth, delightful experiences.",
+      "Integrated backend services and APIs to deliver full-stack functionality.",
     ],
   },
 ];
 
 const expLogos = [
-  {
-    name: "logo1",
-    imgPath: "/images/logo1.png",
-  },
-  {
-    name: "logo2",
-    imgPath: "/images/logo2.png",
-  },
-  {
-    name: "logo3",
-    imgPath: "/images/logo3.png",
-  },
+  { name: "logo1", imgPath: "/images/logo1.png" },
+  { name: "logo2", imgPath: "/images/logo2.png" },
+  { name: "logo3", imgPath: "/images/logo3.png" },
 ];
 
+// ─── Testimonials / Echoes ────────────────────────────────────────────────────
 const testimonials = [
   {
     name: "Professor Smith",
@@ -244,23 +224,12 @@ const testimonials = [
   },
 ];
 
+// ─── Social Links (Footer) ────────────────────────────────────────────────────
 const socialImgs = [
-  {
-    name: "insta",
-    imgPath: "/images/insta.png",
-  },
-  {
-    name: "fb",
-    imgPath: "/images/fb.png",
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-  },
-  {
-    name: "linkedin",
-    imgPath: "/images/linkedin.png",
-  },
+  { name: "insta", imgPath: "/images/insta.png" },
+  { name: "fb", imgPath: "/images/fb.png" },
+  { name: "x", imgPath: "/images/x.png" },
+  { name: "linkedin", imgPath: "/images/linkedin.png" },
 ];
 
 export {

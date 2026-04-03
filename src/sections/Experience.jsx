@@ -96,8 +96,9 @@ const Experience = () => {
     >
       <div className="w-full h-full md:px-20 px-5">
         <TitleHeader
-          title="Projects & Experience"
-          sub="💼 My Work Overview"
+          chapter="— IV —"
+          title="Journey's Chronicle"
+          sub="Artifacts Forged Along the Path"
         />
         <div className="mt-32 relative">
           <div className="relative z-50 xl:space-y-32 space-y-10">
@@ -121,11 +122,33 @@ const Experience = () => {
                         <img src={card.logoPath} alt="logo" />
                       </div>
                       <div>
-                        <h1 className="font-semibold text-3xl">{card.title}</h1>
-                        <p className="my-5 text-white-50">
-                          🗓️&nbsp;{card.date}
+                        <h1
+                          className="font-semibold text-3xl"
+                          style={{
+                            fontFamily: '"Cinzel", serif',
+                            color: "var(--frieren-white)",
+                          }}
+                        >
+                          {card.title}
+                        </h1>
+                        <p
+                          className="my-5"
+                          style={{
+                            color: "var(--frieren-amber)",
+                            fontFamily: '"Cinzel", serif',
+                            fontSize: "0.78rem",
+                            letterSpacing: "0.1em",
+                          }}
+                        >
+                          ✦&nbsp;{card.date}
                         </p>
-                        <p className="text-[#839CB5] italic">
+                        <p
+                          className="chapter-label"
+                          style={{
+                            fontStyle: "normal",
+                            marginBottom: "0.5rem",
+                          }}
+                        >
                           Responsibilities
                         </p>
                         <ul className="list-disc ms-5 mt-5 flex flex-col gap-5 text-white-50">
@@ -134,7 +157,7 @@ const Experience = () => {
                               <li key={index} className="text-lg">
                                 {responsibility}
                               </li>
-                            )
+                            ),
                           )}
                         </ul>
                       </div>

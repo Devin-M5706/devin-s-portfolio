@@ -6,25 +6,84 @@ import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
+const STARS = Array.from({ length: 75 }, (_, i) => ({
+  id: i,
+  top: `${(i * 37 + 13) % 100}%`,
+  left: `${(i * 53 + 7) % 100}%`,
+  size: `${(i % 3) + 1}px`,
+  duration: `${(i % 5) + 3}s`,
+  delay: `${(i * 3) % 8}s`,
+}));
+
 const Hero = () => {
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
+      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
     );
   });
 
   return (
     <section id="hero" className="relative overflow-hidden">
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="" />
+      {/* Star field */}
+      <div className="star-field">
+        {STARS.map((star) => (
+          <span
+            key={star.id}
+            style={{
+              top: star.top,
+              left: star.left,
+              width: star.size,
+              height: star.size,
+              animationDuration: star.duration,
+              animationDelay: star.delay,
+            }}
+          />
+        ))}
       </div>
+
+      {/* Atmospheric overlay */}
+      <div className="hero-atmosphere" />
+
+      {/* Sage glow orb — top right */}
+      <div
+        className="magic-orb sage"
+        style={{
+          width: "500px",
+          height: "500px",
+          top: "-10%",
+          right: "-5%",
+          zIndex: 0,
+        }}
+      />
+
+      {/* Amber glow orb — bottom left */}
+      <div
+        className="magic-orb amber"
+        style={{
+          width: "300px",
+          height: "300px",
+          bottom: "10%",
+          left: "5%",
+          zIndex: 0,
+        }}
+      />
 
       <div className="hero-layout">
         {/* LEFT: Hero Content */}
         <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
           <div className="flex flex-col gap-7">
+            {/* Chapter label */}
+            <p className="chapter-label mb-2">
+              — Prologue: The Mage's Arrival —
+            </p>
+
+            {/* Badge */}
+            <div className="hero-badge w-fit mb-4">
+              Penn State Computer Engineering
+            </div>
+
             <div className="hero-text">
               <h1>
                 Shaping
@@ -56,7 +115,7 @@ const Hero = () => {
             </p>
 
             <Button
-              text="See My Work"
+              text="Begin the Journey"
               className="md:w-80 md:h-16 w-60 h-12"
               id="counter"
             />
@@ -70,6 +129,9 @@ const Hero = () => {
           </div>
         </figure>
       </div>
+
+      {/* Mist layer */}
+      <div className="hero-mist" />
 
       <AnimatedCounter />
     </section>

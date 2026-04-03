@@ -44,12 +44,27 @@ const AnimatedCounter = () => {
           <div
             key={index}
             ref={(el) => el && (countersRef.current[index] = el)}
-            className="bg-zinc-900 rounded-lg p-10 flex flex-col justify-center"
+            className="counter-card"
           >
-            <div className="counter-number text-white-50 text-5xl font-bold mb-2">
+            <div
+              className="counter-number text-5xl font-bold mb-2"
+              style={{
+                fontFamily: '"Cinzel", serif',
+                color: "var(--frieren-amber-light)",
+              }}
+            >
               0 {item.suffix}
             </div>
-            <div className="text-white-50 text-lg">{item.label}</div>
+            <div
+              className="text-sm mt-1"
+              style={{
+                color: "var(--frieren-silver)",
+                letterSpacing: "0.08em",
+                fontFamily: '"Cinzel", serif',
+              }}
+            >
+              {item.label}
+            </div>
           </div>
         ))}
       </div>

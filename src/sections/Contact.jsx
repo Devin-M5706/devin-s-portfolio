@@ -27,7 +27,7 @@ const Contact = () => {
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
       );
 
       // Reset form and stop loading
@@ -43,8 +43,9 @@ const Contact = () => {
     <section id="contact" className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
-          title="Get in Touch – Let’s Connect"
-          sub="💬 Have questions or ideas? Let’s talk! 🚀"
+          chapter="— Epilogue —"
+          title="Send a Message Across Time"
+          sub="Leave words that will echo through the journey"
         />
         <div className="grid-12-cols mt-16">
           <div className="xl:col-span-5">
@@ -62,7 +63,7 @@ const Contact = () => {
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="What’s your good name?"
+                    placeholder="Your name, traveler..."
                     required
                   />
                 </div>
@@ -75,7 +76,7 @@ const Contact = () => {
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="What’s your email address?"
+                    placeholder="Your message address..."
                     required
                   />
                 </div>
@@ -87,7 +88,7 @@ const Contact = () => {
                     name="message"
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="How can I help you?"
+                    placeholder="What would you like to say?"
                     rows="5"
                     required
                   />
@@ -108,7 +109,13 @@ const Contact = () => {
             </div>
           </div>
           <div className="xl:col-span-7 min-h-96">
-            <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
+            <div
+              className="w-full h-full hover:cursor-grab rounded-3xl overflow-hidden"
+              style={{
+                background: "linear-gradient(180deg, #0d1e14 0%, #060a14 100%)",
+                border: "1px solid rgba(90,155,110,0.2)",
+              }}
+            >
               <ContactExperience />
             </div>
           </div>
