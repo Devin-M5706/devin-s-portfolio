@@ -1,4 +1,4 @@
-import Testimonials from "./sections/Testimonials";
+import GrimoireSection from "./sections/GrimoireSection";
 import Footer from "./sections/Footer";
 import Contact from "./sections/Contact";
 import TechStack from "./sections/TechStack";
@@ -20,7 +20,7 @@ const App = () => (
     <FeatureCards />
     <Experience />
     <TechStack />
-    <Testimonials />
+    <GrimoireSection />
     <Contact />
     <Footer />
   </>
