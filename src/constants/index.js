@@ -6,7 +6,7 @@ export const profile = {
   location: "State College, PA",
   email: "Dmyers5706@gmail.com",
   phone: "(804) 847-0893",
-  website: "devins.codes",
+  website: "devincodes.me",
   bio: "I'm a Computer Engineering Student @ Penn State based in State College, PA. I build at the seam where systems meet players — a ROBLOX detective game shipped in Luau, a neural network in Minecraft redstone (500K+ LinkedIn views), autonomous perception at 40–60Hz, on-device ML on Apple Watch, and RAG pipelines over 200-page mortgage docs. I like tight loops, deadlines, and game state that has to feel right at 16ms per frame.",
 };
 
@@ -141,6 +141,6 @@ export const projects = [
 export const socials = [
   { name: "GitHub", handle: "Devin-M5706", url: "https://github.com/Devin-M5706" },
   { name: "LinkedIn", handle: "/in/devinmyerspsu", url: "https://linkedin.com/in/devinmyerspsu" },
-  { name: "Website", handle: "devins.codes", url: "https://devins.codes" },
+  { name: "Website", handle: "devincodes.me", url: "https://devincodes.me" },
   { name: "Email", handle: "Dmyers5706@gmail.com", url: "mailto:Dmyers5706@gmail.com" },
 ];
