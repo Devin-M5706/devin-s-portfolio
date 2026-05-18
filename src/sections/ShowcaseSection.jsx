@@ -1,135 +1,103 @@
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { projects } from "../constants";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const AppShowcase = () => {
-  const sectionRef = useRef(null);
-  const rydeRef = useRef(null);
-  const libraryRef = useRef(null);
-  const ycDirectoryRef = useRef(null);
-
-  useGSAP(() => {
-    // Animation for the main section
-    gsap.fromTo(
-      sectionRef.current,
-      { opacity: 0 },
-      { opacity: 1, duration: 1.5 },
-    );
-
-    // Animations for each app showcase
-    const cards = [rydeRef.current, libraryRef.current, ycDirectoryRef.current];
-
-    cards.forEach((card, index) => {
-      gsap.fromTo(
-        card,
-        {
-          y: 50,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          delay: 0.3 * (index + 1),
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom-=100",
-          },
-        },
-      );
-    });
-  }, []);
-
-  return (
-    <div id="work" ref={sectionRef} className="app-showcase">
-      <div className="w-full">
-        <div className="flex flex-col items-center mb-12 gap-3">
-          <p className="chapter-label">— Chapter II —</p>
-          <div className="section-badge">Artifacts &amp; Relics</div>
-          <h2
-            style={{
-              fontFamily: '"Cinzel", serif',
-              fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
-              fontWeight: 700,
-              textAlign: "center",
-              color: "var(--frieren-white)",
-              marginTop: "0.75rem",
-            }}
-          >
-            Artifacts Crafted Along the Journey
-          </h2>
-          <p
-            className="text-white-50 text-center max-w-xl"
-            style={{ color: "var(--frieren-silver)" }}
-          >
-            Every project is an artifact — forged through curiosity, honed
-            through craft, and left behind as proof of the journey.
-          </p>
-          <div
-            style={{
-              height: "1px",
-              width: "3rem",
-              background:
-                "linear-gradient(90deg, var(--frieren-sage-light), var(--frieren-amber))",
-              margin: "0.25rem auto 0",
-            }}
-          />
-        </div>
-
-        <div className="showcaselayout">
-          <div ref={rydeRef} className="first-project-wrapper">
-            <div className="image-wrapper">
-              <img
-                src="/images/frieren/frieren-era-meteors.png"
-                alt="Minecraft Redstone Neural Network"
-              />
-            </div>
-            <div className="text-content">
-              <h2>Minecraft Redstone Neural Network</h2>
-              <p className="text-white-50 md:text-xl">
-                A fully functional neural network built inside Minecraft using
-                only redstone logic — 784 inputs, 10-node hidden layer, 10
-                output classes. 83% accuracy on MNIST digit classification. No
-                code. Pure in-game logic gates. 500K+ LinkedIn impressions,
-                comment from Yann LeCun.
-              </p>
-              <div className="flex gap-2 flex-wrap mt-2">
-                <span className="project-badge">Neural Networks</span>
-                <span className="project-badge">MNIST</span>
-                <span className="project-badge">From Scratch</span>
-                <span className="project-badge">500K+ Impressions</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="project-list-wrapper overflow-hidden">
-            <div className="project" ref={libraryRef}>
-              <div className="image-wrapper bg-[#0d1e14]">
-                <img
-                  src="/images/frieren/frieren-flowers.png"
-                  alt="handsforhearts.health — Apple Watch cardiac arrest detection"
-                />
-              </div>
-              <h2>handsforhearts.health</h2>
-            </div>
-
-            <div className="project" ref={ycDirectoryRef}>
-              <div className="image-wrapper bg-[#1a1428]">
-                <img
-                  src="/images/frieren/frieren-journey.png"
-                  alt="Pokémon Emerald RL Agent — built from scratch"
-                />
-              </div>
-              <h2>Pokémon Emerald RL Agent</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+const swatchByColor = {
+  yellow: "from-[var(--yellow)] to-[var(--yellow-deep)]",
+  red: "from-[var(--red)] to-[var(--red-deep)]",
+  blue: "from-[var(--blue)] to-[var(--blue-bright)]",
+  green: "from-[var(--green-bright)] to-[var(--green-deep)]",
+  cyan: "from-[#6fb5ff] to-[#2b6bbf]",
 };
 
-export default AppShowcase;
+export default function ShowcaseSection() {
+  return (
+    <section id="work" className="relative section-padding">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-center gap-3 mb-8 md:mb-12 padding-x">
+          <h2 className="marker-oval yellow tilt-l-sm">Selected Work</h2>
+          <span className="font-script text-2xl md:text-3xl text-[var(--paper)] -rotate-2">my favorites ✿</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 md:gap-x-10 gap-y-14 md:gap-y-20 padding-x">
+          {projects.map((p, i) => {
+            const tilt = i % 3 === 0 ? "tilt-l" : i % 3 === 1 ? "tilt-r-sm" : "tilt-l-sm";
+            return (
+              <a
+                key={p.title}
+                href="#contact"
+                className={`group polaroid ${tilt} block hover:!rotate-0 transition-transform duration-300`}
+              >
+                {i % 2 === 0 ? (
+                  <span aria-hidden className="absolute -top-3 left-6 paperclip" />
+                ) : (
+                  <span aria-hidden className="absolute -top-2 -right-2 pushpin" />
+                )}
+
+                <div className="aspect-[4/5] relative overflow-hidden">
+                  {p.images ? (
+                    <>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${swatchByColor[p.color] || swatchByColor.yellow}`} aria-hidden />
+                      <div className="absolute inset-0 flex flex-col">
+                        <div className="flex-1 relative overflow-hidden">
+                          <img
+                            src={p.images.top}
+                            alt={`${p.title} — top`}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          />
+                        </div>
+                        <div className="h-px bg-[var(--ink)]/40" aria-hidden />
+                        <div className="flex-1 relative overflow-hidden">
+                          <img
+                            src={p.images.bottom}
+                            alt={`${p.title} — bottom`}
+                            className="absolute inset-0 w-full h-full object-cover"
+                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                          />
+                        </div>
+                      </div>
+                      <div className="absolute inset-0 halftone opacity-20 mix-blend-multiply pointer-events-none" aria-hidden />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 flex flex-col items-center text-center">
+                        <span className="font-display text-2xl md:text-3xl text-white leading-tight drop-shadow-[2px_2px_0_rgba(0,0,0,0.6)]">{p.title}</span>
+                        <span className="font-hand text-base text-white/90 mt-1">{p.type}</span>
+                      </div>
+                    </>
+                  ) : p.image ? (
+                    <>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${swatchByColor[p.color] || swatchByColor.yellow}`} aria-hidden />
+                      <img
+                        src={p.image}
+                        alt={p.title}
+                        className={`absolute inset-0 w-full h-full ${p.imageFit === "contain" ? "object-contain" : "object-cover"}`}
+                        style={p.imagePosition ? { objectPosition: p.imagePosition } : undefined}
+                      />
+                      <div className="absolute inset-0 halftone opacity-25 mix-blend-multiply" aria-hidden />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4 flex flex-col items-center text-center">
+                        <span className="font-display text-2xl md:text-3xl text-white leading-tight drop-shadow-[2px_2px_0_rgba(0,0,0,0.6)]">{p.title}</span>
+                        <span className="font-hand text-base text-white/90 mt-1">{p.type}</span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className={`absolute inset-0 bg-gradient-to-br ${swatchByColor[p.color] || swatchByColor.yellow}`} />
+                      <div className="absolute inset-0 halftone opacity-40" aria-hidden />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <span className="font-display text-2xl md:text-3xl text-[var(--ink)] leading-tight">{p.title}</span>
+                        <span className="font-hand text-base text-[var(--ink)] opacity-80 mt-2">{p.type}</span>
+                      </div>
+                    </>
+                  )}
+                  {/* zine sticker on hover */}
+                  <span className="absolute bottom-3 right-3 halftone-chip text-[10px] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    view ↗
+                  </span>
+                </div>
+
+                <div className="caption">{p.caption}</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

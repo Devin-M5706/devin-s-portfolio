@@ -1,124 +1,71 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { skills, software, certification } from "../constants";
 
-import TitleHeader from "../components/TitleHeader";
-import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
-import { techStackIcons } from "../constants";
-// import { techStackImgs } from "../constants";
-
-const TechStack = () => {
-  // Animate the tech cards in the skills section
-  useGSAP(() => {
-    // This animation is triggered when the user scrolls to the #skills wrapper
-    // The animation starts when the top of the wrapper is at the center of the screen
-    // The animation is staggered, meaning each card will animate in sequence
-    // The animation ease is set to "power2.inOut", which is a slow-in fast-out ease
-    gsap.fromTo(
-      ".tech-card",
-      {
-        // Initial values
-        y: 50, // Move the cards down by 50px
-        opacity: 0, // Set the opacity to 0
-      },
-      {
-        // Final values
-        y: 0, // Move the cards back to the top
-        opacity: 1, // Set the opacity to 1
-        duration: 1, // Duration of the animation
-        ease: "power2.inOut", // Ease of the animation
-        stagger: 0.2, // Stagger the animation by 0.2 seconds
-        scrollTrigger: {
-          trigger: "#skills", // Trigger the animation when the user scrolls to the #skills wrapper
-          start: "top center", // Start the animation when the top of the wrapper is at the center of the screen
-        },
-      },
-    );
-  });
-
+export default function TechStack() {
   return (
-    <div
-      id="skills"
-      className="flex-center section-padding"
-      style={{ position: "relative", overflow: "hidden" }}
-    >
-      {/* Frieren with staff — decorative far-right ghost figure */}
-      <img
-        src="/images/frieren/frieren-with-staff.png"
-        alt=""
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          right: "-2rem",
-          bottom: 0,
-          height: "85%",
-          width: "auto",
-          objectFit: "contain",
-          objectPosition: "bottom right",
-          opacity: 0.06,
-          filter: "grayscale(0.3) saturate(0.5) brightness(1.2)",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      />
-      <div
-        className="w-full h-full md:px-10 px-5"
-        style={{ position: "relative", zIndex: 1 }}
-      >
-        <TitleHeader
-          chapter="— III —"
-          title="The Spellbook"
-          sub="Spells Inscribed in the Grimoire"
-        />
-        <div className="tech-grid">
-          {/* Loop through the techStackIcons array and create a component for each item.
-              The key is set to the name of the tech stack icon, and the classnames are set to
-              card-border, tech-card, overflow-hidden, and group. The xl:rounded-full and rounded-lg
-              classes are only applied on larger screens. */}
-          {techStackIcons.map((techStackIcon) => (
-            <div
-              key={techStackIcon.name}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
-              {/* The tech-card-animated-bg div is used to create a background animation when the
-                  component is hovered. */}
-              <div className="tech-card-animated-bg" />
-              <div className="tech-card-content">
-                {/* The tech-icon-wrapper div contains the TechIconCardExperience component,
-                    which renders the 3D model of the tech stack icon. */}
-                <div className="tech-icon-wrapper">
-                  <TechIconCardExperience model={techStackIcon} />
-                </div>
-                {/* The padding-x and w-full classes are used to add horizontal padding to the
-                    text and make it take up the full width of the component. */}
-                <div className="padding-x w-full">
-                  {/* The p tag contains the name of the tech stack icon. */}
-                  <p>{techStackIcon.name}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+    <section id="skills" className="relative section-padding">
+      <div className="max-w-6xl mx-auto">
+        <div className="paper-card relative px-5 md:px-12 py-10 md:py-16">
+          <div aria-hidden className="absolute left-0 top-0 bottom-0 w-3 md:w-4 bg-[var(--green-deep)]" />
+          <div aria-hidden className="absolute left-3 md:left-4 top-0 bottom-0 w-px bg-black/20" />
 
-          {/* This is for the img part */}
-          {/* {techStackImgs.map((techStackIcon, index) => (
-            <div
-              key={index}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
-              <div className="tech-card-animated-bg" />
-              <div className="tech-card-content">
-                <div className="tech-icon-wrapper">
-                  <img src={techStackIcon.imgPath} alt="" />
-                </div>
-                <div className="padding-x w-full">
-                  <p>{techStackIcon.name}</p>
-                </div>
+          <div className="grid md:grid-cols-12 gap-10 pl-3 md:pl-6">
+
+            {/* Left: Skills tape strips + Certification */}
+            <div className="md:col-span-7 relative">
+              <div className="flex items-center gap-3 mb-6">
+                <h2 className="marker-oval blue tilt-l-sm">Skills</h2>
+                <span className="font-script text-2xl text-[var(--red)] -rotate-3">what I do best</span>
+              </div>
+
+              <div className="flex flex-wrap gap-3 md:gap-4 mb-12">
+                {skills.map((s, i) => (
+                  <span
+                    key={s.label}
+                    className={`tape ${s.color} ${i % 2 === 0 ? "tilt-l-sm" : "tilt-r-sm"}`}
+                  >
+                    {s.label}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3 mb-4">
+                <h2 className="marker-oval yellow tilt-r-sm">Certification</h2>
+              </div>
+              <div className="paper-card paper-card-warm px-5 py-5 tilt-l-sm relative">
+                <p className="font-display text-sm md:text-base text-[var(--red)] leading-tight">
+                  {certification.title}
+                </p>
+                <p className="font-hand text-base text-[var(--ink-soft)] mt-2 leading-snug">
+                  {certification.body}
+                </p>
+                <p className="font-hand text-sm text-[var(--ink-soft)] mt-2 opacity-80">
+                  Selected for exhibition by <span className="font-display text-xs uppercase">{certification.exhibitor}</span>
+                </p>
+                <span aria-hidden className="absolute -top-3 -right-3 pushpin" />
               </div>
             </div>
-          ))} */}
+
+            {/* Right: Software tiles */}
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-3 mb-6">
+                <h2 className="marker-oval green tilt-l-sm">Softwares</h2>
+              </div>
+              <div className="grid grid-cols-4 gap-3 md:gap-4">
+                {software.map((s) => (
+                  <div key={s.abbr} className="flex flex-col items-center gap-1.5">
+                    <div className="app-tile">{s.abbr}</div>
+                    <span className="font-hand text-xs text-[var(--ink-soft)] text-center">{s.name}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-10 zine-bubble dark tilt-r-sm max-w-xs">
+                always learning new tools ✶
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default TechStack;
+}

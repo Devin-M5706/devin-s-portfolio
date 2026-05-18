@@ -1,191 +1,94 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { useEffect, useState } from "react";
+import { profile, heroWords } from "../constants";
 
-import AnimatedCounter from "../components/AnimatedCounter";
-import Button from "../components/Button";
-import { words } from "../constants";
+export default function Hero() {
+  const [wordIdx, setWordIdx] = useState(0);
 
-const STARS = Array.from({ length: 75 }, (_, i) => ({
-  id: i,
-  top: `${(i * 37 + 13) % 100}%`,
-  left: `${(i * 53 + 7) % 100}%`,
-  size: `${(i % 3) + 1}px`,
-  duration: `${(i % 5) + 3}s`,
-  delay: `${(i * 3) % 8}s`,
-}));
-
-const Hero = () => {
-  useGSAP(() => {
-    gsap.fromTo(
-      ".hero-text h1",
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
-    );
-  });
+  useEffect(() => {
+    const id = setInterval(() => setWordIdx((i) => (i + 1) % heroWords.length), 2200);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <section id="hero" className="relative overflow-hidden">
-      {/* Star field */}
-      <div className="star-field">
-        {STARS.map((star) => (
-          <span
-            key={star.id}
-            style={{
-              top: star.top,
-              left: star.left,
-              width: star.size,
-              height: star.size,
-              animationDuration: star.duration,
-              animationDelay: star.delay,
-            }}
-          />
-        ))}
-      </div>
+    <section id="hero" className="relative pt-28 md:pt-36 pb-12 md:pb-24 padding-x">
+      <span aria-hidden className="absolute top-24 right-6 md:right-24 text-5xl md:text-6xl wobble doodle-star select-none">★</span>
+      <span aria-hidden className="absolute top-44 left-8 text-3xl md:text-4xl wobble-slow doodle-star select-none">✦</span>
+      <span aria-hidden className="absolute bottom-10 right-1/3 text-2xl md:text-3xl float-y doodle-star select-none">✶</span>
 
-      {/* Atmospheric overlay */}
-      <div className="hero-atmosphere" />
+      <div className="max-w-6xl mx-auto">
+        <div className="paper-card relative px-5 md:px-12 py-10 md:py-14 ruled">
+          <div aria-hidden className="absolute left-0 top-0 bottom-0 w-3 md:w-4 bg-[var(--green-deep)]" />
+          <div aria-hidden className="absolute left-3 md:left-4 top-0 bottom-0 w-px bg-black/20" />
 
-      {/* Sage glow orb — top right */}
-      <div
-        className="magic-orb sage"
-        style={{
-          width: "500px",
-          height: "500px",
-          top: "-10%",
-          right: "-5%",
-          zIndex: 0,
-        }}
-      />
+          <div className="grid md:grid-cols-12 gap-8 md:gap-10 items-center pl-3 md:pl-6">
 
-      {/* Amber glow orb — bottom left */}
-      <div
-        className="magic-orb amber"
-        style={{
-          width: "300px",
-          height: "300px",
-          bottom: "10%",
-          left: "5%",
-          zIndex: 0,
-        }}
-      />
+            <div className="md:col-span-5 relative flex justify-center md:justify-start">
+              <div className="polaroid tilt-l w-[230px] md:w-[280px]">
+                <div className="absolute -top-2 -left-2 pushpin" aria-hidden />
+                <div className="absolute -top-3 right-6 paperclip" aria-hidden />
+                <div className="aspect-[3/4] w-full bg-gradient-to-br from-[var(--green-bright)] via-[var(--yellow)] to-[var(--red)] relative overflow-hidden flex items-center justify-center">
+                  <img
+                    src="/images/me.jpg"
+                    alt={`${profile.fullName} — photo`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                  />
+                  <div className="absolute inset-0 halftone opacity-30 pointer-events-none" aria-hidden />
+                  <span className="absolute top-3 right-3 text-4xl doodle-star wobble">★</span>
+                </div>
+                <div className="caption">— a photo of me —</div>
+              </div>
 
-      <div className="hero-layout">
-        {/* LEFT: Hero Content */}
-        <header className="flex flex-col justify-center md:w-full w-screen md:px-20 px-5">
-          <div className="flex flex-col gap-7">
-            {/* Chapter label */}
-            <p className="chapter-label mb-2">
-              — Prologue: The Mage's Arrival —
-            </p>
-
-            {/* Badge */}
-            <div className="hero-badge w-fit mb-4">
-              Penn State Computer Engineering
+              <a
+                href="https://github.com/Devin-M5706"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub: Devin-M5706"
+                className="hidden md:block absolute -bottom-6 left-8 tilt-r-sm transition-transform hover:rotate-0 hover:scale-105"
+              >
+                <div className="bg-white p-1.5 border-2 border-[var(--ink)] shadow-[3px_4px_0_var(--ink)]">
+                  <img
+                    src="/images/94712321.jpg"
+                    alt="GitHub avatar"
+                    className="w-16 h-16 object-cover bg-white"
+                  />
+                </div>
+                <p className="font-script text-xl text-[var(--paper)] mt-1 text-center">GitHub</p>
+              </a>
             </div>
 
-            <div className="hero-text">
-              <h1>
-                Casting
-                <span className="slide">
-                  <span className="wrapper">
-                    {words.map((word, index) => (
-                      <span
-                        key={index}
-                        className="flex items-center md:gap-3 gap-1 pb-2"
-                      >
-                        <img
-                          src={word.imgPath}
-                          alt="person"
-                          className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
-                        />
-                        <span>{word.text}</span>
-                      </span>
-                    ))}
-                  </span>
-                </span>
+            <div className="md:col-span-7 relative">
+              <p className="font-script text-3xl md:text-5xl text-[var(--blue)] leading-tight">
+                Hi, I'm <span className="font-display text-[var(--blue)]">{profile.nickname}</span>
+              </p>
+              <p className="font-script text-2xl md:text-3xl text-[var(--ink-soft)] mt-1 leading-tight">
+                You can call me
+              </p>
+              <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-[var(--green)] leading-[0.95] mt-1 squiggle-under inline-block">
+                {profile.fullName}
               </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Ship Real Value</h1>
+
+              <p className="font-hand text-base md:text-lg text-[var(--ink-soft)] mt-6 max-w-xl leading-relaxed">
+                I'm a <span className="font-display text-[var(--green)]">{profile.role}</span> based in {profile.location}, currently shipping{" "}
+                <span className="relative inline-block px-1.5 py-0.5 bg-[var(--yellow)] font-display text-sm md:text-base text-[var(--ink)] -rotate-1">
+                  {heroWords[wordIdx]}
+                </span>.
+                I build things at the hardware-software boundary — on-device ML, RAG pipelines, autonomous robots, and the occasional neural network in Minecraft redstone.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#work" className="marker-oval green">See My Work →</a>
+                <a href="#contact" className="marker-oval yellow">Let's Connect</a>
+              </div>
             </div>
-
-            <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I'm Devin Myers — CE student at Penn State (Class of 2028),
-              AI/ML builder, and daily content creator. I build neural networks
-              in Minecraft and RL agents from scratch.
-            </p>
-
-            <Button
-              text="Begin the Journey"
-              className="md:w-80 md:h-16 w-60 h-12"
-              id="counter"
-            />
           </div>
-        </header>
-
-        {/* RIGHT: Frieren key visual */}
-        <figure>
-          <div className="hero-3d-layout" style={{ overflow: "hidden" }}>
-            {/* Gradient blend — left edge fades into the dark background */}
-            <div
-              style={{
-                position: "absolute",
-                inset: 0,
-                background:
-                  "linear-gradient(90deg, var(--frieren-deep) 0%, rgba(6,10,20,0.55) 30%, rgba(6,10,20,0.1) 60%, transparent 100%)",
-                zIndex: 2,
-                pointerEvents: "none",
-              }}
-            />
-            {/* Bottom fade */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: "35%",
-                background:
-                  "linear-gradient(to top, var(--frieren-deep) 0%, transparent 100%)",
-                zIndex: 2,
-                pointerEvents: "none",
-              }}
-            />
-            {/* Top fade */}
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: "15%",
-                background:
-                  "linear-gradient(to bottom, var(--frieren-deep) 0%, transparent 100%)",
-                zIndex: 2,
-                pointerEvents: "none",
-              }}
-            />
-            <img
-              src="/images/frieren/frieren-s2-visual.png"
-              alt="Frieren — Beyond Journey's End"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "center top",
-                opacity: 0.9,
-                filter: "saturate(0.85) brightness(0.9)",
-              }}
-            />
-          </div>
-        </figure>
+        </div>
       </div>
 
-      {/* Mist layer */}
-      <div className="hero-mist" />
-
-      <AnimatedCounter />
+      <div className="max-w-6xl mx-auto mt-10 px-2 flex flex-wrap items-center gap-4">
+        <div className="halftone-chip tilt-r-sm">engineer · builder · researcher</div>
+        <div className="font-script text-2xl text-[var(--yellow)]">↳ scroll to peek inside</div>
+      </div>
     </section>
   );
-};
-
-export default Hero;
+}

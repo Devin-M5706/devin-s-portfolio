@@ -1,128 +1,90 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
+import { profile, socials } from "../constants";
 
-import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/models/contact/ContactExperience";
+export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState(null);
 
-const Contact = () => {
-  const formRef = useRef(null);
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
-
-  const handleSubmit = async (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
-    setLoading(true); // Show loading state
-
-    try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
-      );
-
-      // Reset form and stop loading
-      setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      console.error("EmailJS Error:", error); // Optional: show toast
-    } finally {
-      setLoading(false); // Always stop loading, even on error
-    }
+    const subject = encodeURIComponent(`New note from ${form.name || "a visitor"}`);
+    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    setStatus("Opening your mail app…");
   };
 
   return (
-    <section id="contact" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
-        <TitleHeader
-          chapter="— Epilogue —"
-          title="Send a Message Across Time"
-          sub="Leave words that will echo through the journey"
-        />
-        <div className="grid-12-cols mt-16">
-          <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
-              <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="w-full flex flex-col gap-7"
-              >
-                <div>
-                  <label htmlFor="name">Your name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    placeholder="Your name, traveler..."
-                    required
-                  />
-                </div>
+    <section id="contact" className="relative section-padding">
+      <div className="max-w-5xl mx-auto">
+        <div className="paper-card relative px-5 md:px-12 py-10 md:py-16">
+          <div aria-hidden className="absolute right-0 top-0 bottom-0 w-3 md:w-4 bg-[var(--green-deep)]" />
+          <div aria-hidden className="absolute right-3 md:right-4 top-0 bottom-0 w-px bg-black/20" />
 
-                <div>
-                  <label htmlFor="email">Your Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="Your message address..."
-                    required
-                  />
-                </div>
+          <div className="grid md:grid-cols-12 gap-10">
 
-                <div>
-                  <label htmlFor="message">Your Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder="What would you like to say?"
-                    rows="5"
-                    required
-                  />
-                </div>
+            <div className="md:col-span-5 relative">
+              <div className="flex items-center gap-3 mb-6">
+                <h2 className="marker-oval red tilt-l-sm">Let's Contact!</h2>
+              </div>
 
-                <button type="submit">
-                  <div className="cta-button group">
-                    <div className="bg-circle" />
-                    <p className="text">
-                      {loading ? "Sending..." : "Send Message"}
-                    </p>
-                    <div className="arrow-wrapper">
-                      <img src="/images/arrow-down.svg" alt="arrow" />
-                    </div>
-                  </div>
-                </button>
-              </form>
+              <div className="envelope tilt-l-sm">
+                <p className="font-hand text-sm md:text-base text-[var(--ink-soft)] leading-relaxed">
+                  <span className="font-display text-xs">P:</span> {profile.phone}<br />
+                  <span className="font-display text-xs">E:</span> {profile.email}<br />
+                  <span className="font-display text-xs">A:</span> {profile.location}<br />
+                  <span className="font-display text-xs">W:</span> {profile.website}
+                </p>
+              </div>
+
+              <p className="font-script text-3xl text-[var(--blue)] mt-6 tilt-r-sm">
+                or find me online ↓
+              </p>
+
+              <ul className="mt-3 space-y-2">
+                {socials.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 font-hand text-base text-[var(--ink-soft)] hover:text-[var(--red)] transition-colors"
+                    >
+                      <span className="halftone-chip text-[10px]">{s.name}</span>
+                      <span className="font-script text-xl">{s.handle}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <span aria-hidden className="absolute -bottom-2 -left-2 text-5xl wobble doodle-star select-none">★</span>
             </div>
-          </div>
-          <div className="xl:col-span-7 min-h-96">
-            <div
-              className="w-full h-full hover:cursor-grab rounded-3xl overflow-hidden"
-              style={{
-                background: "linear-gradient(180deg, #0d1e14 0%, #060a14 100%)",
-                border: "1px solid rgba(90,155,110,0.2)",
-              }}
-            >
-              <ContactExperience />
+
+            <div className="md:col-span-7">
+              <h3 className="font-display text-2xl md:text-3xl text-[var(--green)] mb-6 leading-tight">
+                Send me a note ✎
+              </h3>
+              <form onSubmit={onSubmit} className="space-y-4">
+                <div>
+                  <label>Your name</label>
+                  <input name="name" value={form.name} onChange={onChange} required placeholder="Your name" />
+                </div>
+                <div>
+                  <label>Email</label>
+                  <input type="email" name="email" value={form.email} onChange={onChange} required placeholder="you@example.com" />
+                </div>
+                <div>
+                  <label>Message</label>
+                  <textarea name="message" rows={5} value={form.message} onChange={onChange} required placeholder="What are we making together?" />
+                </div>
+                <button type="submit">Send it ✉ →</button>
+                {status && <p className="font-hand text-sm text-[var(--ink-soft)]">{status}</p>}
+              </form>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}

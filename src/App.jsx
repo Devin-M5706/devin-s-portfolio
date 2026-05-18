@@ -1,29 +1,26 @@
-import GrimoireSection from "./sections/GrimoireSection";
-import Footer from "./sections/Footer";
-import Contact from "./sections/Contact";
-import TechStack from "./sections/TechStack";
-import Experience from "./sections/Experience";
+import NavBar from "./components/NavBar";
+import TapeMarquee from "./components/TapeMarquee";
 import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Experience from "./sections/Experience";
+import TechStack from "./sections/TechStack";
 import ShowcaseSection from "./sections/ShowcaseSection";
-import FrierenInterlude from "./sections/FrierenInterlude";
-import LogoShowcase from "./sections/LogoShowcase";
-import FeatureCards from "./sections/FeatureCards";
-import Navbar from "./components/NavBar";
+import Contact from "./sections/Contact";
+import Footer from "./sections/Footer";
 
-const App = () => (
-  <>
-    <Navbar />
-    <Hero />
-    <ShowcaseSection />
-    <FrierenInterlude />
-    <LogoShowcase />
-    <FeatureCards />
-    <Experience />
-    <TechStack />
-    <GrimoireSection />
-    <Contact />
-    <Footer />
-  </>
-);
-
-export default App;
+export default function App() {
+  return (
+    <>
+      <NavBar />
+      <Hero />
+      <TapeMarquee />
+      <About />
+      <Experience />
+      <TechStack />
+      <ShowcaseSection />
+      <TapeMarquee items={["LET'S MAKE SOMETHING", "BRANDING", "ILLUSTRATION", "PHOTOGRAPHY", "PACKAGING", "TYPOGRAPHY"]} />
+      <Contact />
+      <Footer />
+    </>
+  );
+}
