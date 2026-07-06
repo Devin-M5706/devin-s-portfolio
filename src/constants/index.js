@@ -47,6 +47,16 @@ export const experiences = [
 // ─── Leadership (resume) ──────────────────────────────────────────────────────
 export const leadership = [
   {
+    title: "Co-Communications Director · MICS by ColorStack (Penn State)",
+    period: "Apr 2024 — Jul 2026 · State College, PA",
+    color: "blue",
+    bullets: [
+      "Helping underrepresented builders find their people and their platform — running digital strategy across Instagram, LinkedIn, and the chapter website, bridging design, storytelling, and outreach into one content machine.",
+      "Launched a student spotlight series putting underrepresented voices in tech on the timeline.",
+      "Coordinated with industry sponsors and campus orgs to actually get students in the room.",
+    ],
+  },
+  {
     title: "FRC Team Founder · FIRST Robotics",
     period: "2022 — 2024 · Richmond, VA",
     color: "red",
