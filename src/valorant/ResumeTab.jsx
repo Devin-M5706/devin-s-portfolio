@@ -44,13 +44,16 @@ export default function ResumeTab() {
       {/* Career highlights — the flex reel, front and center */}
       <p className="val-kicker mb-4">// Career Highlights</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
-        {achievements.map((a) => (
-          <article
+        {achievements.map((a) => {
+          const Card = a.url ? "a" : "article";
+          return (
+          <Card
             key={a.title}
-            className="val-panel cut-tl overflow-hidden group hover:bg-[color-mix(in_srgb,var(--val-bg-3)_88%,transparent)] transition-colors"
+            {...(a.url ? { href: a.url, target: "_blank", rel: "noreferrer" } : {})}
+            className={`val-panel cut-tl overflow-hidden group hover:bg-[color-mix(in_srgb,var(--val-bg-3)_88%,transparent)] transition-colors block ${a.url ? "cursor-pointer" : ""}`}
           >
             {a.image && (
-              <div className="relative h-48 overflow-hidden bg-[var(--val-bg-3)]">
+              <div className="relative h-56 overflow-hidden bg-[var(--val-bg-3)]">
                 <img
                   src={a.image}
                   alt={a.title}
@@ -62,11 +65,15 @@ export default function ResumeTab() {
             <div className="p-4 md:p-5">
               <h3 className="font-cond font-bold uppercase tracking-[0.08em] text-base text-[var(--val-gold)] mb-2">
                 {a.title}
+                {a.url && (
+                  <span className="ml-2 text-[var(--val-gray)] group-hover:text-[var(--val-red)] transition-colors">↗</span>
+                )}
               </h3>
               <p className="text-[13px] leading-relaxed text-[var(--val-off)]/75">{a.detail}</p>
             </div>
-          </article>
-        ))}
+          </Card>
+          );
+        })}
       </div>
 
       {/* Experience */}

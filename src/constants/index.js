@@ -116,6 +116,7 @@ export const achievements = [
     title: "Featured by Penn State",
     detail: "Penn State News and the College of Engineering published the full story of Pixel Truth — the media-literacy game we shipped in 36 hours at LA Hacks among 1,000+ hackers.",
     image: "/images/psu-feature.jpg",
+    url: "https://www.psu.edu/news/engineering/story/engineering-undergrads-win-award-roblox-media-literacy-game-la-hacks",
   },
   {
     title: "Riot Games HQ",
