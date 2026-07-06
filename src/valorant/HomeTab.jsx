@@ -87,6 +87,97 @@ function HighlightTicker({ onSelect }) {
   );
 }
 
+function RailRow({ tile, label, status, online, href, onClick, delay, dim }) {
+  const Tag = href ? "a" : "button";
+  return (
+    <Tag
+      {...(href ? { href, target: href.startsWith("http") ? "_blank" : undefined, rel: "noreferrer" } : { onClick })}
+      title={label}
+      className={`anim-slide-right relative flex items-center gap-3 w-full shrink-0 border transition-all duration-200 cursor-pointer overflow-hidden
+        ${dim ? "border-[var(--val-line)]/60 bg-[rgba(236,232,225,0.03)]" : "border-[var(--val-line)] bg-[var(--val-bg-2)]"}
+        hover:border-[var(--val-red)] hover:bg-[rgba(255,70,85,0.08)] hover:translate-x-[-3px]`}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <span className="w-11 h-11 shrink-0 flex items-center justify-center overflow-hidden">
+        {tile}
+      </span>
+      {/* label + status — revealed when the rail expands */}
+      <span className="min-w-0 whitespace-nowrap opacity-0 -translate-x-2 group-hover/rail:opacity-100 group-hover/rail:translate-x-0 transition-all duration-300">
+        <span className={`block font-cond font-bold text-xs tracking-[0.15em] uppercase ${dim ? "text-[var(--val-gray)]" : "text-[var(--val-off)]"}`}>
+          {label}
+        </span>
+        <span className="flex items-center gap-1.5 font-cond text-[10px] tracking-[0.1em] uppercase text-[var(--val-gray)]">
+          {online && <span className="w-1.5 h-1.5 rounded-full bg-[var(--val-teal)] anim-pulse-dot" />}
+          {status}
+        </span>
+      </span>
+    </Tag>
+  );
+}
+
+function PartyRail({ onSelect }) {
+  const github = socials.find((s) => s.name === "GitHub");
+  const linkedin = socials.find((s) => s.name === "LinkedIn");
+  const friendTiles = projects.filter((p) => p.image).slice(0, 3);
+  let delay = 0;
+  const next = () => (delay += 60);
+
+  return (
+    <aside className="group/rail absolute inset-y-0 right-0 z-30 hidden lg:flex flex-col gap-2 py-3 px-2 w-16 hover:w-72 transition-[width] duration-300 ease-out border-l border-[var(--val-line)] bg-[rgba(8,14,20,0.55)] hover:bg-[rgba(8,14,20,0.94)] backdrop-blur-sm overflow-y-auto overflow-x-hidden val-scroll">
+      <span className="font-cond text-[9px] tracking-[0.2em] text-[var(--val-gray)] uppercase self-center group-hover/rail:self-start group-hover/rail:pl-1 transition-all">
+        Party
+      </span>
+      <RailRow
+        tile={<span className="font-cond font-bold text-xs text-[var(--val-off)]">GH</span>}
+        label="GitHub"
+        status={`${github?.handle} · online`}
+        online
+        href={github?.url}
+        delay={next()}
+      />
+      <RailRow
+        tile={<span className="font-cond font-bold text-xs text-[var(--val-off)]">in</span>}
+        label="LinkedIn"
+        status="1,900+ followers · online"
+        online
+        href={linkedin?.url}
+        delay={next()}
+      />
+      <RailRow
+        tile={<span className="text-sm text-[var(--val-off)]">✉</span>}
+        label="Email"
+        status="DMs open"
+        online
+        href={`mailto:${profile.email}`}
+        delay={next()}
+      />
+      <span className="w-8 h-px bg-[var(--val-line)] my-1 self-center group-hover/rail:w-full transition-all" />
+      {friendTiles.map((p) => (
+        <RailRow
+          key={p.title}
+          tile={<img src={p.image} alt={p.title} className="w-11 h-11 object-cover" />}
+          label={p.title}
+          status="in lobby"
+          online
+          onClick={() => onSelect("PROJECTS")}
+          delay={next()}
+        />
+      ))}
+      {Array.from({ length: 4 }).map((_, i) => (
+        <RailRow
+          key={i}
+          tile={<span className="text-[var(--val-gray)]/50 text-xs select-none">▼</span>}
+          label="Slot open"
+          status="invite yourself →"
+          onClick={() => onSelect("CONTACT")}
+          delay={next()}
+          dim
+        />
+      ))}
+    </aside>
+  );
+}
+
 function PartyChat() {
   const [messages, setMessages] = useState([
     { from: "DEV", text: "o7 — welcome to the lobby. Ask me anything: projects, hackathon wins, skills, resume, contact…" },
@@ -277,7 +368,6 @@ function PlayerCard() {
 export default function HomeTab({ onSelect }) {
   const github = socials.find((s) => s.name === "GitHub");
   const linkedin = socials.find((s) => s.name === "LinkedIn");
-  const friendTiles = projects.filter((p) => p.image).slice(0, 3);
 
   return (
     <div className="relative h-full overflow-hidden">
@@ -412,55 +502,8 @@ export default function HomeTab({ onSelect }) {
       {/* Interactive party chat */}
       <PartyChat />
 
-      {/* Right friends rail */}
-      <aside className="absolute inset-y-0 right-0 w-16 hidden lg:flex flex-col items-center gap-2 py-3 border-l border-[var(--val-line)] bg-[rgba(8,14,20,0.55)] backdrop-blur-sm overflow-y-auto val-scroll">
-        <span className="font-cond text-[9px] tracking-[0.2em] text-[var(--val-gray)] uppercase">Party</span>
-        <a
-          href={github?.url}
-          target="_blank"
-          rel="noreferrer"
-          title="GitHub"
-          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] font-cond font-bold text-xs text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
-        >
-          GH
-        </a>
-        <a
-          href={linkedin?.url}
-          target="_blank"
-          rel="noreferrer"
-          title="LinkedIn"
-          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] font-cond font-bold text-xs text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
-        >
-          in
-        </a>
-        <a
-          href={`mailto:${profile.email}`}
-          title="Email"
-          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] text-sm text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
-        >
-          ✉
-        </a>
-        <span className="w-8 h-px bg-[var(--val-line)] my-1" />
-        {friendTiles.map((p) => (
-          <button
-            key={p.title}
-            onClick={() => onSelect("PROJECTS")}
-            title={p.title}
-            className="relative w-11 h-11 border border-[var(--val-line)] overflow-hidden hover:border-[var(--val-red)] transition-colors cursor-pointer"
-          >
-            <img src={p.image} alt={p.title} className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--val-teal)]" />
-          </button>
-        ))}
-        {Array.from({ length: 4 }).map((_, i) => (
-          <span
-            key={i}
-            className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)]/60 bg-[rgba(236,232,225,0.03)] text-[var(--val-gray)]/50 text-xs select-none"
-          >
-            ▼
-          </span>
-        ))}
-      </aside>
+      {/* Right friends rail — expands on hover like the in-game social panel */}
+      <PartyRail onSelect={onSelect} />
     </div>
   );
 }
