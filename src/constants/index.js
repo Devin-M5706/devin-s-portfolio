@@ -145,8 +145,13 @@ export const achievements = [
     image: "/images/h4h-founders.jpg",
   },
   {
-    title: "NYC Tech Week + Datadog DASH",
-    detail: "a16z speedrun kickoff, Cloudflare + Shopify 'Build for the Agent Era', Atlassian's AI Collective Demo Night, Pinecone's launch party — then Datadog DASH after building on their stack.",
+    title: "Datadog DASH",
+    detail: "Full circle — walked into DASH after getting Datadog Backend Engineering certified and building on their stack. Saw the observability + AI story up close, plus the Datadog for Startups event with founders, investors, and CEOs in the room.",
+    image: "/images/datadog-dash.png",
+  },
+  {
+    title: "NYC Tech Week",
+    detail: "1,700+ events across Manhattan and Brooklyn: a16z speedrun kickoff, Cloudflare + Shopify's 'Build for the Agent Era' (hit different as someone shipping agentic pipelines), Atlassian's AI Collective Demo Night, and Pinecone's launch party. Builders > talkers.",
     image: "/images/nyc-techweek.jpg",
   },
   {
