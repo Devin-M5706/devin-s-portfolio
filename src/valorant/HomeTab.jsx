@@ -200,13 +200,18 @@ function PlayerCard() {
         }}
       >
         <img
-          src="/images/agent-art.png"
+          src="/images/player-card.gif"
           alt="Devin Myers"
           className="absolute inset-0 w-full h-full object-cover"
         />
+        {/* dark gradient so READY / rank text stay legible over light art */}
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[var(--val-bg)]/90 via-[var(--val-bg)]/45 to-transparent"
+        />
         {/* READY */}
-        <p className="absolute bottom-[40%] inset-x-0 text-center font-cond text-[10px] tracking-[0.35em] uppercase text-[var(--val-off)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-          Ready
+        <p className="absolute bottom-[40%] inset-x-0 text-center font-cond text-[10px] tracking-[0.35em] uppercase text-[var(--val-off)]">
+          <span className="inline-block bg-[var(--val-bg)]/65 px-3 py-0.5">Ready</span>
         </p>
         {/* gold name bar */}
         <div className="absolute bottom-[33%] inset-x-0 bg-[var(--val-gold)] py-1.5">
@@ -215,8 +220,8 @@ function PlayerCard() {
           </p>
         </div>
         {/* rank subtitle */}
-        <p className="absolute bottom-[28%] inset-x-0 text-center font-cond text-[10px] tracking-[0.18em] uppercase text-[var(--val-off)]/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-          CmpEn // Penn State
+        <p className="absolute bottom-[28%] inset-x-0 text-center font-cond text-[10px] tracking-[0.18em] uppercase text-[var(--val-off)]/90">
+          <span className="inline-block bg-[var(--val-bg)]/65 px-3 py-0.5">CmpEn // Penn State</span>
         </p>
         {/* dim the extended lower section slightly, like the ref */}
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-[26%] bg-[var(--val-bg)]/35" />
