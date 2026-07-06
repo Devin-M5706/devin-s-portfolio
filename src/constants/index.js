@@ -57,6 +57,16 @@ export const leadership = [
     ],
   },
   {
+    title: "Content Creator · TikTok",
+    period: "Apr 2025 — Present · Self-employed",
+    color: "yellow",
+    bullets: [
+      "Post college and computer-engineering advice for students figuring it out in real time — course strategy, hackathons, internship hunting, and what the comp-eng grind actually looks like.",
+      "Actively seek out resources and collaborate with fellow creators — trading content ideas, feedback, and strategy to help each other grow.",
+      "Track the whole journey in public, failures and successes alike — an honest, documented record of progress that keeps me accountable.",
+    ],
+  },
+  {
     title: "FRC Team Founder · FIRST Robotics",
     period: "2022 — 2024 · Richmond, VA",
     color: "red",
