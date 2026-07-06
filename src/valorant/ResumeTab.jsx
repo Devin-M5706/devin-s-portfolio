@@ -57,7 +57,7 @@ export default function ResumeTab() {
                 <img
                   src={a.image}
                   alt={a.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
+                  className={`absolute inset-0 w-full h-full ${a.imageFit === "contain" ? "object-contain" : "object-cover"} opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300`}
                 />
                 <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[var(--val-bg-2)] to-transparent" />
               </div>
