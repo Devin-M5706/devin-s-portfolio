@@ -1,19 +1,54 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import TabShell from "./TabShell";
 import { profile, socials } from "../constants";
+
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+};
 
 export default function ContactTab() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState(null);
+  const [sending, setSending] = useState(false);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`New message from ${form.name || "a visitor"}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus("OPENING YOUR MAIL APP…");
+    if (sending) return;
+
+    // Not configured yet — fall back to the visitor's mail app.
+    if (!EMAILJS.serviceId || !EMAILJS.templateId || !EMAILJS.publicKey) {
+      const subject = encodeURIComponent(`New message from ${form.name || "a visitor"}`);
+      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus("OPENING YOUR MAIL APP…");
+      return;
+    }
+
+    setSending(true);
+    setStatus("SENDING…");
+    try {
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        {
+          from_name: form.name,
+          reply_to: form.email,
+          message: form.message,
+        },
+        { publicKey: EMAILJS.publicKey }
+      );
+      setStatus("MESSAGE SENT — GG ✓");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus(`SEND FAILED — EMAIL ME AT ${profile.email.toUpperCase()}`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -99,8 +134,8 @@ export default function ContactTab() {
                 <textarea name="message" rows={6} value={form.message} onChange={onChange} required placeholder="What are we building together?" className="val-input resize-none" />
               </div>
               <div className="flex items-center gap-4">
-                <button type="submit" className="val-btn text-sm">
-                  Send message →
+                <button type="submit" disabled={sending} className="val-btn text-sm disabled:opacity-60 disabled:pointer-events-none">
+                  {sending ? "Sending…" : "Send message →"}
                 </button>
                 {status && (
                   <p className="font-cond text-xs tracking-[0.2em] text-[var(--val-teal)]">{status}</p>

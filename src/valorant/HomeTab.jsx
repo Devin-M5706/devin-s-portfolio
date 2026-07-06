@@ -203,21 +203,41 @@ function PartyChat() {
     { from: "DEV", text: "o7 — welcome to the lobby. Ask me anything: projects, hackathon wins, skills, resume, contact…" },
   ]);
   const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
   const listRef = useRef(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages]);
+  }, [messages, busy]);
 
-  const send = (e) => {
+  const send = async (e) => {
     e.preventDefault();
     const q = input.trim();
-    if (!q) return;
+    if (!q || busy) return;
     setInput("");
-    setMessages((m) => [...m, { from: "YOU", text: q }]);
-    setTimeout(() => {
+    const history = [...messages, { from: "YOU", text: q }];
+    setMessages(history);
+    setBusy(true);
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: history.map((m) => ({
+            role: m.from === "DEV" ? "assistant" : "user",
+            content: m.text,
+          })),
+        }),
+      });
+      if (!r.ok) throw new Error("chat api unavailable");
+      const { reply } = await r.json();
+      setMessages((m) => [...m, { from: "DEV", text: reply || answerQuestion(q) }]);
+    } catch {
+      // No API (local dev / missing key / error) — fall back to the keyword bot.
       setMessages((m) => [...m, { from: "DEV", text: answerQuestion(q) }]);
-    }, 450);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -231,6 +251,11 @@ function PartyChat() {
             {m.text}
           </p>
         ))}
+        {busy && (
+          <p className="font-cond text-[11px] md:text-xs text-[var(--val-gray)] anim-pulse-dot">
+            <span className="font-semibold text-[var(--val-gold)]">[DEV]:</span> typing…
+          </p>
+        )}
       </div>
       <form
         onSubmit={send}
