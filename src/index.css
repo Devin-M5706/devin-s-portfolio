@@ -1,6 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Barlow:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
+/* VALORANT display font (dafont.com/valorant.font) — caps-only logo face */
+@font-face {
+  font-family: "Valorant";
+  src: url("/fonts/valorant.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ─── VALORANT Palette ────────────────────────────────────────────────────── */
 :root {
   --val-bg: #0f1923;        /* deep navy */
@@ -48,7 +57,7 @@ body {
 /* ─── Tailwind v4 Theme ───────────────────────────────────────────────────── */
 @theme {
   --font-sans: "Barlow", system-ui, sans-serif;
-  --font-display: "Anton", "Barlow Condensed", system-ui, sans-serif;
+  --font-display: "Valorant", "Anton", "Barlow Condensed", system-ui, sans-serif;
   --font-cond: "Barlow Condensed", system-ui, sans-serif;
 
   --color-val-bg: #0f1923;
@@ -64,7 +73,7 @@ body {
 
 /* ─── Utilities ───────────────────────────────────────────────────────────── */
 @layer utilities {
-  .font-display { font-family: "Anton", "Barlow Condensed", system-ui, sans-serif; }
+  .font-display { font-family: "Valorant", "Anton", "Barlow Condensed", system-ui, sans-serif; }
   .font-cond { font-family: "Barlow Condensed", system-ui, sans-serif; }
 
   /* Corner cuts — VALORANT's angular card language */
@@ -96,7 +105,7 @@ body {
 
   /* Big left-menu item (loading-screen style) */
   .lobby-item {
-    font-family: "Anton", "Barlow Condensed", sans-serif;
+    font-family: "Valorant", "Anton", "Barlow Condensed", sans-serif;
     text-transform: uppercase;
     line-height: 0.95;
     letter-spacing: 0.01em;
