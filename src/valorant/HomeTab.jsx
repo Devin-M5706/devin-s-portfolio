@@ -118,7 +118,6 @@ function RailRow({ tile, label, status, online, href, onClick, delay, dim }) {
 function PartyRail({ onSelect }) {
   const github = socials.find((s) => s.name === "GitHub");
   const linkedin = socials.find((s) => s.name === "LinkedIn");
-  const friendTiles = projects.filter((p) => p.image).slice(0, 3);
   let delay = 0;
   const next = () => (delay += 60);
 
@@ -152,18 +151,29 @@ function PartyRail({ onSelect }) {
         delay={next()}
       />
       <span className="w-8 h-px bg-[var(--val-line)] my-1 self-center group-hover/rail:w-full transition-all" />
-      {friendTiles.map((p) => (
-        <RailRow
-          key={p.title}
-          tile={<img src={p.image} alt={p.title} className="w-11 h-11 object-cover" />}
-          label={p.title}
-          status="in lobby"
-          online
-          onClick={() => onSelect("PROJECTS")}
-          delay={next()}
-        />
-      ))}
-      {Array.from({ length: 4 }).map((_, i) => (
+      {projects.map((p) => {
+        const img = p.image ?? p.images?.top;
+        return (
+          <RailRow
+            key={p.title}
+            tile={
+              img ? (
+                <img src={img} alt={p.title} className="w-11 h-11 object-cover" />
+              ) : (
+                <span className="font-display text-sm text-[var(--val-off)]/40 tracking-widest">
+                  {p.title.slice(0, 2).toUpperCase()}
+                </span>
+              )
+            }
+            label={p.title}
+            status="in lobby"
+            online
+            onClick={() => onSelect("PROJECTS")}
+            delay={next()}
+          />
+        );
+      })}
+      {Array.from({ length: 2 }).map((_, i) => (
         <RailRow
           key={i}
           tile={<span className="text-[var(--val-gray)]/50 text-xs select-none">▼</span>}
