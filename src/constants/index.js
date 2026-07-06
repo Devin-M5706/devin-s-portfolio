@@ -137,7 +137,7 @@ export const achievements = [
   {
     title: "Google Engineer Mentorship",
     detail: "Rethread placed Top 10 in North America in the Google Solution Challenge out of thousands of teams — now in direct mentorship with Google engineers. Started by crashing a GDG hackathon at 2am.",
-    image: "/images/google-mentorship.jpg",
+    image: "/images/google-mural.jpg",
   },
   {
     title: "YHack → A Real Company",
