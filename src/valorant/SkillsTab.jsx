@@ -10,7 +10,7 @@ const SKILL_ACCENT = {
 
 export default function SkillsTab() {
   return (
-    <TabShell kicker="Agents" title="SKILLS">
+    <TabShell kicker="Agents" title="SKILLS" num="03">
       {/* Skill classes — agent-select style */}
       <div className="grid sm:grid-cols-2 gap-4 stagger">
         {skills.map((s) => (

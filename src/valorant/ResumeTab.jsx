@@ -1,4 +1,5 @@
 import TabShell from "./TabShell";
+import { ArrowUpRightIcon } from "./icons";
 import { experiences, leadership, education, certification, achievements } from "../constants";
 
 const ACCENTS = {
@@ -40,7 +41,7 @@ function EntryCard({ entry }) {
 
 export default function ResumeTab() {
   return (
-    <TabShell kicker="Career" title="MATCH HISTORY">
+    <TabShell kicker="Career" title="MATCH HISTORY" num="01">
       {/* Career highlights — the flex reel, front and center */}
       <p className="val-kicker mb-4">// Career Highlights</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
@@ -66,7 +67,9 @@ export default function ResumeTab() {
               <h3 className="font-cond font-bold uppercase tracking-[0.08em] text-base text-[var(--val-gold)] mb-2">
                 {a.title}
                 {a.url && (
-                  <span className="ml-2 text-[var(--val-gray)] group-hover:text-[var(--val-red)] transition-colors">↗</span>
+                  <span className="inline-block ml-2 align-[-1px] text-[var(--val-gray)] group-hover:text-[var(--val-red)] transition-colors">
+                    <ArrowUpRightIcon />
+                  </span>
                 )}
               </h3>
               <p className="text-[13px] leading-relaxed text-[var(--val-off)]/75">{a.detail}</p>

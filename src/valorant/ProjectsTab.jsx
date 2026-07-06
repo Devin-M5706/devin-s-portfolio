@@ -7,16 +7,17 @@ function projectImage(p) {
 
 export default function ProjectsTab() {
   return (
-    <TabShell kicker="Collection" title="PROJECTS">
+    <TabShell kicker="Collection" title="PROJECTS" num="02">
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
-        {projects.map((p) => {
+        {projects.map((p, i) => {
           const img = projectImage(p);
+          const featured = i === 0;
           return (
             <article
               key={p.title}
-              className="val-panel cut-both group overflow-hidden hover:-translate-y-1 transition-transform duration-200"
+              className={`val-panel cut-both group overflow-hidden hover:-translate-y-1 transition-transform duration-200 ${featured ? "sm:col-span-2" : ""}`}
             >
-              <div className="relative h-40 bg-[var(--val-bg-3)] overflow-hidden">
+              <div className={`relative ${featured ? "h-56" : "h-40"} bg-[var(--val-bg-3)] overflow-hidden`}>
                 {img ? (
                   <img
                     src={img}

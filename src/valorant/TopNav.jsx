@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { profile, socials } from "../constants";
 import { jukebox } from "./jukebox";
+import { MailIcon, GearIcon, SpeakerIcon } from "./icons";
 
 export const TABS = ["HOME", "RESUME", "PROJECTS", "SKILLS", "CONTACT"];
 
@@ -63,25 +64,25 @@ export default function TopNav({ active, onSelect }) {
             title="Mute — Zedd, 'Clarity' ft. Foxes"
             className="flex items-center gap-1.5 font-cond text-[10px] tracking-[0.15em] uppercase text-[var(--val-teal)] hover:text-[var(--val-off)] transition-colors cursor-pointer"
           >
-            ♪ Clarity
+            <SpeakerIcon size={12} /> Clarity
           </button>
         )}
         <span className="w-px h-5 bg-[var(--val-line)]" />
         <a
           href={`mailto:${profile.email}`}
           title="Email"
-          className="text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors text-base leading-none"
+          className="text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors leading-none"
         >
-          ✉
+          <MailIcon />
         </a>
         <a
           href={github?.url}
           target="_blank"
           rel="noreferrer"
           title="GitHub"
-          className="text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors text-base leading-none"
+          className="text-[var(--val-gray)] hover:text-[var(--val-off)] hover:rotate-45 transition-all duration-300 leading-none"
         >
-          ⚙
+          <GearIcon />
         </a>
       </div>
     </header>

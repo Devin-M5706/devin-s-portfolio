@@ -2,6 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { profile, projects, socials } from "../constants";
 import { answerQuestion } from "./partyBot";
 import { jukebox } from "./jukebox";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  SpeakerIcon,
+  ChevronDownIcon,
+  ArrowUpRightIcon,
+  CrosshairIcon,
+} from "./icons";
 
 // Party slots flanking the player card — each links to a tab.
 // Inner slots are taller than outer ones, like the real PLAY screen.
@@ -128,7 +137,7 @@ function PartyRail({ onSelect }) {
         Party
       </span>
       <RailRow
-        tile={<span className="font-cond font-bold text-xs text-[var(--val-off)]">GH</span>}
+        tile={<span className="text-[var(--val-off)]"><GitHubIcon size={17} /></span>}
         label="GitHub"
         status={`${github?.handle} · online`}
         online
@@ -136,7 +145,7 @@ function PartyRail({ onSelect }) {
         delay={next()}
       />
       <RailRow
-        tile={<span className="font-cond font-bold text-xs text-[var(--val-off)]">in</span>}
+        tile={<span className="text-[var(--val-off)]"><LinkedInIcon size={16} /></span>}
         label="LinkedIn"
         status="1,900+ followers · online"
         online
@@ -144,7 +153,7 @@ function PartyRail({ onSelect }) {
         delay={next()}
       />
       <RailRow
-        tile={<span className="text-sm text-[var(--val-off)]">✉</span>}
+        tile={<span className="text-[var(--val-off)]"><MailIcon size={16} /></span>}
         label="Email"
         status="DMs open"
         online
@@ -177,7 +186,7 @@ function PartyRail({ onSelect }) {
       {Array.from({ length: 2 }).map((_, i) => (
         <RailRow
           key={i}
-          tile={<span className="text-[var(--val-gray)]/50 text-xs select-none">▼</span>}
+          tile={<span className="text-[var(--val-gray)]/50"><ChevronDownIcon /></span>}
           label="Slot open"
           status="invite yourself →"
           onClick={() => onSelect("CONTACT")}
@@ -338,6 +347,9 @@ function PlayerCard() {
           className="absolute bottom-[64px] right-[6px] w-12 h-[10px] bg-[var(--val-off)]"
           style={{ transform: "rotate(-50deg)", transformOrigin: "right bottom" }}
         />
+        {/* corner brackets */}
+        <span aria-hidden className="absolute top-1 left-1 w-4 h-4 border-t-2 border-l-2 border-[var(--val-off)]/60" />
+        <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60" />
       </div>
 
       {/* diamond ornaments below the card */}
@@ -352,8 +364,8 @@ function PlayerCard() {
             muted ? "border-[var(--val-off)]/25 hover:border-[var(--val-off)]/60" : "border-[var(--val-red)]"
           }`}
         >
-          <span className="-rotate-45 text-[10px] leading-none select-none">
-            {muted ? "🔇" : "🔊"}
+          <span className={`-rotate-45 leading-none ${muted ? "text-[var(--val-gray)]" : "text-[var(--val-teal)]"}`}>
+            <SpeakerIcon size={11} muted={muted} />
           </span>
         </button>
         {loading && (
@@ -457,7 +469,7 @@ export default function HomeTab({ onSelect }) {
                 rel="noreferrer"
                 className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
               >
-                {github?.handle} ↗
+                {github?.handle} <ArrowUpRightIcon />
               </a>
             </div>
             <div>
@@ -470,7 +482,7 @@ export default function HomeTab({ onSelect }) {
                 rel="noreferrer"
                 className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
               >
-                {linkedin?.handle} ↗
+                {linkedin?.handle} <ArrowUpRightIcon />
               </a>
             </div>
           </div>
@@ -492,7 +504,7 @@ export default function HomeTab({ onSelect }) {
             onClick={() => onSelect("SKILLS")}
             className="val-btn val-btn-ghost text-xs md:text-sm bg-[rgba(236,232,225,0.06)]"
           >
-            Practice ⌖
+            Practice <CrosshairIcon />
           </button>
           <button
             onClick={() => onSelect("PROJECTS")}

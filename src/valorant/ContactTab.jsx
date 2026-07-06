@@ -17,7 +17,7 @@ export default function ContactTab() {
   };
 
   return (
-    <TabShell kicker="Comms" title="CONTACT">
+    <TabShell kicker="Comms" title="CONTACT" num="04">
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Left: direct lines + socials */}
         <div className="lg:col-span-5 space-y-4 stagger">
