@@ -53,7 +53,7 @@ export default function ResumeTab() {
             className={`val-panel cut-tl overflow-hidden group hover:bg-[color-mix(in_srgb,var(--val-bg-3)_88%,transparent)] transition-colors block ${a.url ? "cursor-pointer" : ""}`}
           >
             {a.image && (
-              <div className="relative h-56 overflow-hidden bg-[var(--val-bg-3)]">
+              <div className="relative h-72 overflow-hidden bg-[var(--val-bg-3)]">
                 <img
                   src={a.image}
                   alt={a.title}
