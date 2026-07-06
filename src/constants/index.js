@@ -122,6 +122,7 @@ export const achievements = [
     title: "Riot Games HQ",
     detail: "Toured Riot HQ and sat in on a Riot Noir developer panel after the LA Hacks win — deep-dives on Perforce at live-service scale, gameplay engineering day-to-day, and latency budgets for player-facing services.",
     image: "/images/riot-hq.jpg",
+    url: "https://www.linkedin.com/posts/devinmyerscodes_i-almost-missed-my-flight-to-la-but-ugcPost-7455344002633134080-Jlm0/",
   },
   {
     title: "Google Engineer Mentorship",
