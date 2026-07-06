@@ -1,0 +1,461 @@
+import { useEffect, useRef, useState } from "react";
+import { profile, projects, socials } from "../constants";
+import { answerQuestion } from "./partyBot";
+import { jukebox } from "./jukebox";
+
+// Party slots flanking the player card — each links to a tab.
+// Inner slots are taller than outer ones, like the real PLAY screen.
+const LEFT_SLOTS = [
+  { label: "RESUME", tab: "RESUME", tall: false },
+  { label: "PROJECTS", tab: "PROJECTS", tall: true },
+];
+const RIGHT_SLOTS = [
+  { label: "SKILLS", tab: "SKILLS", tall: true },
+  { label: "CONTACT", tab: "CONTACT", tall: false },
+];
+
+// Event-pass milestones from career history
+const PASS_NODES = [
+  { year: "2022", label: "FRC FOUNDER", done: true },
+  { year: "2024", label: "HAOV", done: true },
+  { year: "2025", label: "PRINCETON 🏆", done: true },
+  { year: "2026", label: "4X WINNER", done: true },
+  { year: "2028", label: "GRAD", done: false },
+];
+
+function PartySlot({ slot, onSelect, delay }) {
+  return (
+    <button
+      onClick={() => onSelect(slot.tab)}
+      className={`anim-fade-up hidden sm:flex flex-col items-center justify-center gap-1.5 w-24 md:w-40 lg:w-48 ${
+        slot.tall ? "h-56 md:h-72" : "h-44 md:h-60"
+      } border border-[rgba(236,232,225,0.22)] bg-[rgba(10,18,26,0.25)] hover:bg-[rgba(236,232,225,0.05)] hover:border-[rgba(236,232,225,0.45)] transition-all duration-200 group cursor-pointer`}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <span className="font-cond font-light text-2xl md:text-[28px] text-[var(--val-off)]/70 group-hover:text-[var(--val-red)] transition-colors leading-none select-none">
+        +
+      </span>
+      <span className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-off)]/0 group-hover:text-[var(--val-off)]/80 transition-all duration-200 translate-y-1 group-hover:translate-y-0">
+        {slot.label}
+      </span>
+    </button>
+  );
+}
+
+// Recruiter-bait ticker — broadcast-style strip of career highlights
+const TICKER_ITEMS = [
+  "4X HACKATHON WINNER — UCLA · PRINCETON · PENN STATE · MICHIGAN STATE",
+  "500K+ IMPRESSIONS + A REPLY FROM YANN LECUN",
+  "TOP 10 NORTH AMERICA — GOOGLE SOLUTION CHALLENGE → GOOGLE ENGINEER MENTORSHIP",
+  "TOURED RIOT GAMES HQ + RIOT NOIR DEV PANEL",
+  "FEATURED BY PENN STATE NEWS + COLLEGE OF ENGINEERING",
+  "YHACK BUILD → REAL COMPANY WITH ORIGIN FOUNDATION",
+  "NYC TECH WEEK + DATADOG DASH — A16Z SPEEDRUN KICKOFF",
+  "NOW BUILDING IN UE5 — PATCHES' POSTMATES",
+];
+
+function HighlightTicker({ onSelect }) {
+  return (
+    <button
+      onClick={() => onSelect("RESUME")}
+      title="View career highlights"
+      className="ticker-pause relative z-20 w-full h-9 shrink-0 flex items-center overflow-hidden border-b border-[var(--val-line)] bg-[rgba(255,70,85,0.09)] cursor-pointer"
+    >
+      <span className="relative z-10 h-full shrink-0 flex items-center gap-1.5 px-3 bg-[var(--val-red)] font-cond font-bold text-[11px] tracking-[0.22em] uppercase text-[var(--val-bg)]">
+        ◆ Highlights
+      </span>
+      <div className="ticker-track flex items-center whitespace-nowrap">
+        {[0, 1].map((dup) => (
+          <span key={dup} className="flex items-center">
+            {TICKER_ITEMS.map((item) => (
+              <span
+                key={item}
+                className="flex items-center font-cond font-semibold text-xs tracking-[0.18em] text-[var(--val-gold)]"
+              >
+                <span className="mx-6 text-[var(--val-red)] text-[8px]">◆</span>
+                {item}
+              </span>
+            ))}
+          </span>
+        ))}
+      </div>
+      <span
+        aria-hidden
+        className="absolute right-0 inset-y-0 w-16 bg-gradient-to-l from-[var(--val-bg)] to-transparent"
+      />
+    </button>
+  );
+}
+
+function PartyChat() {
+  const [messages, setMessages] = useState([
+    { from: "DEV", text: "o7 — welcome to the lobby. Ask me anything: projects, hackathon wins, skills, resume, contact…" },
+  ]);
+  const [input, setInput] = useState("");
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages]);
+
+  const send = (e) => {
+    e.preventDefault();
+    const q = input.trim();
+    if (!q) return;
+    setInput("");
+    setMessages((m) => [...m, { from: "YOU", text: q }]);
+    setTimeout(() => {
+      setMessages((m) => [...m, { from: "DEV", text: answerQuestion(q) }]);
+    }, 450);
+  };
+
+  return (
+    <div className="absolute left-3 md:left-4 bottom-3 z-20 w-[calc(100%-6rem)] sm:w-80 md:w-[420px]">
+      <div ref={listRef} className="max-h-36 overflow-y-auto val-scroll space-y-1.5 mb-1.5 pr-1">
+        {messages.map((m, i) => (
+          <p key={i} className="font-cond text-[11px] md:text-xs leading-relaxed text-[var(--val-gray)] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+            <span className={`font-semibold ${m.from === "DEV" ? "text-[var(--val-gold)]" : "text-[var(--val-teal)]"}`}>
+              [{m.from}]:
+            </span>{" "}
+            {m.text}
+          </p>
+        ))}
+      </div>
+      <form
+        onSubmit={send}
+        className="flex items-center gap-2 border border-[var(--val-line)] bg-[rgba(8,14,20,0.65)] backdrop-blur-sm px-3 py-1.5 focus-within:border-[var(--val-off)]/50 transition-colors"
+      >
+        <span className="font-cond font-semibold text-[10px] tracking-[0.2em] uppercase text-[var(--val-red)] shrink-0">
+          Party
+        </span>
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask about my projects, skills, resume…"
+          aria-label="Party chat — ask a question"
+          className="flex-1 min-w-0 bg-transparent outline-none font-cond text-xs text-[var(--val-off)] placeholder:text-[var(--val-gray)]/60"
+        />
+        <button type="submit" className="font-cond text-[10px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors cursor-pointer">
+          Send
+        </button>
+      </form>
+    </div>
+  );
+}
+
+function PlayerCard() {
+  const [muted, setMuted] = useState(!jukebox.isPlaying());
+  const [noTrack, setNoTrack] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  // The jukebox singleton keeps playing across tab switches; just mirror its state.
+  useEffect(() => jukebox.subscribe((playing) => setMuted(!playing)), []);
+
+  const toggleMute = async () => {
+    try {
+      setLoading(true);
+      await jukebox.toggle();
+    } catch {
+      setNoTrack(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="relative flex flex-col items-center anim-fade-up shrink-0" style={{ animationDelay: "60ms" }}>
+      {/* Rank row: gold chevrons, progress bar, level diamond, activity icon */}
+      <div className="relative w-40 md:w-52 h-7 mb-[3px]">
+        <span
+          aria-hidden
+          className="absolute left-0.5 top-0 font-cond font-bold text-[var(--val-gold)] text-sm leading-none tracking-[-0.2em] select-none"
+        >
+          ︽
+        </span>
+        <span aria-hidden className="absolute right-0.5 top-1 flex items-end gap-[2px]">
+          <span className="w-[3px] h-[5px] bg-[var(--val-teal)]" />
+          <span className="w-[3px] h-[8px] bg-[var(--val-teal)]" />
+          <span className="w-[3px] h-[11px] bg-[var(--val-teal)]/50" />
+        </span>
+        {/* progress bar */}
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--val-off)]/90" />
+        {/* level diamond overlapping the bar */}
+        <span className="absolute left-1/2 -translate-x-1/2 bottom-[-11px] z-10 flex items-center">
+          <span aria-hidden className="w-6 h-[2px] bg-[var(--val-off)]/60 mr-[3px]" />
+          <span className="w-[26px] h-[26px] rotate-45 bg-[var(--val-bg)] border border-[var(--val-off)]/70 flex items-center justify-center">
+            <span className="-rotate-45 font-cond font-semibold text-[10px] text-[var(--val-off)] tracking-tight">
+              ’28
+            </span>
+          </span>
+          <span aria-hidden className="w-6 h-[2px] bg-[var(--val-off)]/60 ml-[3px]" />
+        </span>
+      </div>
+
+      {/* Card body with angular clipped bottom — tall like the real player cards */}
+      <div
+        className="relative w-40 md:w-52 h-[340px] md:h-[440px]"
+        style={{
+          clipPath:
+            "polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 40px) 100%, 40px 100%, 0 calc(100% - 56px))",
+        }}
+      >
+        <img
+          src="/images/agent-art.png"
+          alt="Devin Myers"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* READY */}
+        <p className="absolute bottom-[40%] inset-x-0 text-center font-cond text-[10px] tracking-[0.35em] uppercase text-[var(--val-off)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+          Ready
+        </p>
+        {/* gold name bar */}
+        <div className="absolute bottom-[33%] inset-x-0 bg-[var(--val-gold)] py-1.5">
+          <p className="text-center font-cond font-bold text-sm md:text-base tracking-[0.06em] uppercase text-[#3a2c10]">
+            {profile.fullName}
+          </p>
+        </div>
+        {/* rank subtitle */}
+        <p className="absolute bottom-[28%] inset-x-0 text-center font-cond text-[10px] tracking-[0.18em] uppercase text-[var(--val-off)]/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
+          CmpEn // Penn State
+        </p>
+        {/* dim the extended lower section slightly, like the ref */}
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-[26%] bg-[var(--val-bg)]/35" />
+        {/* white side chevrons along the bottom cuts */}
+        <span
+          aria-hidden
+          className="absolute bottom-[64px] left-[6px] w-12 h-[10px] bg-[var(--val-off)]"
+          style={{ transform: "rotate(50deg)", transformOrigin: "left bottom" }}
+        />
+        <span
+          aria-hidden
+          className="absolute bottom-[64px] right-[6px] w-12 h-[10px] bg-[var(--val-off)]"
+          style={{ transform: "rotate(-50deg)", transformOrigin: "right bottom" }}
+        />
+      </div>
+
+      {/* diamond ornaments below the card */}
+      <div className="flex flex-col items-center -mt-1 gap-1.5">
+        <span className="w-5 h-5 rotate-45 border border-[var(--val-off)]/35 bg-[rgba(10,18,26,0.5)] flex items-center justify-center">
+          <span className="w-1.5 h-1.5 bg-[var(--val-off)]/40" />
+        </span>
+        <button
+          onClick={toggleMute}
+          title={muted ? "Unmute — Zedd, 'Clarity' ft. Foxes" : "Mute"}
+          className={`w-7 h-7 rotate-45 border bg-[rgba(10,18,26,0.6)] flex items-center justify-center cursor-pointer transition-colors ${
+            muted ? "border-[var(--val-off)]/25 hover:border-[var(--val-off)]/60" : "border-[var(--val-red)]"
+          }`}
+        >
+          <span className="-rotate-45 text-[10px] leading-none select-none">
+            {muted ? "🔇" : "🔊"}
+          </span>
+        </button>
+        {loading && (
+          <p className="font-cond text-[9px] tracking-[0.2em] uppercase text-[var(--val-gray)] anim-pulse-dot">
+            loading…
+          </p>
+        )}
+        {!muted && (
+          <p className="font-cond text-[9px] tracking-[0.2em] uppercase text-[var(--val-teal)] anim-fade-up whitespace-nowrap">
+            ♪ Now playing: Zedd — Clarity ft. Foxes
+          </p>
+        )}
+        {noTrack && (
+          <p className="font-cond text-[9px] tracking-[0.15em] uppercase text-[var(--val-gray)]">
+            no track — add /audio/clarity.mp3
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function HomeTab({ onSelect }) {
+  const github = socials.find((s) => s.name === "GitHub");
+  const linkedin = socials.find((s) => s.name === "LinkedIn");
+  const friendTiles = projects.filter((p) => p.image).slice(0, 3);
+
+  return (
+    <div className="relative h-full overflow-hidden">
+      {/* Background: blurred-map teal like the PLAY screen */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 50% 115%, #17434e 0%, #0f2b37 45%, #0c1b26 100%)",
+        }}
+      />
+      {/* Light beam behind the player card */}
+      <div
+        aria-hidden
+        className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[340px]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(236,232,225,0.10) 0%, rgba(236,232,225,0.03) 40%, transparent 100%)",
+          clipPath: "polygon(30% 0, 70% 0, 100% 100%, 0 100%)",
+        }}
+      />
+      <div aria-hidden className="absolute inset-0 val-hatch opacity-60" />
+
+      <div className="relative z-10 h-full flex flex-col lg:pr-16">
+        <HighlightTicker onSelect={onSelect} />
+
+        {/* Event pass banner */}
+        <div className="mx-auto w-full max-w-lg px-4 mt-4 md:mt-5 anim-fade-up">
+          <div className="relative border border-[var(--val-off)]/25 bg-[linear-gradient(90deg,rgba(189,57,68,0.35),rgba(15,25,35,0.75)_35%,rgba(15,25,35,0.75)_65%,rgba(189,57,68,0.35))]">
+            <p className="text-center font-display text-sm md:text-base tracking-[0.14em] text-[var(--val-gold)] py-2 px-3">
+              PENN STATE CMPEN — CLASS OF ’28 PASS
+            </p>
+          </div>
+          {/* progress nodes */}
+          <div className="flex items-center justify-between px-2 -mt-[1px]">
+            {PASS_NODES.map((n) => (
+              <div key={n.year} className="flex flex-col items-center gap-1 pt-1.5">
+                <span
+                  className={`w-4 h-4 rotate-45 border flex items-center justify-center text-[8px] ${
+                    n.done
+                      ? "bg-[var(--val-teal)]/90 border-[var(--val-teal)] text-[var(--val-bg)]"
+                      : "bg-[var(--val-bg)] border-[var(--val-line)] text-[var(--val-gray)]"
+                  }`}
+                >
+                  <span className="-rotate-45 font-bold">{n.done ? "✓" : ""}</span>
+                </span>
+                <span className="font-cond text-[9px] tracking-[0.15em] text-[var(--val-gray)]">
+                  {n.year} · {n.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Main row: queue info + party slots + player card */}
+        <div className="flex-1 min-h-0 relative flex items-center justify-center gap-3 md:gap-5 px-4">
+          {/* Left queue info */}
+          <div className="absolute left-5 md:left-9 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-5 anim-slide-in">
+            <div>
+              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                Queue
+              </p>
+              <p className="font-cond font-bold text-xl tracking-[0.1em] uppercase flex items-center gap-2">
+                Open to work
+                <span className="w-2 h-2 rounded-full bg-[var(--val-teal)] anim-pulse-dot" />
+              </p>
+            </div>
+            <div>
+              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                Party code
+              </p>
+              <a
+                href={github?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
+              >
+                {github?.handle} ↗
+              </a>
+            </div>
+            <div>
+              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                Party open
+              </p>
+              <a
+                href={linkedin?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
+              >
+                {linkedin?.handle} ↗
+              </a>
+            </div>
+          </div>
+
+          {LEFT_SLOTS.map((s, i) => (
+            <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={120 + i * 80} />
+          ))}
+
+          <PlayerCard />
+
+          {RIGHT_SLOTS.map((s, i) => (
+            <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={280 + i * 80} />
+          ))}
+        </div>
+
+        {/* Bottom action buttons */}
+        <div className="flex items-center justify-center gap-3 px-4 pb-14 md:pb-16 anim-fade-up" style={{ animationDelay: "360ms" }}>
+          <button
+            onClick={() => onSelect("SKILLS")}
+            className="val-btn val-btn-ghost text-xs md:text-sm bg-[rgba(236,232,225,0.06)]"
+          >
+            Practice ⌖
+          </button>
+          <button
+            onClick={() => onSelect("PROJECTS")}
+            className="relative font-cond font-bold uppercase tracking-[0.2em] text-base md:text-lg bg-[var(--val-red)] text-[var(--val-off)] px-12 md:px-16 py-3 border-4 border-[var(--val-bg)] outline outline-1 outline-[var(--val-off)] hover:brightness-110 transition-all cursor-pointer"
+          >
+            Start
+          </button>
+          <button
+            onClick={() => onSelect("CONTACT")}
+            className="val-btn val-btn-ghost text-xs md:text-sm opacity-80"
+          >
+            Leave party
+          </button>
+        </div>
+
+      </div>
+
+      {/* Interactive party chat */}
+      <PartyChat />
+
+      {/* Right friends rail */}
+      <aside className="absolute inset-y-0 right-0 w-16 hidden lg:flex flex-col items-center gap-2 py-3 border-l border-[var(--val-line)] bg-[rgba(8,14,20,0.55)] backdrop-blur-sm overflow-y-auto val-scroll">
+        <span className="font-cond text-[9px] tracking-[0.2em] text-[var(--val-gray)] uppercase">Party</span>
+        <a
+          href={github?.url}
+          target="_blank"
+          rel="noreferrer"
+          title="GitHub"
+          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] font-cond font-bold text-xs text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
+        >
+          GH
+        </a>
+        <a
+          href={linkedin?.url}
+          target="_blank"
+          rel="noreferrer"
+          title="LinkedIn"
+          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] font-cond font-bold text-xs text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
+        >
+          in
+        </a>
+        <a
+          href={`mailto:${profile.email}`}
+          title="Email"
+          className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)] bg-[var(--val-bg-2)] text-sm text-[var(--val-off)] hover:border-[var(--val-red)] transition-colors"
+        >
+          ✉
+        </a>
+        <span className="w-8 h-px bg-[var(--val-line)] my-1" />
+        {friendTiles.map((p) => (
+          <button
+            key={p.title}
+            onClick={() => onSelect("PROJECTS")}
+            title={p.title}
+            className="relative w-11 h-11 border border-[var(--val-line)] overflow-hidden hover:border-[var(--val-red)] transition-colors cursor-pointer"
+          >
+            <img src={p.image} alt={p.title} className="absolute inset-0 w-full h-full object-cover" />
+            <span className="absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--val-teal)]" />
+          </button>
+        ))}
+        {Array.from({ length: 4 }).map((_, i) => (
+          <span
+            key={i}
+            className="w-11 h-11 flex items-center justify-center border border-[var(--val-line)]/60 bg-[rgba(236,232,225,0.03)] text-[var(--val-gray)]/50 text-xs select-none"
+          >
+            ▼
+          </span>
+        ))}
+      </aside>
+    </div>
+  );
+}
