@@ -165,7 +165,7 @@ function PlayerCard() {
   return (
     <div className="relative flex flex-col items-center anim-fade-up shrink-0" style={{ animationDelay: "60ms" }}>
       {/* Rank row: gold chevrons, progress bar, level diamond, activity icon */}
-      <div className="relative w-40 md:w-52 h-7 mb-[3px]">
+      <div className="relative w-48 md:w-64 h-7 mb-[3px]">
         <span
           aria-hidden
           className="absolute left-0.5 top-0 font-cond font-bold text-[var(--val-gold)] text-sm leading-none tracking-[-0.2em] select-none"
@@ -193,7 +193,7 @@ function PlayerCard() {
 
       {/* Card body with angular clipped bottom — tall like the real player cards */}
       <div
-        className="relative w-40 md:w-52 h-[340px] md:h-[440px]"
+        className="relative w-48 md:w-64 h-[360px] md:h-[480px]"
         style={{
           clipPath:
             "polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 40px) 100%, 40px 100%, 0 calc(100% - 56px))",
