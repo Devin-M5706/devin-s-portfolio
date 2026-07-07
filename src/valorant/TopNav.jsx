@@ -3,7 +3,7 @@ import { profile, socials } from "../constants";
 import { jukebox } from "./jukebox";
 import { MailIcon, GearIcon, SpeakerIcon } from "./icons";
 
-export const TABS = ["HOME", "RESUME", "PROJECTS", "SKILLS", "CONTACT"];
+export const TABS = ["HOME", "RESUME", "PROJECTS", "SKILLS", "ABOUT", "CONTACT"];
 
 // Valorant screen names for the big centered title
 const TITLES = {
@@ -11,6 +11,7 @@ const TITLES = {
   RESUME: "CAREER",
   PROJECTS: "COLLECTION",
   SKILLS: "AGENTS",
+  ABOUT: "IDENTITY",
   CONTACT: "SOCIAL",
 };
 

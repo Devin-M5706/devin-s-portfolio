@@ -106,14 +106,17 @@ export function answerQuestion(raw) {
   if (has("hi", "hello", "hey", "sup", "yo", "hows", "how are"))
     return "o7 — welcome to the lobby. Ask me about my projects, hackathon wins, skills, resume, or how to reach me.";
 
+  if (has("anime", "haikyuu", "fullmetal", "alchemist", "frieren"))
+    return "Top three: Haikyuu (the Karasuno grind is the hackathon grind), Fullmetal Alchemist (equivalent exchange is just engineering with consequences), and Frieren. Sports anime is the best motivational content ever made — I will die on this hill.";
+
   if (has("cat", "calico"))
     return "My favorite animal is a calico cat. I will stop mid-sentence for any cat I see in public. This is non-negotiable.";
 
   if (has("easter egg", "secret", "play button", "red play", "hidden"))
     return "You noticed 👀 — that red PLAY at the top isn't decoration. Click it and see where it takes you. That's all I'm saying.";
 
-  if (has("game", "valorant", "play", "rank"))
-    return "Off the clock you'll find me in pickup basketball, rewatching Haikyuu, or posting comp-eng advice on TikTok. In-game rank: CmpEn // Penn State.";
+  if (has("game", "valorant", "play", "rank", "pokemon", "pokémon", "clove", "minecraft player"))
+    return "Valorant (Clove main — the player card should've given it away), Minecraft, and Pokémon. I meta-game with engineering math: EV/IV spreads and damage calcs before every committed turn. Favorite game ever is Pokémon Platinum. Off the sticks: pickup basketball, Haikyuu rewatches, and comp-eng advice on TikTok.";
 
   return "Good question — try asking about: projects, hackathons, skills, languages, experience, leadership, education, or contact. Or just hit START to browse the collection.";
 }

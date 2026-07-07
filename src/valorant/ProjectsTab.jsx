@@ -1,5 +1,6 @@
 import TabShell from "./TabShell";
 import { projects } from "../constants";
+import { ArrowUpRightIcon } from "./icons";
 
 function projectImage(p) {
   return p.image ?? p.images?.top ?? null;
@@ -43,6 +44,30 @@ export default function ProjectsTab() {
                 <p className="text-[13px] leading-relaxed text-[var(--val-off)]/70 mt-1.5">
                   {p.caption}
                 </p>
+                {(p.url || p.demo) && (
+                  <div className="flex items-center gap-4 mt-3">
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-cond text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--val-gray)] hover:text-[var(--val-red)] transition-colors"
+                      >
+                        View repo <ArrowUpRightIcon />
+                      </a>
+                    )}
+                    {p.demo && (
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-cond text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--val-gray)] hover:text-[var(--val-red)] transition-colors"
+                      >
+                        {p.demoLabel ?? "Demo"} <ArrowUpRightIcon />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           );

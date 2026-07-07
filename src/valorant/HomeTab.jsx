@@ -283,7 +283,7 @@ function PartyChat() {
   );
 }
 
-function PlayerCard() {
+function PlayerCard({ onSelect }) {
   const [muted, setMuted] = useState(!jukebox.isPlaying());
   const [noTrack, setNoTrack] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -331,9 +331,15 @@ function PlayerCard() {
         </span>
       </div>
 
-      {/* Card body with angular clipped bottom — tall like the real player cards */}
+      {/* Card body with angular clipped bottom — tall like the real player cards.
+          Clicking it opens the IDENTITY (about me) screen. */}
       <div
-        className="relative w-48 md:w-64 h-[360px] md:h-[480px]"
+        role="button"
+        tabIndex={0}
+        onClick={() => onSelect?.("ABOUT")}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect?.("ABOUT")}
+        title="View identity"
+        className="relative w-48 md:w-64 h-[360px] md:h-[480px] cursor-pointer group/card"
         style={{
           clipPath:
             "polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 40px) 100%, 40px 100%, 0 calc(100% - 56px))",
@@ -379,6 +385,15 @@ function PlayerCard() {
         {/* corner brackets */}
         <span aria-hidden className="absolute top-1 left-1 w-4 h-4 border-t-2 border-l-2 border-[var(--val-off)]/60" />
         <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60" />
+        {/* hover hint — the card opens the IDENTITY screen */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[var(--val-bg)]/40 opacity-0 group-hover/card:opacity-100 transition-opacity duration-200 flex items-center justify-center"
+        >
+          <span className="font-cond font-semibold text-[11px] tracking-[0.3em] uppercase text-[var(--val-off)] border border-[var(--val-off)]/60 bg-[var(--val-bg)]/80 px-4 py-2">
+            View identity ›
+          </span>
+        </div>
       </div>
 
       {/* diamond ornaments below the card */}
@@ -520,7 +535,7 @@ export default function HomeTab({ onSelect }) {
             <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={120 + i * 80} />
           ))}
 
-          <PlayerCard />
+          <PlayerCard onSelect={onSelect} />
 
           {RIGHT_SLOTS.map((s, i) => (
             <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={280 + i * 80} />

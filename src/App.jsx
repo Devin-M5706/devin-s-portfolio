@@ -4,6 +4,7 @@ import HomeTab from "./valorant/HomeTab";
 import ResumeTab from "./valorant/ResumeTab";
 import ProjectsTab from "./valorant/ProjectsTab";
 import SkillsTab from "./valorant/SkillsTab";
+import AboutTab from "./valorant/AboutTab";
 import ContactTab from "./valorant/ContactTab";
 import EggHint from "./valorant/EggHint";
 
@@ -34,8 +35,14 @@ export default function App() {
         {tab === "RESUME" && <ResumeTab />}
         {tab === "PROJECTS" && <ProjectsTab />}
         {tab === "SKILLS" && <SkillsTab />}
+        {tab === "ABOUT" && <AboutTab />}
         {tab === "CONTACT" && <ContactTab />}
       </main>
+      <footer className="shrink-0 border-t border-[var(--val-line)] bg-[var(--val-bg)] px-4 py-1.5 text-center">
+        <p className="font-cond text-[9px] md:text-[10px] tracking-[0.12em] uppercase text-[var(--val-gray)]/70">
+          Fan-made portfolio inspired by VALORANT&apos;s UI — not affiliated with or endorsed by Riot Games.
+        </p>
+      </footer>
       <EggHint active={tab} onSelect={select} />
     </div>
   );

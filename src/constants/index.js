@@ -195,6 +195,7 @@ export const projects = [
     caption: "A full 784→10→10 feedforward network built in redstone — 83% on MNIST. 500K+ LinkedIn impressions and a comment from Yann LeCun (Chief AI Scientist, Meta).",
     color: "green",
     image: "/images/minecraft-nn.jpg",
+    url: "https://github.com/Devin-M5706/MNSIT-NEURAL-NETWORK",
   },
   {
     title: "Lumos.health",
@@ -203,6 +204,7 @@ export const projects = [
     color: "red",
     image: "/images/lumos.jpg",
     imageFit: "contain",
+    url: "https://github.com/Devin-M5706/HackPrinceton26",
   },
   {
     title: "ClaudeDJ",
@@ -220,6 +222,8 @@ export const projects = [
       top: "/images/pixel-truth-top.jpg",
       bottom: "/images/pixel-truth-bottom.jpg",
     },
+    demo: "https://www.psu.edu/news/engineering/story/engineering-undergrads-win-award-roblox-media-literacy-game-la-hacks",
+    demoLabel: "Press",
   },
   {
     title: "Rethread",
@@ -235,6 +239,9 @@ export const projects = [
     caption: "On-device cardiac arrest detection in <90s, automated 911 escalation in <30s — live at handsforhearts.health with Origin Foundation.",
     color: "yellow",
     image: "/images/h4h-founders.jpg",
+    url: "https://github.com/Devin-M5706/Y-Hack26",
+    demo: "https://handsforhearts.health",
+    demoLabel: "Live",
   },
   {
     title: "HAOV Off-Road AV",
@@ -250,6 +257,66 @@ export const projects = [
     color: "cyan",
   },
 ];
+
+// ─── About me (Identity screen — life outside engineering) ───────────────────
+export const aboutMe = {
+  photo: "/images/dev-off-duty.jpg",
+  photoCaption: "OFF DUTY · FIT CHECK",
+  photoNote: "Mirror check mid-shopping run — camera on the strap, because the content never stops.",
+  intro:
+    "Off the clock I'm not staring at a compiler. I'm the guy calling next at the rec, arguing that Haikyuu's Karasuno vs. Nekoma is peak television, filming a TikTok about whatever just went wrong this week, and stopping mid-sentence because a cat walked by. Engineering is what I do — this is who's doing it.",
+  stats: [
+    { label: "Home base", value: "Richmond, VA → State College, PA" },
+    { label: "Currently", value: "Penn State CmpEn · Class of '28" },
+    { label: "Last seen", value: "SF · NYC · New Haven · LA" },
+    { label: "Val main", value: "Clove — obviously" },
+  ],
+  hobbies: [
+    {
+      label: "Gaming",
+      color: "red",
+      wide: true,
+      blurb:
+        "Valorant (Clove main — you saw the player card), Minecraft, and Pokémon. I bring the engineering math into the game: EV/IV spread optimization, damage calcs before committing a turn — if there's a meta, I'm running the numbers on it. Favorite game of all time: Pokémon Platinum, no debate.",
+    },
+    {
+      label: "Hoops",
+      color: "red",
+      blurb:
+        "Pickup basketball is the reset button. I'll call next on any court — the same competitiveness that wins hackathons shows up in the paint.",
+    },
+    {
+      label: "Anime",
+      color: "cyan",
+      blurb:
+        "Haikyuu (the Karasuno grind is literally the hackathon grind), Fullmetal Alchemist (equivalent exchange is just engineering with consequences), and Frieren. Yes, I will explain why sports anime is the best motivational content ever made.",
+    },
+    {
+      label: "Creator",
+      color: "yellow",
+      blurb:
+        "I document the whole college comp-eng journey on TikTok — wins, Ls, course strategy, internship hunting. Public accountability keeps me honest.",
+    },
+    {
+      label: "Music",
+      color: "cyan",
+      blurb:
+        "EDM while I build — Zedd's 'Clarity' is the lobby soundtrack for a reason. If the bass drops, the code compiles. That's science.",
+    },
+    {
+      label: "Cats",
+      color: "yellow",
+      blurb:
+        "Calico cats are my favorite animal. I will stop mid-sentence for any cat I see in public. This is non-negotiable and I've made it everyone's problem.",
+    },
+    {
+      label: "Travel",
+      color: "red",
+      blurb:
+        "Hackathons turned me into a nomad — LA, SF, NYC, New Haven, Princeton. Half my camera roll is airport gates and skylines. Worth it every time.",
+    },
+  ],
+};
 
 // ─── Socials ──────────────────────────────────────────────────────────────────
 export const socials = [
