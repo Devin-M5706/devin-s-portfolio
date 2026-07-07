@@ -45,10 +45,22 @@ export default function TopNav({ active, onSelect }) {
         </nav>
       </div>
 
-      {/* Center: big screen title */}
-      <h1 className="hidden xl:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-off)] pointer-events-none select-none">
-        {TITLES[active]}
-      </h1>
+      {/* Center: big screen title — PLAY links out to the interactive portfolio */}
+      {active === "HOME" ? (
+        <a
+          href="https://devin-m5706.github.io/interactive_portfolio/"
+          target="_blank"
+          rel="noreferrer"
+          title="Open the interactive portfolio"
+          className="hidden xl:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-red)] select-none cursor-pointer transition-all duration-200 hover:scale-110 hover:tracking-[0.24em] hover:brightness-125 hover:drop-shadow-[0_0_12px_rgba(255,70,85,0.6)]"
+        >
+          {TITLES[active]}
+        </a>
+      ) : (
+        <h1 className="hidden xl:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-off)] pointer-events-none select-none">
+          {TITLES[active]}
+        </h1>
+      )}
 
       {/* Right: currency-style stats + icons */}
       <div className="hidden lg:flex items-center gap-4 flex-1 justify-end shrink-0">
