@@ -5,6 +5,7 @@ import ResumeTab from "./valorant/ResumeTab";
 import ProjectsTab from "./valorant/ProjectsTab";
 import SkillsTab from "./valorant/SkillsTab";
 import ContactTab from "./valorant/ContactTab";
+import EggHint from "./valorant/EggHint";
 
 function tabFromHash() {
   const hash = window.location.hash.replace("#", "").toUpperCase();
@@ -35,6 +36,7 @@ export default function App() {
         {tab === "SKILLS" && <SkillsTab />}
         {tab === "CONTACT" && <ContactTab />}
       </main>
+      <EggHint active={tab} onSelect={select} />
     </div>
   );
 }
