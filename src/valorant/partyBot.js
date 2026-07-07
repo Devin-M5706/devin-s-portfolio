@@ -109,6 +109,9 @@ export function answerQuestion(raw) {
   if (has("cat", "calico"))
     return "My favorite animal is a calico cat. I will stop mid-sentence for any cat I see in public. This is non-negotiable.";
 
+  if (has("easter egg", "secret", "play button", "red play", "hidden"))
+    return "You noticed 👀 — that red PLAY at the top isn't decoration. Click it and see where it takes you. That's all I'm saying.";
+
   if (has("game", "valorant", "play", "rank"))
     return "Off the clock you'll find me in pickup basketball, rewatching Haikyuu, or posting comp-eng advice on TikTok. In-game rank: CmpEn // Penn State.";
 

@@ -201,6 +201,7 @@ function PartyRail({ onSelect }) {
 function PartyChat() {
   const [messages, setMessages] = useState([
     { from: "DEV", text: "o7 — welcome to the lobby. Ask me anything: projects, hackathon wins, skills, resume, contact…" },
+    { from: "DEV", text: "psst — that red PLAY up top isn't just a title. click it and see 👀" },
   ]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -241,10 +242,13 @@ function PartyChat() {
   };
 
   return (
-    <div className="absolute left-3 md:left-4 bottom-3 z-20 w-[calc(100%-6rem)] sm:w-80 md:w-[420px]">
-      <div ref={listRef} className="max-h-36 overflow-y-auto val-scroll space-y-1.5 mb-1.5 pr-1">
+    <div className="absolute left-3 md:left-4 bottom-3 z-20 w-[calc(100%-6rem)] sm:w-96 md:w-[520px]">
+      <div
+        ref={listRef}
+        className="max-h-48 md:max-h-56 overflow-y-auto val-scroll space-y-2 mb-1.5 border border-[var(--val-line)]/60 bg-[rgba(8,14,20,0.55)] backdrop-blur-sm px-3 py-2"
+      >
         {messages.map((m, i) => (
-          <p key={i} className="font-cond text-[11px] md:text-xs leading-relaxed text-[var(--val-gray)] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          <p key={i} className="font-cond text-xs md:text-sm leading-relaxed text-[var(--val-off)]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
             <span className={`font-semibold ${m.from === "DEV" ? "text-[var(--val-gold)]" : "text-[var(--val-teal)]"}`}>
               [{m.from}]:
             </span>{" "}
@@ -252,16 +256,16 @@ function PartyChat() {
           </p>
         ))}
         {busy && (
-          <p className="font-cond text-[11px] md:text-xs text-[var(--val-gray)] anim-pulse-dot">
+          <p className="font-cond text-xs md:text-sm text-[var(--val-gray)] anim-pulse-dot">
             <span className="font-semibold text-[var(--val-gold)]">[DEV]:</span> typing…
           </p>
         )}
       </div>
       <form
         onSubmit={send}
-        className="flex items-center gap-2 border border-[var(--val-line)] bg-[rgba(8,14,20,0.65)] backdrop-blur-sm px-3 py-1.5 focus-within:border-[var(--val-off)]/50 transition-colors"
+        className="flex items-center gap-2 border border-[var(--val-line)] bg-[rgba(8,14,20,0.65)] backdrop-blur-sm px-3 py-2 focus-within:border-[var(--val-off)]/50 transition-colors"
       >
-        <span className="font-cond font-semibold text-[10px] tracking-[0.2em] uppercase text-[var(--val-red)] shrink-0">
+        <span className="font-cond font-semibold text-[11px] tracking-[0.2em] uppercase text-[var(--val-red)] shrink-0">
           Party
         </span>
         <input
@@ -269,9 +273,9 @@ function PartyChat() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about my projects, skills, resume…"
           aria-label="Party chat — ask a question"
-          className="flex-1 min-w-0 bg-transparent outline-none font-cond text-xs text-[var(--val-off)] placeholder:text-[var(--val-gray)]/60"
+          className="flex-1 min-w-0 bg-transparent outline-none font-cond text-sm text-[var(--val-off)] placeholder:text-[var(--val-gray)]/60"
         />
-        <button type="submit" className="font-cond text-[10px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors cursor-pointer">
+        <button type="submit" className="font-cond text-[11px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors cursor-pointer">
           Send
         </button>
       </form>
