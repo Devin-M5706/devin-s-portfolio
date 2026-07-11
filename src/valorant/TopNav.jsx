@@ -21,7 +21,7 @@ export default function TopNav({ active, onSelect }) {
   useEffect(() => jukebox.subscribe(setPlaying), []);
 
   return (
-    <header className="relative z-30 flex items-center h-14 px-4 md:px-6 border-b border-[var(--val-line)] bg-[color-mix(in_srgb,var(--val-bg)_82%,transparent)] backdrop-blur-md">
+    <header className="relative z-30 flex items-center h-14 shrink-0 px-4 md:px-6 border-b border-[var(--val-line)] bg-[color-mix(in_srgb,var(--val-bg)_82%,transparent)] backdrop-blur-md">
       {/* Left: back breadcrumb + tabs */}
       <div className="flex items-center gap-4 md:gap-6 flex-1 min-w-0">
         <button
@@ -53,12 +53,12 @@ export default function TopNav({ active, onSelect }) {
           target="_blank"
           rel="noreferrer"
           title="Open the interactive portfolio"
-          className="hidden xl:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-red)] select-none cursor-pointer transition-all duration-200 hover:scale-110 hover:tracking-[0.24em] hover:brightness-125 hover:drop-shadow-[0_0_12px_rgba(255,70,85,0.6)]"
+          className="hidden min-[1360px]:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-red)] select-none cursor-pointer transition-all duration-200 hover:scale-110 hover:tracking-[0.24em] hover:brightness-125 hover:drop-shadow-[0_0_12px_rgba(255,70,85,0.6)]"
         >
           {TITLES[active]}
         </a>
       ) : (
-        <h1 className="hidden xl:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-off)] pointer-events-none select-none">
+        <h1 className="hidden min-[1360px]:block absolute left-1/2 -translate-x-1/2 font-display text-2xl tracking-[0.18em] text-[var(--val-off)] pointer-events-none select-none">
           {TITLES[active]}
         </h1>
       )}

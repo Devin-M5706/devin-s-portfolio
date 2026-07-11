@@ -36,7 +36,7 @@ function PartySlot({ slot, onSelect, delay }) {
   return (
     <button
       onClick={() => onSelect(slot.tab)}
-      className={`anim-fade-up hidden sm:flex flex-col items-center justify-center gap-1.5 w-24 md:w-40 lg:w-48 ${
+      className={`anim-fade-up hidden sm:flex flex-col items-center justify-center gap-1.5 w-24 md:w-40 lg:w-48 lg:max-h-[calc(100dvh-var(--lobby-chrome)+87px)] ${
         slot.tall ? "h-56 md:h-72" : "h-44 md:h-60"
       } border border-[rgba(236,232,225,0.22)] bg-[rgba(10,18,26,0.25)] hover:bg-[rgba(236,232,225,0.05)] hover:border-[rgba(236,232,225,0.45)] transition-all duration-200 group cursor-pointer`}
       style={{ animationDelay: `${delay}ms` }}
@@ -242,7 +242,7 @@ function PartyChat() {
   };
 
   return (
-    <div className="absolute left-3 md:left-4 bottom-3 z-20 w-[calc(100%-6rem)] sm:w-96 md:w-[520px]">
+    <div className="relative z-20 mx-3 mb-3 lg:absolute lg:left-4 lg:bottom-3 lg:mx-0 lg:mb-0 lg:w-[520px]">
       <div
         ref={listRef}
         className="max-h-48 md:max-h-56 overflow-y-auto val-scroll space-y-2 mb-1.5 border border-[var(--val-line)]/60 bg-[rgba(8,14,20,0.55)] backdrop-blur-sm px-3 py-2"
@@ -305,7 +305,7 @@ function PlayerCard({ onSelect }) {
   return (
     <div className="relative flex flex-col items-center anim-fade-up shrink-0" style={{ animationDelay: "60ms" }}>
       {/* Rank row: gold chevrons, progress bar, level diamond, activity icon */}
-      <div className="relative w-48 md:w-64 h-7 mb-[3px]">
+      <div className="relative w-48 md:w-64 lg:w-full h-7 mb-[3px]">
         <span
           aria-hidden
           className="absolute left-0.5 top-0 font-cond font-bold text-[var(--val-gold)] text-sm leading-none tracking-[-0.2em] select-none"
@@ -339,7 +339,7 @@ function PlayerCard({ onSelect }) {
         onClick={() => onSelect?.("ABOUT")}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect?.("ABOUT")}
         title="View identity"
-        className="relative w-48 md:w-64 h-[360px] md:h-[480px] cursor-pointer group/card"
+        className="relative w-48 md:w-64 h-[360px] md:h-[480px] lg:w-auto lg:aspect-[8/15] lg:h-[clamp(160px,calc(100dvh-var(--lobby-chrome)),480px)] cursor-pointer group/card"
         style={{
           clipPath:
             "polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 40px) 100%, 40px 100%, 0 calc(100% - 56px))",
@@ -437,140 +437,144 @@ export default function HomeTab({ onSelect }) {
   const linkedin = socials.find((s) => s.name === "LinkedIn");
 
   return (
-    <div className="relative h-full overflow-hidden">
-      {/* Background: blurred-map teal like the PLAY screen */}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 90% at 50% 115%, #17434e 0%, #0f2b37 45%, #0c1b26 100%)",
-        }}
-      />
-      {/* Light beam behind the player card */}
-      <div
-        aria-hidden
-        className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[340px]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(236,232,225,0.10) 0%, rgba(236,232,225,0.03) 40%, transparent 100%)",
-          clipPath: "polygon(30% 0, 70% 0, 100% 100%, 0 100%)",
-        }}
-      />
-      <div aria-hidden className="absolute inset-0 val-hatch opacity-60" />
+    // Phones/tablets scroll the lobby vertically; on desktop everything fits, so it
+    // still reads as a fixed game screen.
+    <div className="relative h-full overflow-y-auto overflow-x-hidden val-scroll">
+      <div className="relative min-h-full flex">
+        {/* Background: blurred-map teal like the PLAY screen — stretches with content */}
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(120% 90% at 50% 115%, #17434e 0%, #0f2b37 45%, #0c1b26 100%)",
+          }}
+        />
+        {/* Light beam behind the player card */}
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[340px] max-w-full"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(236,232,225,0.10) 0%, rgba(236,232,225,0.03) 40%, transparent 100%)",
+            clipPath: "polygon(30% 0, 70% 0, 100% 100%, 0 100%)",
+          }}
+        />
+        <div aria-hidden className="absolute inset-0 val-hatch opacity-60" />
 
-      <div className="relative z-10 h-full flex flex-col lg:pr-16">
-        <HighlightTicker onSelect={onSelect} />
+        <div className="relative z-10 flex-1 min-w-0 flex flex-col lg:pr-16">
+          <HighlightTicker onSelect={onSelect} />
 
-        {/* Event pass banner */}
-        <div className="mx-auto w-full max-w-lg px-4 mt-4 md:mt-5 anim-fade-up">
-          <div className="relative border border-[var(--val-off)]/25 bg-[linear-gradient(90deg,rgba(189,57,68,0.35),rgba(15,25,35,0.75)_35%,rgba(15,25,35,0.75)_65%,rgba(189,57,68,0.35))]">
-            <p className="text-center font-display text-sm md:text-base tracking-[0.14em] text-[var(--val-gold)] py-2 px-3">
-              PENN STATE CMPEN — CLASS OF ’28 PASS
-            </p>
+          {/* Event pass banner */}
+          <div className="lobby-pass mx-auto w-full max-w-lg px-4 mt-4 md:mt-5 anim-fade-up">
+            <div className="relative border border-[var(--val-off)]/25 bg-[linear-gradient(90deg,rgba(189,57,68,0.35),rgba(15,25,35,0.75)_35%,rgba(15,25,35,0.75)_65%,rgba(189,57,68,0.35))]">
+              <p className="text-center font-display text-sm md:text-base tracking-[0.14em] text-[var(--val-gold)] py-2 px-3">
+                PENN STATE CMPEN — CLASS OF ’28 PASS
+              </p>
+            </div>
+            {/* progress nodes — labels appear from sm up, years always */}
+            <div className="flex items-center justify-between px-2 -mt-[1px]">
+              {PASS_NODES.map((n) => (
+                <div key={n.year} className="flex flex-col items-center gap-1 pt-1.5">
+                  <span
+                    className={`w-4 h-4 rotate-45 border flex items-center justify-center text-[8px] ${
+                      n.done
+                        ? "bg-[var(--val-teal)]/90 border-[var(--val-teal)] text-[var(--val-bg)]"
+                        : "bg-[var(--val-bg)] border-[var(--val-line)] text-[var(--val-gray)]"
+                    }`}
+                  >
+                    <span className="-rotate-45 font-bold">{n.done ? "✓" : ""}</span>
+                  </span>
+                  <span className="font-cond text-[9px] tracking-[0.15em] text-[var(--val-gray)] whitespace-nowrap">
+                    {n.year}
+                    <span className="hidden sm:inline"> · {n.label}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-          {/* progress nodes */}
-          <div className="flex items-center justify-between px-2 -mt-[1px]">
-            {PASS_NODES.map((n) => (
-              <div key={n.year} className="flex flex-col items-center gap-1 pt-1.5">
-                <span
-                  className={`w-4 h-4 rotate-45 border flex items-center justify-center text-[8px] ${
-                    n.done
-                      ? "bg-[var(--val-teal)]/90 border-[var(--val-teal)] text-[var(--val-bg)]"
-                      : "bg-[var(--val-bg)] border-[var(--val-line)] text-[var(--val-gray)]"
-                  }`}
-                >
-                  <span className="-rotate-45 font-bold">{n.done ? "✓" : ""}</span>
-                </span>
-                <span className="font-cond text-[9px] tracking-[0.15em] text-[var(--val-gray)]">
-                  {n.year} · {n.label}
-                </span>
+
+          {/* Main row: queue info + party slots + player card */}
+          <div className="flex-1 lg:min-h-0 relative flex items-center justify-center gap-3 md:gap-5 px-4 py-4 lg:py-0">
+            {/* Left queue info */}
+            <div className="absolute left-5 md:left-9 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-5 anim-slide-in">
+              <div>
+                <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                  Queue
+                </p>
+                <p className="font-cond font-bold text-xl tracking-[0.1em] uppercase flex items-center gap-2">
+                  Open to work
+                  <span className="w-2 h-2 rounded-full bg-[var(--val-teal)] anim-pulse-dot" />
+                </p>
               </div>
+              <div>
+                <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                  Party code
+                </p>
+                <a
+                  href={github?.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
+                >
+                  {github?.handle} <ArrowUpRightIcon />
+                </a>
+              </div>
+              <div>
+                <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
+                  Party open
+                </p>
+                <a
+                  href={linkedin?.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
+                >
+                  {linkedin?.handle} <ArrowUpRightIcon />
+                </a>
+              </div>
+            </div>
+
+            {LEFT_SLOTS.map((s, i) => (
+              <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={120 + i * 80} />
+            ))}
+
+            <PlayerCard onSelect={onSelect} />
+
+            {RIGHT_SLOTS.map((s, i) => (
+              <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={280 + i * 80} />
             ))}
           </div>
-        </div>
 
-        {/* Main row: queue info + party slots + player card */}
-        <div className="flex-1 min-h-0 relative flex items-center justify-center gap-3 md:gap-5 px-4">
-          {/* Left queue info */}
-          <div className="absolute left-5 md:left-9 top-1/2 -translate-y-1/2 hidden md:flex flex-col gap-5 anim-slide-in">
-            <div>
-              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
-                Queue
-              </p>
-              <p className="font-cond font-bold text-xl tracking-[0.1em] uppercase flex items-center gap-2">
-                Open to work
-                <span className="w-2 h-2 rounded-full bg-[var(--val-teal)] anim-pulse-dot" />
-              </p>
-            </div>
-            <div>
-              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
-                Party code
-              </p>
-              <a
-                href={github?.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
-              >
-                {github?.handle} <ArrowUpRightIcon />
-              </a>
-            </div>
-            <div>
-              <p className="font-cond text-[10px] tracking-[0.3em] uppercase text-[var(--val-gray)] mb-1">
-                Party open
-              </p>
-              <a
-                href={linkedin?.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-cond font-semibold text-sm tracking-[0.12em] uppercase hover:text-[var(--val-red)] transition-colors"
-              >
-                {linkedin?.handle} <ArrowUpRightIcon />
-              </a>
-            </div>
+          {/* Bottom action buttons */}
+          <div className="flex flex-wrap items-center justify-center gap-3 px-4 pb-4 lg:pb-14 anim-fade-up" style={{ animationDelay: "360ms" }}>
+            <button
+              onClick={() => onSelect("SKILLS")}
+              className="val-btn val-btn-ghost text-xs md:text-sm bg-[rgba(236,232,225,0.06)]"
+            >
+              Practice <CrosshairIcon />
+            </button>
+            <button
+              onClick={() => onSelect("PROJECTS")}
+              className="relative font-cond font-bold uppercase tracking-[0.2em] text-base md:text-lg bg-[var(--val-red)] text-[var(--val-off)] px-12 md:px-16 py-3 border-4 border-[var(--val-bg)] outline outline-1 outline-[var(--val-off)] hover:brightness-110 transition-all cursor-pointer"
+            >
+              Start
+            </button>
+            <button
+              onClick={() => onSelect("CONTACT")}
+              className="val-btn val-btn-ghost text-xs md:text-sm opacity-80"
+            >
+              Leave party
+            </button>
           </div>
 
-          {LEFT_SLOTS.map((s, i) => (
-            <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={120 + i * 80} />
-          ))}
-
-          <PlayerCard onSelect={onSelect} />
-
-          {RIGHT_SLOTS.map((s, i) => (
-            <PartySlot key={s.label} slot={s} onSelect={onSelect} delay={280 + i * 80} />
-          ))}
+          {/* Interactive party chat — in-flow on small screens, overlay on desktop */}
+          <PartyChat />
         </div>
 
-        {/* Bottom action buttons */}
-        <div className="flex items-center justify-center gap-3 px-4 pb-14 md:pb-16 anim-fade-up" style={{ animationDelay: "360ms" }}>
-          <button
-            onClick={() => onSelect("SKILLS")}
-            className="val-btn val-btn-ghost text-xs md:text-sm bg-[rgba(236,232,225,0.06)]"
-          >
-            Practice <CrosshairIcon />
-          </button>
-          <button
-            onClick={() => onSelect("PROJECTS")}
-            className="relative font-cond font-bold uppercase tracking-[0.2em] text-base md:text-lg bg-[var(--val-red)] text-[var(--val-off)] px-12 md:px-16 py-3 border-4 border-[var(--val-bg)] outline outline-1 outline-[var(--val-off)] hover:brightness-110 transition-all cursor-pointer"
-          >
-            Start
-          </button>
-          <button
-            onClick={() => onSelect("CONTACT")}
-            className="val-btn val-btn-ghost text-xs md:text-sm opacity-80"
-          >
-            Leave party
-          </button>
-        </div>
-
+        {/* Right friends rail — expands on hover like the in-game social panel */}
+        <PartyRail onSelect={onSelect} />
       </div>
-
-      {/* Interactive party chat */}
-      <PartyChat />
-
-      {/* Right friends rail — expands on hover like the in-game social panel */}
-      <PartyRail onSelect={onSelect} />
     </div>
   );
 }
