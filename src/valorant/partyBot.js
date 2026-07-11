@@ -98,7 +98,7 @@ export function answerQuestion(raw) {
     return `Based in ${profile.location} during the semester, originally from Richmond, VA. Recently: NYC Tech Week, Datadog DASH, and SF for the Berkeley AI Hackathon.`;
 
   if (has("project", "built", "build", "portfolio", "made"))
-    return `${projects.length} featured builds: ${projects.map((p) => p.title).join(", ")}. Type any name for details, or hit START.`;
+    return `${projects.length} featured builds: ${projects.map((p) => p.title).join(", ")}. Type any name for details, or open the PROJECTS tab.`;
 
   if (has("who", "about", "yourself", "bio", "intro"))
     return profile.bio;
@@ -118,5 +118,5 @@ export function answerQuestion(raw) {
   if (has("game", "valorant", "play", "rank", "pokemon", "pokémon", "clove", "minecraft player"))
     return "Valorant (Clove main — the player card should've given it away), Minecraft, and Pokémon. I meta-game with engineering math: EV/IV spreads and damage calcs before every committed turn. Favorite game ever is Pokémon Platinum. Off the sticks: pickup basketball, Haikyuu rewatches, and comp-eng advice on TikTok.";
 
-  return "Good question — try asking about: projects, hackathons, skills, languages, experience, leadership, education, or contact. Or just hit START to browse the collection.";
+  return "Good question — try asking about: projects, hackathons, skills, languages, experience, leadership, education, or contact. Or hit START to launch the interactive portfolio.";
 }

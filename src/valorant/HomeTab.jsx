@@ -554,12 +554,15 @@ export default function HomeTab({ onSelect }) {
             >
               Practice <CrosshairIcon />
             </button>
-            <button
-              onClick={() => onSelect("PROJECTS")}
+            <a
+              href="https://devin-m5706.github.io/interactive_portfolio/"
+              target="_blank"
+              rel="noreferrer"
+              title="Open the interactive portfolio"
               className="relative font-cond font-bold uppercase tracking-[0.2em] text-base md:text-lg bg-[var(--val-red)] text-[var(--val-off)] px-12 md:px-16 py-3 border-4 border-[var(--val-bg)] outline outline-1 outline-[var(--val-off)] hover:brightness-110 transition-all cursor-pointer"
             >
               Start
-            </button>
+            </a>
             <button
               onClick={() => onSelect("CONTACT")}
               className="val-btn val-btn-ghost text-xs md:text-sm opacity-80"
