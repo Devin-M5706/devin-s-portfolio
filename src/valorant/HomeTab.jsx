@@ -253,7 +253,7 @@ function PartyChat() {
       {open && (
         <div
           ref={listRef}
-          className="anim-fade-up max-h-48 md:max-h-56 overflow-y-auto val-scroll space-y-2 mb-1.5 border border-[var(--val-line)]/60 bg-[rgba(8,14,20,0.55)] backdrop-blur-sm px-3 py-2"
+          className="val-chat-log anim-chat-open stagger max-h-48 md:max-h-56 overflow-y-auto val-scroll space-y-2 mb-2 px-3.5 py-2.5"
         >
           {messages.map((m, i) => (
             <p key={i} className="font-cond text-xs md:text-sm leading-relaxed text-[var(--val-off)]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
@@ -272,7 +272,7 @@ function PartyChat() {
       )}
       <form
         onSubmit={send}
-        className="flex items-center gap-2 border border-[var(--val-line)] bg-[rgba(8,14,20,0.65)] backdrop-blur-sm px-3 py-2 focus-within:border-[var(--val-off)]/50 transition-colors"
+        className="val-chat-bar flex items-center gap-2 px-4 py-2"
       >
         <span className="font-cond font-semibold text-[11px] tracking-[0.2em] uppercase text-[var(--val-red)] shrink-0">
           Party
@@ -287,7 +287,7 @@ function PartyChat() {
           aria-label="Party chat — ask a question"
           className="flex-1 min-w-0 bg-transparent outline-none font-cond text-sm text-[var(--val-off)] placeholder:text-[var(--val-gray)]/60"
         />
-        <button type="submit" className="font-cond text-[11px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-off)] transition-colors cursor-pointer">
+        <button type="submit" className="font-cond text-[11px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-red)] transition-colors cursor-pointer">
           Send
         </button>
       </form>
