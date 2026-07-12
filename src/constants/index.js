@@ -369,7 +369,13 @@ export const aboutMap = {
       cameraView: { pos: [8.66, 1.5, -4.49], lookAt: [10.66, 1.0, -4.74] },
       facts: [
         { label: "Creator", blurb: hobbyBlurb("Creator") },
-        { label: "Music", blurb: hobbyBlurb("Music") },
+        {
+          label: "Music",
+          blurb: hobbyBlurb("Music"),
+          photo: "/images/halfblood-cover.jpg",
+          photoAlt: "HALFBLOOD album cover by Slayr",
+          photoCaption: "SLAYR · HALFBLOOD · ON REPEAT",
+        },
       ],
     },
     {
