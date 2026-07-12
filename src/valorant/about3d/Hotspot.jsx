@@ -34,23 +34,38 @@ export default function Hotspot({ spot, found, onOpen }) {
 
   return (
     <group>
+      {/* depthTest off + high renderOrder = beacons show through walls,
+          like Valorant's through-wall markers */}
       <mesh
         ref={gem}
         position={[spot.position[0], gemY, spot.position[2]]}
+        renderOrder={999}
         onClick={handleClick}
         onPointerOver={() => (document.body.style.cursor = "pointer")}
         onPointerOut={() => (document.body.style.cursor = "auto")}
       >
         <octahedronGeometry args={[0.38]} />
-        <meshBasicMaterial color={color} transparent opacity={found ? 0.35 : 0.95} />
+        <meshBasicMaterial
+          color={color}
+          transparent
+          opacity={found ? 0.35 : 0.95}
+          depthTest={false}
+        />
       </mesh>
       <mesh
         ref={ring}
         position={[spot.position[0], spot.position[1] + 0.05, spot.position[2]]}
         rotation={[-Math.PI / 2, 0, 0]}
+        renderOrder={998}
       >
         <ringGeometry args={[0.7, 0.85, 32]} />
-        <meshBasicMaterial color={color} transparent opacity={0.4} depthWrite={false} />
+        <meshBasicMaterial
+          color={color}
+          transparent
+          opacity={0.4}
+          depthWrite={false}
+          depthTest={false}
+        />
       </mesh>
     </group>
   );
