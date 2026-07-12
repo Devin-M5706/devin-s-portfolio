@@ -390,7 +390,13 @@ export const aboutMap = {
       cameraView: { pos: [7.49, 1.65, 0.75], lookAt: [11.89, 0.46, 2.88] },
       facts: [
         { label: "Travel", blurb: hobbyBlurb("Travel") },
-        { label: "Cats", blurb: hobbyBlurb("Cats") },
+        {
+          label: "Cats",
+          blurb: hobbyBlurb("Cats"),
+          photo: "/images/calico-cat.jpg",
+          photoAlt: "A sleeping calico cat",
+          photoCaption: "CALICO · NON-NEGOTIABLE",
+        },
       ],
     },
   ],
