@@ -301,7 +301,7 @@ export const aboutMe = {
       label: "Music",
       color: "cyan",
       blurb:
-        "EDM while I build — Zedd's 'Clarity' is the lobby soundtrack for a reason. If the bass drops, the code compiles. That's science.",
+        "EDM while I build — Zedd's 'Clarity' is the lobby soundtrack for a reason. If the bass drops, the code compiles. That's science. Off the clock it's rap and R&B: underground picks like Slayr next to keshi, Kuala, and Tiffany Day on the mainstream side. The playlist has range and so do I.",
     },
     {
       label: "Cats",

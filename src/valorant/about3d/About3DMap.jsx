@@ -119,6 +119,7 @@ export default function About3DMap({ onFallback }) {
   }, []);
 
   const openHotspot = useCallback((id) => {
+    activeRef.current = id; // sync immediately so rapid arrow presses advance
     setActiveId(id);
     setFound((prev) => new Set(prev).add(id));
   }, []);
