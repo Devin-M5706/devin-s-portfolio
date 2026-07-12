@@ -1,9 +1,29 @@
-import { Component, Suspense, useCallback, useEffect, useState } from "react";
+import {
+  Component,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
 import HavenScene from "./HavenScene";
 import PlayerControls from "./PlayerControls";
+import Hotspot from "./Hotspot";
+import FactCard from "./FactCard";
 import { aboutMap } from "../../constants";
+
+const STORAGE_KEY = "about3d-found-v1";
+
+function loadFound() {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "[]"));
+  } catch {
+    return new Set();
+  }
+}
 
 class MapErrorBoundary extends Component {
   state = { failed: false };
@@ -57,10 +77,44 @@ function MapError({ onFallback }) {
 }
 
 export default function About3DMap({ onFallback }) {
+  const [found, setFound] = useState(loadFound);
+  const [activeId, setActiveId] = useState(null);
   const [moveTarget, setMoveTarget] = useState(null);
+  const activeRef = useRef(null);
+
+  useEffect(() => {
+    activeRef.current = activeId;
+  }, [activeId]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify([...found]));
+    } catch {
+      /* private mode — progress just won't persist */
+    }
+  }, [found]);
+
+  const total = aboutMap.hotspots.length;
+  const active = useMemo(
+    () => aboutMap.hotspots.find((h) => h.id === activeId) ?? null,
+    [activeId]
+  );
+  const flyView = useMemo(
+    () => (active ? { ...active.cameraView } : null),
+    [active]
+  );
 
   const handleFloorClick = useCallback((point) => {
+    if (activeRef.current) {
+      setActiveId(null); // first click only closes the card
+      return;
+    }
     setMoveTarget({ point });
+  }, []);
+
+  const openHotspot = useCallback((id) => {
+    setActiveId(id);
+    setFound((prev) => new Set(prev).add(id));
   }, []);
 
   return (
@@ -71,8 +125,20 @@ export default function About3DMap({ onFallback }) {
           <fog attach="fog" args={["#0f1923", 60, 160]} />
           <Suspense fallback={null}>
             <HavenScene onFloorClick={handleFloorClick} />
+            {aboutMap.hotspots.map((spot) => (
+              <Hotspot
+                key={spot.id}
+                spot={spot}
+                found={found.has(spot.id)}
+                onOpen={openHotspot}
+              />
+            ))}
           </Suspense>
-          <PlayerControls moveTarget={moveTarget} flyView={null} locked={false} />
+          <PlayerControls
+            moveTarget={moveTarget}
+            flyView={flyView}
+            locked={activeId !== null}
+          />
         </Canvas>
       </MapErrorBoundary>
 
@@ -81,6 +147,15 @@ export default function About3DMap({ onFallback }) {
         <p className="font-cond text-[10px] tracking-[0.2em] uppercase text-[var(--val-gray)] mt-1">
           Click ground to move · drag to look · click beacons for intel
         </p>
+      </div>
+
+      <div className="absolute top-4 right-4 md:top-6 md:right-8 z-10 pointer-events-none text-right">
+        <p className="font-cond font-semibold text-sm tracking-[0.2em] uppercase text-[var(--val-off)]/90">
+          Intel {found.size}/{total}
+        </p>
+        {found.size === total && (
+          <p className="val-kicker mt-1 anim-fade-up">// Area cleared</p>
+        )}
       </div>
 
       <a
@@ -92,6 +167,15 @@ export default function About3DMap({ onFallback }) {
         Map: “{aboutMap.credit.title}” by {aboutMap.credit.author} ·{" "}
         {aboutMap.credit.license}
       </a>
+
+      {active && (
+        <FactCard
+          spot={active}
+          foundCount={found.size}
+          total={total}
+          onClose={() => setActiveId(null)}
+        />
+      )}
 
       <LoadingOverlay />
     </div>
