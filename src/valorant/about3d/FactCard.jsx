@@ -65,11 +65,8 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
           <h3 className="font-cond font-semibold text-sm tracking-[0.2em] uppercase text-[var(--val-off)]/90">
             {f.label}
           </h3>
-          <p className="text-sm leading-relaxed text-[var(--val-off)]/75 mt-1">
-            {f.blurb}
-          </p>
           {f.photo && (
-            <div className="relative mt-3 cut-both overflow-hidden">
+            <div className="relative mt-2 cut-both overflow-hidden">
               <img src={f.photo} alt={f.photoAlt ?? ""} className="w-full h-auto" />
               {f.photoCaption && (
                 <span className="absolute top-2 left-2 font-cond text-[10px] font-semibold tracking-[0.2em] uppercase bg-[var(--val-bg)]/85 text-[var(--val-red)] px-2 py-1 cut-tl">
@@ -80,6 +77,9 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
               <span aria-hidden className="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-[var(--val-off)]/60" />
             </div>
           )}
+          <p className="text-sm leading-relaxed text-[var(--val-off)]/75 mt-2">
+            {f.blurb}
+          </p>
         </div>
       ))}
       <p className="font-cond text-[10px] tracking-[0.25em] uppercase text-[var(--val-gray)] mt-5">
