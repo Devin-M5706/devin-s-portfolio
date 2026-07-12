@@ -1,21 +1,68 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
-import { Box3, Vector3 } from "three";
+import { Box3, Raycaster, Vector3 } from "three";
 import { aboutMap } from "../../constants";
 
 const MAP_SIZE = 50; // largest horizontal dimension after normalization
 
 export default function HavenScene({ onFloorClick }) {
   const { scene } = useGLTF(aboutMap.model);
+  const rootRef = useRef();
+
+  // dev-only ground probe for authoring hotspot coordinates from the console
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const ray = new Raycaster();
+    window.__about3dGround = (x, z) => {
+      if (!rootRef.current) return [];
+      ray.set(new Vector3(x, 80, z), new Vector3(0, -1, 0));
+      return ray
+        .intersectObject(rootRef.current, true)
+        .slice(0, 4)
+        .map((h) => ({ y: +h.point.y.toFixed(2), name: h.object.name }));
+    };
+    window.__about3dRay = (from, to) => {
+      if (!rootRef.current) return [];
+      const a = new Vector3(...from);
+      const b = new Vector3(...to);
+      const dir = b.clone().sub(a);
+      const seg = new Raycaster(a, dir.clone().normalize(), 0, dir.length());
+      return seg
+        .intersectObject(rootRef.current, true)
+        .slice(0, 3)
+        .map((h) => ({ d: +h.distance.toFixed(2), name: h.object.name.slice(0, 20) }));
+    };
+    return () => {
+      delete window.__about3dGround;
+      delete window.__about3dRay;
+    };
+  }, [scene]);
 
   const { scale, offset } = useMemo(() => {
+    // useGLTF caches the scene object across mounts, and <primitive> applies
+    // scale/position directly to it — reset before measuring so the
+    // normalization is idempotent on remount (tab switches, HMR).
+    scene.position.set(0, 0, 0);
+    scene.scale.set(1, 1, 1);
+    scene.updateMatrixWorld(true);
     const box = new Box3().setFromObject(scene);
     const size = box.getSize(new Vector3());
     const center = box.getCenter(new Vector3());
     const s = MAP_SIZE / Math.max(size.x, size.z);
+
+    // Ground reference: top of the named floor meshes, not the model's min-Y —
+    // the GLB has outlier geometry far below the playable floor.
+    scene.updateMatrixWorld(true);
+    const floorBox = new Box3();
+    scene.traverse((o) => {
+      if (o.isMesh && o.name.toLowerCase().startsWith("sols")) {
+        floorBox.expandByObject(o);
+      }
+    });
+    const floorTop = floorBox.isEmpty() ? box.min.y : floorBox.max.y;
     return {
       scale: s,
-      offset: [-center.x * s, -box.min.y * s, -center.z * s],
+      offset: [-center.x * s, -floorTop * s, -center.z * s],
     };
   }, [scene]);
 
@@ -40,9 +87,17 @@ export default function HavenScene({ onFloorClick }) {
 
   return (
     <group>
-      <hemisphereLight args={["#cfe8ff", "#1a2733", 0.9]} />
-      <directionalLight position={[30, 50, 20]} intensity={1.4} color="#fff3dd" />
-      <primitive object={scene} scale={scale} position={offset} onClick={handleClick} />
+      <ambientLight intensity={0.4} color="#aebdd0" />
+      <hemisphereLight args={["#dfeaf5", "#4a5563", 1.15]} />
+      <directionalLight position={[30, 50, 20]} intensity={1.6} color="#fff3dd" />
+      <directionalLight position={[-25, 30, -20]} intensity={0.55} color="#9db8d6" />
+      <primitive
+        ref={rootRef}
+        object={scene}
+        scale={scale}
+        position={offset}
+        onClick={handleClick}
+      />
     </group>
   );
 }

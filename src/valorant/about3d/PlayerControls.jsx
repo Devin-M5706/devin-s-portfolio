@@ -14,11 +14,21 @@ export default function PlayerControls({ moveTarget, flyView, locked }) {
 
   // spawn once
   useEffect(() => {
-    camera.position.set(...aboutMap.spawn.position);
-    camera.lookAt(...aboutMap.spawn.lookAt);
-    const e = new Euler().setFromQuaternion(camera.quaternion, "YXZ");
-    rig.current.yaw = e.y;
-    rig.current.pitch = e.x;
+    const place = (pos, look) => {
+      camera.position.set(...pos);
+      camera.lookAt(...look);
+      const e = new Euler().setFromQuaternion(camera.quaternion, "YXZ");
+      rig.current.yaw = e.y;
+      rig.current.pitch = e.x;
+    };
+    place(aboutMap.spawn.position, aboutMap.spawn.lookAt);
+    if (import.meta.env.DEV) {
+      // dev-only teleport for authoring camera views from the console
+      window.__about3dTeleport = place;
+      return () => {
+        delete window.__about3dTeleport;
+      };
+    }
   }, [camera]);
 
   // drag to look

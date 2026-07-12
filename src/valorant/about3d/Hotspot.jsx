@@ -8,12 +8,14 @@ export default function Hotspot({ spot, found, onOpen }) {
   const ring = useRef();
   const color = ACCENT[spot.accent] ?? ACCENT.red;
 
+  // spot.position is the ground point: gem floats above it, ring sits on it
+  const gemY = spot.position[1] + 1.2;
+
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
     if (gem.current) {
       gem.current.rotation.y = t * 1.2;
-      gem.current.position.y =
-        spot.position[1] + Math.sin(t * 2 + spot.position[0]) * 0.15;
+      gem.current.position.y = gemY + Math.sin(t * 2 + spot.position[0]) * 0.15;
     }
     if (ring.current) {
       const pulse = 1 + 0.18 * Math.sin(t * 3);
@@ -34,17 +36,17 @@ export default function Hotspot({ spot, found, onOpen }) {
     <group>
       <mesh
         ref={gem}
-        position={spot.position}
+        position={[spot.position[0], gemY, spot.position[2]]}
         onClick={handleClick}
         onPointerOver={() => (document.body.style.cursor = "pointer")}
         onPointerOut={() => (document.body.style.cursor = "auto")}
       >
-        <octahedronGeometry args={[0.45]} />
+        <octahedronGeometry args={[0.38]} />
         <meshBasicMaterial color={color} transparent opacity={found ? 0.35 : 0.95} />
       </mesh>
       <mesh
         ref={ring}
-        position={[spot.position[0], spot.position[1] - 0.6, spot.position[2]]}
+        position={[spot.position[0], spot.position[1] + 0.05, spot.position[2]]}
         rotation={[-Math.PI / 2, 0, 0]}
       >
         <ringGeometry args={[0.7, 0.85, 32]} />
