@@ -33,11 +33,7 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
       <h2 className="font-display text-4xl tracking-wide mt-2">{spot.callout}</h2>
       {spot.photo && (
         <div className="relative mt-4 cut-both overflow-hidden">
-          <img
-            src={spot.photo}
-            alt={spot.photoAlt ?? ""}
-            className="w-full h-48 object-cover object-top"
-          />
+          <img src={spot.photo} alt={spot.photoAlt ?? ""} className="w-full h-auto" />
           {spot.photoCaption && (
             <span className="absolute top-2 left-2 font-cond text-[10px] font-semibold tracking-[0.2em] uppercase bg-[var(--val-bg)]/85 text-[var(--val-red)] px-2 py-1 cut-tl">
               {spot.photoCaption}
