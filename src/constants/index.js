@@ -375,13 +375,6 @@ export const aboutMap = {
           photoAlt: "@804.dev_ TikTok profile with pinned videos",
           photoCaption: "@804.DEV_ · THE DAILY LOG",
         },
-        {
-          label: "Music",
-          blurb: hobbyBlurb("Music"),
-          photo: "/images/halfblood-cover.jpg",
-          photoAlt: "HALFBLOOD album cover by Slayr",
-          photoCaption: "SLAYR · HALFBLOOD · ON REPEAT",
-        },
       ],
     },
     {
@@ -393,6 +386,23 @@ export const aboutMap = {
       facts: [
         { label: "Hoops", blurb: hobbyBlurb("Hoops") },
         { label: "Anime", blurb: hobbyBlurb("Anime") },
+      ],
+    },
+    {
+      // beacon floats on the garden ledge by the golden horns, under the sakura
+      id: "garden",
+      callout: "GARDEN",
+      accent: "gold",
+      position: [18.5, 1.5, 1],
+      cameraView: { pos: [16.5, 1.9, -0.5], lookAt: [18.5, 2.7, 1] },
+      facts: [
+        {
+          label: "Music",
+          blurb: hobbyBlurb("Music"),
+          photo: "/images/halfblood-cover.jpg",
+          photoAlt: "HALFBLOOD album cover by Slayr",
+          photoCaption: "SLAYR · HALFBLOOD · ON REPEAT",
+        },
       ],
     },
     {
