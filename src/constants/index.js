@@ -295,7 +295,7 @@ export const aboutMe = {
       label: "Creator",
       color: "yellow",
       blurb:
-        "I document the whole college comp-eng journey on TikTok — wins, Ls, course strategy, internship hunting. Public accountability keeps me honest.",
+        "@804.dev_ on TikTok — documenting the whole college comp-eng journey: a running Day 1–29 computer engineering advice streak, daily LeetCode solves, hackathon runs from an LA Hacks win to Cal Hacks AI, stops at Datadog and Riot Games, and the internship hunt for the big '26 — wins, Ls, and whatever broke this week. Public accountability keeps me honest.",
     },
     {
       label: "Music",
@@ -368,7 +368,13 @@ export const aboutMap = {
       position: [10.66, 0, -4.74],
       cameraView: { pos: [8.66, 1.5, -4.49], lookAt: [10.66, 1.0, -4.74] },
       facts: [
-        { label: "Creator", blurb: hobbyBlurb("Creator") },
+        {
+          label: "Creator",
+          blurb: hobbyBlurb("Creator"),
+          photo: "/images/tiktok-804dev.jpg",
+          photoAlt: "@804.dev_ TikTok profile with pinned videos",
+          photoCaption: "@804.DEV_ · THE DAILY LOG",
+        },
         {
           label: "Music",
           blurb: hobbyBlurb("Music"),
