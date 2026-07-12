@@ -47,6 +47,7 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
         <div className="relative mt-4 cut-both overflow-hidden mx-auto h-80 aspect-[9/16]">
           <video
             src={spot.video}
+            poster={spot.videoPoster}
             controls
             muted
             autoPlay
