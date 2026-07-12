@@ -47,6 +47,22 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
           <span aria-hidden className="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-[var(--val-off)]/60" />
         </div>
       )}
+      {spot.video && (
+        <div className="relative mt-4 cut-both overflow-hidden">
+          <video
+            src={spot.video}
+            controls
+            muted
+            autoPlay
+            loop
+            playsInline
+            preload="metadata"
+            className="w-full max-h-72 bg-[var(--val-bg)]"
+          />
+          <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60 pointer-events-none" />
+          <span aria-hidden className="absolute top-1 left-1 w-4 h-4 border-t-2 border-l-2 border-[var(--val-off)]/60 pointer-events-none" />
+        </div>
+      )}
       {spot.facts.map((f) => (
         <div key={f.label} className="mt-4">
           <h3 className="font-cond font-semibold text-sm tracking-[0.2em] uppercase text-[var(--val-off)]/90">

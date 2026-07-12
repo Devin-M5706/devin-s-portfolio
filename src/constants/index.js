@@ -357,6 +357,7 @@ export const aboutMap = {
       accent: "red",
       position: [11.62, 0, -0.77],
       cameraView: { pos: [12.84, 0.85, -1.76], lookAt: [8.13, -1.14, 2.77] },
+      video: "/videos/valorant-card-story.mp4",
       facts: [{ label: "Gaming", blurb: hobbyBlurb("Gaming") }],
     },
     {
