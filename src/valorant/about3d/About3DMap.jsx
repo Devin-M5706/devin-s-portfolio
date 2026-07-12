@@ -123,6 +123,23 @@ export default function About3DMap({ onFallback }) {
     setFound((prev) => new Set(prev).add(id));
   }, []);
 
+  // ← / → cycle through the waypoints in map order
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (e.target?.tagName === "VIDEO") return; // keep video seek keys working
+      e.preventDefault();
+      const ids = aboutMap.hotspots.map((h) => h.id);
+      const dir = e.key === "ArrowRight" ? 1 : -1;
+      const i = ids.indexOf(activeRef.current);
+      const next =
+        i === -1 ? (dir === 1 ? 0 : ids.length - 1) : (i + dir + ids.length) % ids.length;
+      openHotspot(ids[next]);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openHotspot]);
+
   return (
     <div className="relative h-full bg-[var(--val-bg)]">
       <MapErrorBoundary fallback={<MapError onFallback={onFallback} />}>
@@ -166,7 +183,7 @@ export default function About3DMap({ onFallback }) {
       <div className="absolute top-4 left-4 md:top-6 md:left-8 z-10 pointer-events-none">
         <p className="val-kicker">05 // About me</p>
         <p className="font-cond text-[10px] tracking-[0.2em] uppercase text-[var(--val-gray)] mt-1">
-          Click ground to move · drag to look · click beacons for intel
+          Click ground to move · drag to look · click beacons for intel · ←→ cycle
         </p>
       </div>
 
