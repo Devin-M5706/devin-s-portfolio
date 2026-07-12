@@ -13,6 +13,7 @@ import HavenScene from "./HavenScene";
 import PlayerControls from "./PlayerControls";
 import Hotspot from "./Hotspot";
 import FactCard from "./FactCard";
+import Minimap, { MinimapSnapshot, MinimapTracker } from "./Minimap";
 import { aboutMap } from "../../constants";
 
 const STORAGE_KEY = "about3d-found-v2";
@@ -83,7 +84,9 @@ export default function About3DMap({ onFallback }) {
   // bumped when the WebGL context is lost — remounts the Canvas with a fresh
   // canvas element (and context), self-healing StrictMode races and GPU resets
   const [glKey, setGlKey] = useState(0);
+  const [minimapUrl, setMinimapUrl] = useState(null);
   const activeRef = useRef(null);
+  const minimapMarkerRef = useRef(null);
 
   useEffect(() => {
     activeRef.current = activeId;
@@ -148,12 +151,14 @@ export default function About3DMap({ onFallback }) {
                 onOpen={openHotspot}
               />
             ))}
+            <MinimapSnapshot onReady={setMinimapUrl} />
           </Suspense>
           <PlayerControls
             moveTarget={moveTarget}
             flyView={flyView}
             locked={activeId !== null}
           />
+          <MinimapTracker markerRef={minimapMarkerRef} />
         </Canvas>
       </MapErrorBoundary>
 
@@ -182,6 +187,14 @@ export default function About3DMap({ onFallback }) {
         Map: “{aboutMap.credit.title}” by {aboutMap.credit.author} ·{" "}
         {aboutMap.credit.license}
       </a>
+
+      {!active && (
+        <Minimap
+          found={found}
+          markerRef={minimapMarkerRef}
+          snapshotUrl={minimapUrl}
+        />
+      )}
 
       {active && (
         <FactCard

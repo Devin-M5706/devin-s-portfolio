@@ -33,7 +33,7 @@ export default function Hotspot({ spot, found, onOpen }) {
   };
 
   return (
-    <group>
+    <group userData={{ minimapHide: true }}>
       {/* depthTest off + high renderOrder = beacons show through walls,
           like Valorant's through-wall markers */}
       <mesh
