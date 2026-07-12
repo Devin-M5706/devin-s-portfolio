@@ -346,6 +346,9 @@ export const aboutMap = {
       accent: "red",
       position: [14.32, 0, -4.82],
       cameraView: { pos: [16.9, 1.6, -5.1], lookAt: [14.32, 1.2, -4.82] },
+      photo: aboutMe.photo,
+      photoCaption: aboutMe.photoCaption,
+      photoAlt: `${profile.fullName} — off duty`,
       facts: [{ label: "Who's behind the keyboard", blurb: aboutMe.intro }],
     },
     {
