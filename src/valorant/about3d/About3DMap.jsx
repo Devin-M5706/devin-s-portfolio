@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { Canvas } from "@react-three/fiber";
-import { PerspectiveCamera, useProgress } from "@react-three/drei";
+import { PerspectiveCamera, Sky, useProgress } from "@react-three/drei";
 import HavenScene from "./HavenScene";
 import PlayerControls from "./PlayerControls";
 import Hotspot from "./Hotspot";
@@ -139,8 +139,9 @@ export default function About3DMap({ onFallback }) {
           {/* declarative camera: owned by this tree, so StrictMode remounts
               and R3F internals can never leave a stale default camera */}
           <PerspectiveCamera makeDefault fov={60} near={0.1} far={300} userData={{ about3d: true }} />
-          <color attach="background" args={["#0f1923"]} />
-          <fog attach="fog" args={["#0f1923", 60, 160]} />
+          {/* bright sunny sky; sun sits where the key light shines from */}
+          <Sky distance={250} sunPosition={[30, 50, 20]} turbidity={3} rayleigh={2.5} />
+          <fog attach="fog" args={["#cfe0ee", 60, 170]} />
           <Suspense fallback={null}>
             <HavenScene onFloorClick={handleFloorClick} />
             {aboutMap.hotspots.map((spot) => (
@@ -193,6 +194,7 @@ export default function About3DMap({ onFallback }) {
           found={found}
           markerRef={minimapMarkerRef}
           snapshotUrl={minimapUrl}
+          onOpen={openHotspot}
         />
       )}
 

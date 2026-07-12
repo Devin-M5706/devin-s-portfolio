@@ -100,7 +100,7 @@ export function MinimapTracker({ markerRef }) {
   return null;
 }
 
-export default function Minimap({ found, markerRef, snapshotUrl }) {
+export default function Minimap({ found, markerRef, snapshotUrl, onOpen }) {
   return (
     <div className="absolute bottom-8 right-4 md:right-8 z-10 pointer-events-none anim-fade-up">
       <div className="val-panel cut-both relative w-40 h-40 md:w-44 md:h-44 overflow-hidden">
@@ -118,9 +118,12 @@ export default function Minimap({ found, markerRef, snapshotUrl }) {
           const color = ACCENT[h.accent] ?? ACCENT.red;
           const isFound = found.has(h.id);
           return (
-            <span
+            <button
               key={h.id}
-              className="absolute w-2 h-2"
+              onClick={() => onOpen(h.id)}
+              title={h.callout}
+              aria-label={`Open ${h.callout} intel`}
+              className="absolute w-2.5 h-2.5 p-0 pointer-events-auto cursor-pointer hover:brightness-150"
               style={{
                 left: `${pct(h.position[0], MAP_BOUNDS.minX, MAP_BOUNDS.maxX)}%`,
                 top: `${pct(h.position[2], MAP_BOUNDS.minZ, MAP_BOUNDS.maxZ)}%`,

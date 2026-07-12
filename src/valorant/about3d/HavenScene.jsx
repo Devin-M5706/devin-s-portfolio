@@ -122,10 +122,10 @@ export default function HavenScene({ onFloorClick }) {
 
   return (
     <group>
-      <ambientLight intensity={0.4} color="#aebdd0" />
-      <hemisphereLight args={["#dfeaf5", "#4a5563", 1.15]} />
-      <directionalLight position={[30, 50, 20]} intensity={1.6} color="#fff3dd" />
-      <directionalLight position={[-25, 30, -20]} intensity={0.55} color="#9db8d6" />
+      <ambientLight intensity={0.5} color="#dbe9f4" />
+      <hemisphereLight args={["#eaf4ff", "#7f8d99", 1.25]} />
+      <directionalLight position={[30, 50, 20]} intensity={1.9} color="#fff2d8" />
+      <directionalLight position={[-25, 30, -20]} intensity={0.5} color="#bcd3ea" />
       <primitive
         ref={rootRef}
         object={scene}
