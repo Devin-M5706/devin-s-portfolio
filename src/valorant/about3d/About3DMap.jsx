@@ -1,7 +1,8 @@
-import { Component, Suspense, useEffect, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Component, Suspense, useCallback, useEffect, useState } from "react";
+import { Canvas } from "@react-three/fiber";
 import { useProgress } from "@react-three/drei";
 import HavenScene from "./HavenScene";
+import PlayerControls from "./PlayerControls";
 import { aboutMap } from "../../constants";
 
 class MapErrorBoundary extends Component {
@@ -12,15 +13,6 @@ class MapErrorBoundary extends Component {
   render() {
     return this.state.failed ? this.props.fallback : this.props.children;
   }
-}
-
-function SpawnCamera() {
-  const camera = useThree((s) => s.camera);
-  useEffect(() => {
-    camera.position.set(...aboutMap.spawn.position);
-    camera.lookAt(...aboutMap.spawn.lookAt);
-  }, [camera]);
-  return null;
 }
 
 function LoadingOverlay() {
@@ -65,16 +57,22 @@ function MapError({ onFallback }) {
 }
 
 export default function About3DMap({ onFallback }) {
+  const [moveTarget, setMoveTarget] = useState(null);
+
+  const handleFloorClick = useCallback((point) => {
+    setMoveTarget({ point });
+  }, []);
+
   return (
     <div className="relative h-full bg-[var(--val-bg)]">
       <MapErrorBoundary fallback={<MapError onFallback={onFallback} />}>
         <Canvas camera={{ fov: 60, near: 0.1, far: 300 }} dpr={[1, 1.5]}>
           <color attach="background" args={["#0f1923"]} />
           <fog attach="fog" args={["#0f1923", 60, 160]} />
-          <SpawnCamera />
           <Suspense fallback={null}>
-            <HavenScene onFloorClick={() => {}} />
+            <HavenScene onFloorClick={handleFloorClick} />
           </Suspense>
+          <PlayerControls moveTarget={moveTarget} flyView={null} locked={false} />
         </Canvas>
       </MapErrorBoundary>
 
