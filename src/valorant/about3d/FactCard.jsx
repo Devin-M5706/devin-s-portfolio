@@ -48,7 +48,7 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
         </div>
       )}
       {spot.video && (
-        <div className="relative mt-4 cut-both overflow-hidden">
+        <div className="relative mt-4 cut-both overflow-hidden mx-auto h-80 aspect-[9/16]">
           <video
             src={spot.video}
             controls
@@ -57,7 +57,7 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
             loop
             playsInline
             preload="metadata"
-            className="w-full max-h-72 bg-[var(--val-bg)]"
+            className="w-full h-full object-cover"
           />
           <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60 pointer-events-none" />
           <span aria-hidden className="absolute top-1 left-1 w-4 h-4 border-t-2 border-l-2 border-[var(--val-off)]/60 pointer-events-none" />
