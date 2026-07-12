@@ -318,6 +318,33 @@ export const aboutMe = {
   ],
 };
 
+// ─── About 3D map (Haven Site C) ──────────────────────────────────────────────
+const hobbyBlurb = (label) =>
+  aboutMe.hobbies.find((h) => h.label === label)?.blurb ?? "";
+
+export const aboutMap = {
+  model: "/models/haven-site-c.glb",
+  credit: {
+    title: "Site C Haven (Valorant Low Poly)",
+    author: "Suhigaray",
+    url: "https://sketchfab.com/3d-models/site-c-haven-valorant-low-poly-06f7449b2a0c409691487ae21444c747",
+    license: "CC-BY-4.0",
+  },
+  eyeHeight: 1.7, // normalized units ≈ meters
+  maxStep: 16, // furthest a single click can glide the camera
+  spawn: { position: [0, 1.7, 20], lookAt: [0, 1.7, 0] },
+  hotspots: [
+    // position = beacon location; cameraView = framed shot when opened.
+    { id: "gaming",  hobby: "Gaming",  accent: "red",  position: [6, 0.8, 4],    cameraView: { pos: [9, 2.2, 7],    lookAt: [6, 0.8, 4] } },
+    { id: "hoops",   hobby: "Hoops",   accent: "red",  position: [-8, 0.8, 6],   cameraView: { pos: [-5, 2.2, 9],   lookAt: [-8, 0.8, 6] } },
+    { id: "anime",   hobby: "Anime",   accent: "teal", position: [12, 0.8, -6],  cameraView: { pos: [9, 2.2, -3],   lookAt: [12, 0.8, -6] } },
+    { id: "creator", hobby: "Creator", accent: "gold", position: [-12, 0.8, -4], cameraView: { pos: [-9, 2.2, -1],  lookAt: [-12, 0.8, -4] } },
+    { id: "music",   hobby: "Music",   accent: "teal", position: [2, 0.8, -12],  cameraView: { pos: [5, 2.2, -9],   lookAt: [2, 0.8, -12] } },
+    { id: "cats",    hobby: "Cats",    accent: "gold", position: [-4, 0.8, -16], cameraView: { pos: [-1, 2.2, -13], lookAt: [-4, 0.8, -16] } },
+    { id: "travel",  hobby: "Travel",  accent: "red",  position: [16, 0.8, 10],  cameraView: { pos: [13, 2.2, 13],  lookAt: [16, 0.8, 10] } },
+  ].map((h) => ({ ...h, blurb: hobbyBlurb(h.hobby) })),
+};
+
 // ─── Socials ──────────────────────────────────────────────────────────────────
 export const socials = [
   { name: "GitHub", handle: "Devin-M5706", url: "https://github.com/Devin-M5706" },
