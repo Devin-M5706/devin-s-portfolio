@@ -8,14 +8,14 @@ import {
   useState,
 } from "react";
 import { Canvas } from "@react-three/fiber";
-import { useProgress } from "@react-three/drei";
+import { PerspectiveCamera, useProgress } from "@react-three/drei";
 import HavenScene from "./HavenScene";
 import PlayerControls from "./PlayerControls";
 import Hotspot from "./Hotspot";
 import FactCard from "./FactCard";
 import { aboutMap } from "../../constants";
 
-const STORAGE_KEY = "about3d-found-v1";
+const STORAGE_KEY = "about3d-found-v2";
 
 function loadFound() {
   try {
@@ -80,6 +80,9 @@ export default function About3DMap({ onFallback }) {
   const [found, setFound] = useState(loadFound);
   const [activeId, setActiveId] = useState(null);
   const [moveTarget, setMoveTarget] = useState(null);
+  // bumped when the WebGL context is lost — remounts the Canvas with a fresh
+  // canvas element (and context), self-healing StrictMode races and GPU resets
+  const [glKey, setGlKey] = useState(0);
   const activeRef = useRef(null);
 
   useEffect(() => {
@@ -120,7 +123,19 @@ export default function About3DMap({ onFallback }) {
   return (
     <div className="relative h-full bg-[var(--val-bg)]">
       <MapErrorBoundary fallback={<MapError onFallback={onFallback} />}>
-        <Canvas camera={{ fov: 60, near: 0.1, far: 300 }} dpr={[1, 1.5]}>
+        <Canvas
+          key={glKey}
+          dpr={[1, 1.5]}
+          onCreated={({ gl }) => {
+            gl.domElement.addEventListener("webglcontextlost", (e) => {
+              e.preventDefault();
+              setTimeout(() => setGlKey((k) => k + 1), 150);
+            });
+          }}
+        >
+          {/* declarative camera: owned by this tree, so StrictMode remounts
+              and R3F internals can never leave a stale default camera */}
+          <PerspectiveCamera makeDefault fov={60} near={0.1} far={300} userData={{ about3d: true }} />
           <color attach="background" args={["#0f1923"]} />
           <fog attach="fog" args={["#0f1923", 60, 160]} />
           <Suspense fallback={null}>

@@ -332,19 +332,64 @@ export const aboutMap = {
   },
   eyeHeight: 1.7, // normalized units ≈ meters; walkable ground sits at y = 0
   maxStep: 16, // furthest a single click can glide the camera
-  spawn: { position: [10.5, 1.7, -6], lookAt: [9, 1.2, -3] },
+  // Spawn reproduces the map author's "enter site" Sketchfab annotation:
+  // under the entrance arch, looking into the site square.
+  spawn: { position: [17.32, 1.7, -5.07], lookAt: [7.55, 0.9, 3.02] },
   hotspots: [
-    // position = ground point of the beacon; cameraView = framed shot when
-    // opened. Authored against the map's stable frame with line-of-sight
-    // verification (see docs/superpowers/plans/2026-07-12-about-3d-map.md).
-    { id: "gaming",  hobby: "Gaming",  accent: "red",  position: [9, 0, -3],      cameraView: { pos: [6.5, 1.9, -5.5],   lookAt: [9, 1.2, -3] } },
-    { id: "creator", hobby: "Creator", accent: "gold", position: [5, 0, -7.5],    cameraView: { pos: [8, 1.9, -6],       lookAt: [5, 1.2, -7.5] } },
-    { id: "anime",   hobby: "Anime",   accent: "teal", position: [6.75, 0, 2.75], cameraView: { pos: [6.75, 1.9, -0.75], lookAt: [6.75, 1.2, 2.75] } },
-    { id: "cats",    hobby: "Cats",    accent: "gold", position: [14.5, 0, -3],   cameraView: { pos: [11.5, 1.9, -3.5],  lookAt: [14.5, 1.2, -3] } },
-    { id: "hoops",   hobby: "Hoops",   accent: "red",  position: [12.5, 0, 1.5],  cameraView: { pos: [12.5, 1.9, -1.5],  lookAt: [12.5, 1.2, 1.5] } },
-    { id: "music",   hobby: "Music",   accent: "teal", position: [17, 0, 1.5],    cameraView: { pos: [17, 1.9, -1],      lookAt: [17, 1.2, 1.5] } },
-    { id: "travel",  hobby: "Travel",  accent: "red",  position: [20.5, 0, -1],   cameraView: { pos: [17.5, 1.9, -1.5],  lookAt: [20.5, 1.2, -1] } },
-  ].map((h) => ({ ...h, blurb: hobbyBlurb(h.hobby) })),
+    // The five POVs mirror the Sketchfab annotations on the source model
+    // (enter site / spike / garage / mid / elevator). position = beacon
+    // ground point; cameraView = the annotation's framing, converted into
+    // this scene's coordinates and nudged out of geometry where needed.
+    {
+      id: "entersite",
+      callout: "ENTER SITE",
+      accent: "red",
+      position: [14.32, 0, -4.82],
+      cameraView: { pos: [16.9, 1.6, -5.1], lookAt: [14.32, 1.2, -4.82] },
+      facts: [{ label: "Who's behind the keyboard", blurb: aboutMe.intro }],
+    },
+    {
+      id: "spike",
+      callout: "SPIKE",
+      accent: "red",
+      position: [11.62, 0, -0.77],
+      cameraView: { pos: [12.84, 0.85, -1.76], lookAt: [8.13, -1.14, 2.77] },
+      facts: [{ label: "Gaming", blurb: hobbyBlurb("Gaming") }],
+    },
+    {
+      id: "garage",
+      callout: "GARAGE",
+      accent: "gold",
+      position: [10.66, 0, -4.74],
+      cameraView: { pos: [8.66, 1.5, -4.49], lookAt: [10.66, 1.0, -4.74] },
+      facts: [
+        { label: "Creator", blurb: hobbyBlurb("Creator") },
+        { label: "Music", blurb: hobbyBlurb("Music") },
+      ],
+    },
+    {
+      id: "mid",
+      callout: "MID",
+      accent: "teal",
+      position: [5.46, 0, -1.13],
+      cameraView: { pos: [10.42, 2.66, 0.68], lookAt: [3.67, -0.47, -3.02] },
+      facts: [
+        { label: "Hoops", blurb: hobbyBlurb("Hoops") },
+        { label: "Anime", blurb: hobbyBlurb("Anime") },
+      ],
+    },
+    {
+      id: "elevator",
+      callout: "ELEVATOR",
+      accent: "teal",
+      position: [10.76, 0.95, 2.57],
+      cameraView: { pos: [7.49, 1.65, 0.75], lookAt: [11.89, 0.46, 2.88] },
+      facts: [
+        { label: "Travel", blurb: hobbyBlurb("Travel") },
+        { label: "Cats", blurb: hobbyBlurb("Cats") },
+      ],
+    },
+  ],
 };
 
 // ─── Socials ──────────────────────────────────────────────────────────────────

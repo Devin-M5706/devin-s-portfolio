@@ -32,9 +32,41 @@ export default function HavenScene({ onFloorClick }) {
         .slice(0, 3)
         .map((h) => ({ d: +h.distance.toFixed(2), name: h.object.name.slice(0, 20) }));
     };
+    window.__about3dRootInfo = () => {
+      let o = rootRef.current;
+      if (!o) return { root: false };
+      let depth = 0;
+      while (o.parent) {
+        o = o.parent;
+        depth++;
+      }
+      return {
+        root: true,
+        visible: rootRef.current.visible,
+        depth,
+        topType: o.type,
+        topIsScene: o.isScene === true,
+        siblings: o.children?.length,
+      };
+    };
+    window.__about3dNode = (name) => {
+      if (!rootRef.current) return null;
+      let found = null;
+      rootRef.current.traverse((o) => {
+        if (!found && o.name === name) found = o;
+      });
+      if (!found) return null;
+      const p = new Vector3();
+      found.getWorldPosition(p);
+      const box = new Box3().setFromObject(found);
+      const c = box.getCenter(new Vector3());
+      return { origin: p.toArray().map((n) => +n.toFixed(2)), center: c.toArray().map((n) => +n.toFixed(2)) };
+    };
     return () => {
       delete window.__about3dGround;
       delete window.__about3dRay;
+      delete window.__about3dNode;
+      delete window.__about3dRootInfo;
     };
   }, [scene]);
 
@@ -70,6 +102,9 @@ export default function HavenScene({ onFloorClick }) {
     if (!e.object.name.toLowerCase().startsWith("sols")) return;
     e.stopPropagation();
     if (e.delta > 5) return; // was a drag, not a click
+    // only walk on the village plane (y = 0) — the GLB has stray floor
+    // meshes at other elevations that rays can reach through gaps
+    if (Math.abs(e.point.y) > 1.5) return;
     if (import.meta.env.DEV && e.nativeEvent?.altKey) {
       const dir = new Vector3();
       e.camera.getWorldDirection(dir);

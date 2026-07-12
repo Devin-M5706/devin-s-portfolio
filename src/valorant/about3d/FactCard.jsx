@@ -14,7 +14,7 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
   }, [onClose]);
 
   return (
-    <aside className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-[min(360px,calc(100%-2rem))] val-panel cut-both p-6 anim-slide-right z-20">
+    <aside className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-[min(380px,calc(100%-2rem))] max-h-[calc(100%-6rem)] overflow-y-auto val-scroll val-panel cut-both p-6 anim-slide-right z-20">
       <span
         aria-hidden
         className="absolute left-0 top-0 bottom-0 w-1"
@@ -30,12 +30,17 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
           [ X ]
         </button>
       </div>
-      <h2 className="font-display text-4xl tracking-wide mt-2">
-        {spot.hobby.toUpperCase()}
-      </h2>
-      <p className="text-sm leading-relaxed text-[var(--val-off)]/80 mt-3">
-        {spot.blurb}
-      </p>
+      <h2 className="font-display text-4xl tracking-wide mt-2">{spot.callout}</h2>
+      {spot.facts.map((f) => (
+        <div key={f.label} className="mt-4">
+          <h3 className="font-cond font-semibold text-sm tracking-[0.2em] uppercase text-[var(--val-off)]/90">
+            {f.label}
+          </h3>
+          <p className="text-sm leading-relaxed text-[var(--val-off)]/75 mt-1">
+            {f.blurb}
+          </p>
+        </div>
+      ))}
       <p className="font-cond text-[10px] tracking-[0.25em] uppercase text-[var(--val-gray)] mt-5">
         Intel {foundCount}/{total} recovered
       </p>
