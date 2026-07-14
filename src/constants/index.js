@@ -262,9 +262,9 @@ export const projects = [
 export const aboutMe = {
   photo: "/images/dev-off-duty.jpg",
   photoCaption: "OFF DUTY · FIT CHECK",
-  photoNote: "Mirror check mid-shopping run — camera on the strap, because the content never stops.",
+  photoNote: "Mirror check on a shopping run. The camera was already on the strap, so it counted as content.",
   intro:
-    "Off the clock I'm not staring at a compiler. I'm the guy calling next at the rec, arguing that Haikyuu's Karasuno vs. Nekoma is peak television, filming a TikTok about whatever just went wrong this week, and stopping mid-sentence because a cat walked by. Engineering is what I do — this is who's doing it.",
+    "Off the clock you'll find me at the rec calling next, rewatching Haikyuu for the third time, or filming a TikTok about whatever broke that week. If a cat walks by while I'm talking, I'm done talking. This tab is everything that isn't on the resume.",
   stats: [
     { label: "Home base", value: "Richmond, VA → State College, PA" },
     { label: "Currently", value: "Penn State CmpEn · Class of '28" },
@@ -277,43 +277,43 @@ export const aboutMe = {
       color: "red",
       wide: true,
       blurb:
-        "Valorant (Clove main — you saw the player card), Minecraft, and Pokémon. I bring the engineering math into the game: EV/IV spread optimization, damage calcs before committing a turn — if there's a meta, I'm running the numbers on it. Favorite game of all time: Pokémon Platinum, no debate.",
+        "Valorant, Minecraft, and Pokémon, in whatever order the week demands. Clove main. I'm the type to sit there doing EV spreads and damage calcs before a battle like it's homework. Pokémon Platinum is the best game ever made and I'm not really open to arguments on that.",
     },
     {
       label: "Hoops",
       color: "red",
       blurb:
-        "Pickup basketball is the reset button. I'll call next on any court — the same competitiveness that wins hackathons shows up in the paint.",
+        "Pickup ball is where I go when my brain is fried. I'll call next at any court, and I care about winning rec games way more than I should.",
     },
     {
       label: "Anime",
       color: "cyan",
       blurb:
-        "Haikyuu (the Karasuno grind is literally the hackathon grind), Fullmetal Alchemist (equivalent exchange is just engineering with consequences), and Frieren. Yes, I will explain why sports anime is the best motivational content ever made.",
+        "Haikyuu is the one I push on everybody. Fullmetal Alchemist: Brotherhood is probably the actual best one. Frieren is the newest thing that got me. I've talked multiple friends into sports anime and none of them have come back to complain.",
     },
     {
       label: "Creator",
       color: "yellow",
       blurb:
-        "@804.dev_ on TikTok — documenting the whole college comp-eng journey: a running Day 1–29 computer engineering advice streak, daily LeetCode solves, hackathon runs from an LA Hacks win to Cal Hacks AI, stops at Datadog and Riot Games, and the internship hunt for the big '26 — wins, Ls, and whatever broke this week. Public accountability keeps me honest.",
+        "@804.dev_ on TikTok. I post the college comp-eng stuff as it happens: a Day 1–29 advice streak, daily LeetCode, hackathon trips from an LA Hacks win to Cal Hacks AI, visits to Datadog and Riot Games, and the hunt for a 2026 internship. Some posts are wins. A lot of them are things breaking. People like the breaking ones more.",
     },
     {
       label: "Music",
       color: "cyan",
       blurb:
-        "EDM while I build — Zedd's 'Clarity' is the lobby soundtrack for a reason. If the bass drops, the code compiles. That's science. Off the clock it's rap and R&B: underground picks like Slayr next to keshi, Kuala, and Tiffany Day on the mainstream side. The playlist has range and so do I.",
+        "EDM while I build. Zedd's 'Clarity' plays in this site's lobby because I never got tired of it. Off the clock it's rap and R&B — Slayr's HALFBLOOD has been on repeat lately, plus keshi, Kuala, and Tiffany Day.",
     },
     {
       label: "Cats",
       color: "yellow",
       blurb:
-        "Calico cats are my favorite animal. I will stop mid-sentence for any cat I see in public. This is non-negotiable and I've made it everyone's problem.",
+        "Calicos are the best animal, full stop. I've stopped mid-sentence for cats enough times that my friends don't even ask anymore, they just wait.",
     },
     {
       label: "Travel",
       color: "red",
       blurb:
-        "Hackathons turned me into a nomad — LA, SF, NYC, New Haven, Princeton. Half my camera roll is airport gates and skylines. Worth it every time.",
+        "Hackathons keep putting me on planes: LA, SF, NYC, New Haven, Princeton. My camera roll is mostly boarding gates and skylines at weird hours. No complaints.",
     },
   ],
 };
