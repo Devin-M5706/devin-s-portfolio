@@ -383,17 +383,21 @@ export const aboutMap = {
       accent: "teal",
       position: [5.46, 0, -1.13],
       cameraView: { pos: [10.42, 2.66, 0.68], lookAt: [3.67, -0.47, -3.02] },
-      photo: "/images/football-pregame.jpg",
-      photoAlt: "Lacing up in the locker room before a football game",
-      photoCaption: "LACES FIRST · GAME DAY",
-      facts: [
+      // side-by-side pair keeps the card short enough to read without scrolling
+      photos: [
         {
-          label: "Hoops",
-          blurb: hobbyBlurb("Hoops"),
-          photo: "/images/hoops-court.jpg",
-          photoAlt: "Squaring up a free throw at the outdoor court",
-          photoCaption: "CALL NEXT · ANY COURT",
+          src: "/images/football-pregame.jpg",
+          alt: "Lacing up in the locker room before a football game",
+          caption: "GAME DAY",
         },
+        {
+          src: "/images/hoops-court.jpg",
+          alt: "Squaring up a free throw at the outdoor court",
+          caption: "CALL NEXT",
+        },
+      ],
+      facts: [
+        { label: "Hoops", blurb: hobbyBlurb("Hoops") },
         {
           label: "Anime",
           blurb: hobbyBlurb("Anime"),

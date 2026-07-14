@@ -6,6 +6,21 @@ const ACCENT = {
   gold: "var(--val-gold)",
 };
 
+function PhotoFrame({ src, alt, caption }) {
+  return (
+    <div className="relative cut-both overflow-hidden">
+      <img src={src} alt={alt ?? ""} className="w-full h-auto" />
+      {caption && (
+        <span className="absolute top-2 left-2 font-cond text-[10px] font-semibold tracking-[0.2em] uppercase bg-[var(--val-bg)]/85 text-[var(--val-red)] px-2 py-1 cut-tl">
+          {caption}
+        </span>
+      )}
+      <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60" />
+      <span aria-hidden className="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-[var(--val-off)]/60" />
+    </div>
+  );
+}
+
 export default function FactCard({ spot, foundCount, total, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -32,15 +47,15 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
       </div>
       <h2 className="font-display text-4xl tracking-wide mt-2">{spot.callout}</h2>
       {spot.photo && (
-        <div className="relative mt-4 cut-both overflow-hidden">
-          <img src={spot.photo} alt={spot.photoAlt ?? ""} className="w-full h-auto" />
-          {spot.photoCaption && (
-            <span className="absolute top-2 left-2 font-cond text-[10px] font-semibold tracking-[0.2em] uppercase bg-[var(--val-bg)]/85 text-[var(--val-red)] px-2 py-1 cut-tl">
-              {spot.photoCaption}
-            </span>
-          )}
-          <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60" />
-          <span aria-hidden className="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-[var(--val-off)]/60" />
+        <div className="mt-4">
+          <PhotoFrame src={spot.photo} alt={spot.photoAlt} caption={spot.photoCaption} />
+        </div>
+      )}
+      {spot.photos && (
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          {spot.photos.map((p) => (
+            <PhotoFrame key={p.src} {...p} />
+          ))}
         </div>
       )}
       {spot.video && (
@@ -66,15 +81,8 @@ export default function FactCard({ spot, foundCount, total, onClose }) {
             {f.label}
           </h3>
           {f.photo && (
-            <div className="relative mt-2 cut-both overflow-hidden">
-              <img src={f.photo} alt={f.photoAlt ?? ""} className="w-full h-auto" />
-              {f.photoCaption && (
-                <span className="absolute top-2 left-2 font-cond text-[10px] font-semibold tracking-[0.2em] uppercase bg-[var(--val-bg)]/85 text-[var(--val-red)] px-2 py-1 cut-tl">
-                  {f.photoCaption}
-                </span>
-              )}
-              <span aria-hidden className="absolute top-1 right-1 w-4 h-4 border-t-2 border-r-2 border-[var(--val-off)]/60" />
-              <span aria-hidden className="absolute bottom-1 left-1 w-4 h-4 border-b-2 border-l-2 border-[var(--val-off)]/60" />
+            <div className="mt-2">
+              <PhotoFrame src={f.photo} alt={f.photoAlt} caption={f.photoCaption} />
             </div>
           )}
           <p className="text-sm leading-relaxed text-[var(--val-off)]/75 mt-2">
