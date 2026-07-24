@@ -272,10 +272,10 @@ function PartyChat() {
       )}
       <form
         onSubmit={send}
-        className="val-chat-bar flex items-center gap-2 px-4 py-2"
+        className="val-chat-bar flex items-center gap-2.5 pl-4 pr-3 py-2.5"
       >
-        <span className="font-cond font-semibold text-[11px] tracking-[0.2em] uppercase text-[var(--val-red)] shrink-0">
-          Party
+        <span className="font-cond text-sm text-[#9db4cc] shrink-0">
+          Party:
         </span>
         <input
           ref={inputRef}
@@ -285,10 +285,18 @@ function PartyChat() {
           onBlur={() => setFocused(false)}
           placeholder="Ask about my projects, skills, resume…"
           aria-label="Party chat — ask a question"
-          className="flex-1 min-w-0 bg-transparent outline-none font-cond text-sm text-[var(--val-off)] placeholder:text-[var(--val-gray)]/60"
+          className="flex-1 min-w-0 bg-transparent outline-none font-cond text-sm text-[var(--val-off)] placeholder:text-[#9db4cc]/45"
         />
-        <button type="submit" className="font-cond text-[11px] tracking-[0.15em] uppercase text-[var(--val-gray)] hover:text-[var(--val-red)] transition-colors cursor-pointer">
-          Send
+        <button
+          type="submit"
+          aria-label="Send message"
+          className="shrink-0 text-[#c3d4e6] hover:text-white transition-colors cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <circle cx="12" cy="12" r="10.2" />
+            <path d="M3.6 12c2.4-3.6 5.2-5.4 8.4-5.4s6 1.8 8.4 5.4c-2.4 3.6-5.2 5.4-8.4 5.4S6 15.6 3.6 12Z" />
+            <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none" />
+          </svg>
         </button>
       </form>
     </div>
