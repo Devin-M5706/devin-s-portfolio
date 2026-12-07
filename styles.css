@@ -127,6 +127,10 @@ h2 {
     max-width: var(--measure);
 }
 
+.intro + .intro {
+    margin-top: 0.8rem;
+}
+
 .news-col > h1:first-child {
     margin-top: 0;
 }
