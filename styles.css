@@ -24,8 +24,8 @@ body {
     font-family: var(--font);
     background: var(--bg);
     color: var(--fg);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -62,43 +62,48 @@ strong {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.4rem 1rem;
-    margin-bottom: 1.6rem;
+    gap: 0.4rem 0.9rem;
+    margin-bottom: 3.5rem;
 }
 
 .title .name {
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: 2.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-transform: lowercase;
     color: var(--fg);
     text-decoration: none;
-    margin-right: 0.5rem;
+    margin-right: 0.6rem;
 }
 
 .title .extra {
-    font-size: 14px;
-    color: var(--faint);
-    text-decoration: none;
-}
-
-.title .extra:hover {
-    color: var(--fg);
+    font-size: 15px;
+    color: var(--muted);
     text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
 }
 
-/* ---- headings: thume.ca-style # marker hanging in the margin ---- */
+.title .extra:hover,
+.title .extra.current {
+    color: var(--fg);
+    text-decoration-color: var(--fg);
+}
+
+/* ---- section labels: "/ experience" ---- */
 
 h1 {
-    position: relative;
-    font-size: 20px;
-    font-weight: 700;
-    margin: 2.6rem 0 1rem;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+    color: var(--faint);
+    margin: 4rem 0 1.4rem;
 }
 
 h1::before {
-    content: "#";
-    position: absolute;
-    left: -1.15em;
-    color: var(--faint);
+    content: "/ ";
 }
 
 h2 {
@@ -125,6 +130,8 @@ h2 {
 
 .intro {
     max-width: var(--measure);
+    font-size: 18px;
+    line-height: 1.75;
 }
 
 .intro + .intro {
@@ -236,6 +243,60 @@ h2 {
     color: var(--fg);
 }
 
+.news-img {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    margin-top: 0.5rem;
+    border: 1px solid var(--rule);
+}
+
+/* ---- photography ---- */
+
+.wide {
+    max-width: 1400px;
+}
+
+.page-intro {
+    max-width: 560px;
+    font-size: 17px;
+    margin-bottom: 2.5rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery figure {
+    margin: 0;
+}
+
+.gallery a {
+    display: block;
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    transition: opacity 0.15s;
+}
+
+.gallery a:hover img {
+    opacity: 0.85;
+}
+
+.gallery figcaption {
+    font-size: 13px;
+    color: var(--faint);
+    margin-top: 0.45rem;
+}
+
 /* ---- simple lists (awards, skills, events) ---- */
 
 .plain {
@@ -295,5 +356,13 @@ h2 {
     .exp-head {
         flex-direction: column;
         gap: 0;
+    }
+
+    .title .name {
+        font-size: 2rem;
+    }
+
+    .intro {
+        font-size: 16.5px;
     }
 }
