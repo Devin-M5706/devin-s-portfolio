@@ -156,6 +156,36 @@ h2 {
     margin: 0 0 1.4rem;
 }
 
+.exp {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 1rem;
+}
+
+.exp-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+    margin-top: 2px;
+}
+
+.exp-logo--text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rule);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.exp-body {
+    min-width: 0;
+}
+
 .exp-head {
     display: flex;
     justify-content: space-between;
@@ -364,5 +394,116 @@ h2 {
 
     .intro {
         font-size: 16.5px;
+    }
+}
+
+/* ---- writing ---- */
+
+.post-list {
+    list-style: none;
+    max-width: var(--measure);
+}
+
+.post-list li {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.post-list .post-title {
+    color: var(--fg);
+    font-weight: 500;
+}
+
+.post-list p {
+    font-size: 14.5px;
+    margin-top: 0.2rem;
+}
+
+/* ---- recruiters ---- */
+
+.recruiter {
+    max-width: var(--measure);
+}
+
+.recruiter-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin-bottom: 0.8rem;
+}
+
+.recruiter-title::before {
+    content: none;
+}
+
+.status-line {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin: 1.2rem 0 0;
+}
+
+.status-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    transform: translateY(-2px);
+}
+
+.target-list p {
+    margin-bottom: 1rem;
+}
+
+.target-list strong,
+.exp-list summary strong {
+    color: var(--fg);
+}
+
+.exp-list details {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.8rem 0;
+}
+
+.exp-list summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--fg);
+    list-style: none;
+}
+
+.exp-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.exp-list summary .when {
+    white-space: normal;
+    text-align: right;
+}
+
+.exp-list details p {
+    margin-top: 0.6rem;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .post-list li {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+
+    .exp-list summary {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .exp-list summary .when {
+        text-align: left;
     }
 }
