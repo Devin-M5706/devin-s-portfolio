@@ -36,3 +36,6 @@ Thumbs.db
 # Build outputs
 build
 *.tsbuildinfo
+
+# Resume kept out of the repo (has personal contact info)
+*.pdf
