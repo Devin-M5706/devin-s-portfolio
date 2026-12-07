@@ -507,3 +507,99 @@ h2 {
         text-align: left;
     }
 }
+
+/* ---- high five: one small text button carrying its own count ---- */
+
+.hf {
+    display: flex;
+    width: fit-content;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin: 1.6rem 0 0;
+    padding-left: 1.1rem;
+    border-left: 1px solid var(--rule);
+}
+
+.hf[hidden] {
+    display: none;
+}
+
+.hf-tap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    color: var(--fg);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.18s ease;
+}
+
+.hf-tap:hover,
+.hf-tap:focus-visible {
+    text-decoration-color: var(--fg);
+    outline: none;
+}
+
+.hf.is-slapped .hf-icon {
+    animation: hf-nod 0.45s ease;
+}
+
+@keyframes hf-nod {
+    0%, 100% { transform: rotate(0); }
+    35% { transform: rotate(-18deg) scale(1.1); }
+    70% { transform: rotate(10deg); }
+}
+
+.hf-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--faint);
+    transition: color 0.25s ease;
+}
+
+.hf.is-mine .hf-icon,
+.hf.is-mine .hf-count {
+    color: var(--fg);
+}
+
+.hf-line {
+    white-space: nowrap;
+}
+
+.hf-count {
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+}
+
+.hf-sub {
+    font-size: 13px;
+    color: var(--faint);
+}
+
+.hf-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hf-tap,
+    .hf-icon {
+        transition: none;
+    }
+
+    .hf.is-slapped .hf-icon {
+        animation: none;
+    }
+}

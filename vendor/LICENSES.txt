@@ -1,0 +1,3 @@
+canvas-confetti 1.9.4 - confetti.min.js
+  ISC License, Copyright (c) 2020, Kiril Vatev
+  https://github.com/catdad/canvas-confetti

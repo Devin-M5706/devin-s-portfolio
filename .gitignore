@@ -39,3 +39,6 @@ build
 
 # Resume kept out of the repo (has personal contact info)
 *.pdf
+
+# Abacus admin key for the high five counter
+.abacus-admin.json
