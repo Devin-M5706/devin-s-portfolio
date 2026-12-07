@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devin Myers</title>
+    <meta name="description" content="Devin Myers. Computer engineering at Penn State. Experience, projects, and what I'm up to.">
+    <link rel="icon" type="image/jpeg" href="me.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container">
+
+    <header class="title">
+        <a class="name" href="/">Devin Myers</a>
+        <a class="extra" href="DevinMyers_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="extra" href="https://github.com/Devin-M5706" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="extra" href="https://www.linkedin.com/in/devinmyerscodes/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="extra" href="mailto:Dmyers5706@gmail.com">Email</a>
+    </header>
+
+    <div class="layout">
+    <div class="main">
+
+        <p class="intro">Hi! I study computer engineering at Penn State (mechatronics minor, class of '28). I co-founded <a href="https://www.handsforhearts.health/" target="_blank" rel="noopener noreferrer">HandsForHearts</a>: an Apple Watch catches cardiac arrest and gets trained responders moving in under 30 seconds. Most weekends I'm at a hackathon, and so far that's meant Top 10 in North America at the Google Solution Challenge plus wins at Datadog NYC, LA Hacks, and HackPrinceton. I also taught Minecraft redstone to read handwritten digits.</p>
+
+        <!-- ───────── Experience ───────── -->
+        <section id="experience">
+            <h1>Experience</h1>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">HandsForHearts</span>
+                    <span class="when">Jan 2025 &ndash; Sep 2026</span>
+                </div>
+                <div class="exp-role">Co-Founder &amp; Technical Lead (Embedded Systems Software) &middot; New Haven, CT (Hybrid)</div>
+                <ul class="role-list">
+                    <li>Built a live responder network for cardiac arrest, where survival odds drop about 10% for every minute without CPR: an Apple Watch detects the event and dispatches nearby trained responders in real time</li>
+                    <li>Owned the full technical stack: on-device detection on Apple Watch, the responder dispatch and alerting system, and the backend connecting detection to real-world dispatch</li>
+                    <li>Cut cardiac-arrest detection latency to under 90 seconds with an on-device Core ML and Swift inference pipeline on Apple Watch</li>
+                    <li>Cut emergency dispatch time from roughly 5 minutes to under 30 seconds by integrating APNs Critical Alerts with automated 911 escalation</li>
+                    <li>Sustained 99%+ background uptime on battery-constrained hardware by tuning the watchOS sensor-sampling loop and HealthKit query cadence</li>
+                    <li>Started at Y-Hack (Yale), presented the MVP at Yale University, and secured backing from the Origin Foundation</li>
+                </ul>
+                <div class="links"><a href="https://www.handsforhearts.health/" target="_blank" rel="noopener noreferrer">site</a><a href="https://github.com/Devin-M5706/Y-Hack26" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">High Speed Off-Road Autonomous Vehicle (HAOV), Penn State</span>
+                    <span class="when">May 2024 &ndash; Jun 2025</span>
+                </div>
+                <div class="exp-role">Research Assistant &middot; State College, PA</div>
+                <ul class="role-list">
+                    <li>Integrated LiDAR, IMU, and camera streams into a single ROS2 message pipeline on NVIDIA Jetson, holding 40&ndash;60 Hz end to end for real-time obstacle avoidance at highway-relevant speeds</li>
+                    <li>Held trajectory error under 12% at 3&ndash;5 m/s across 6+ terrain profiles by implementing Iterative Learning Control and Robust Control in C++ and Python</li>
+                    <li>Worked across the hardware stack: NVIDIA Jetson, LiDAR, Teensy, and Arduino</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ───────── Projects ───────── -->
+        <section id="projects">
+            <h1>Projects</h1>
+
+            <h2>hackathons</h2>
+
+            <div class="item">
+                <h3>ClaudeDJ</h3>
+                <div class="meta">UC Berkeley AI Hackathon 2026</div>
+                <div class="tags"><span>Claude Code SDK</span><span>MCP</span><span>Redis</span><span>CLAP</span><span>Deepgram</span><span>Python</span></div>
+                <ul class="role-list">
+                    <li>Built an autonomous DJ agent on the Claude Code SDK and a custom MCP server that reads live listener reactions through computer vision and picks tracks with Redis vector search over CLAP audio embeddings</li>
+                    <li>Kept playback stall-free during inference by splitting a deterministic executor for fades, swaps, and fallbacks at exact track boundaries from the model planning transitions ahead</li>
+                    <li>Reposted by Deepgram and freeCodeCamp</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Rethread</h3>
+                <div class="meta">Top 10 North America, Google Solution Challenge 2026; 1st Place Climate Track, GDG Solution Challenge</div>
+                <div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>GCP</span><span>Gemini 2.5 Flash</span><span>Cloud Vision</span><span>BigQuery</span><span>Google Places</span><span>Firebase</span></div>
+                <ul class="role-list">
+                    <li>Placed Top 10 in North America and presented the build to Google engineers at Google HQ. Covered by Penn State News</li>
+                    <li>App reads a clothing care label and tells you where to repair, resell, or donate the garment, with its environmental impact</li>
+                    <li>Built the garment scanning path end to end, chaining Cloud Vision label detection into a Gemini sustainability-scoring call and persisting results to BigQuery, returning a full material breakdown in under 6 seconds</li>
+                    <li>Collapsed four sequential Gemini calls into one multimodal request with an enforced schema, so identification, dye scoring, landfill impact, and resale price always describe the same garment</li>
+                    <li>Kept water and CO<sub>2</sub> numbers off the model entirely, computing them from a 17-fiber LCA lookup table so results stay reproducible</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Lumos.health</h3>
+                <div class="meta">2x Track Winner, HackPrinceton 2025</div>
+                <div class="tags"><span>Claude Haiku 4.5</span><span>Dedalus VM Swarm</span><span>React</span><span>Three.js</span></div>
+                <ul class="role-list">
+                    <li>Won Best Use of Dedalus VM Swarm and Sonar Track runner-up with an AI noma triage tool that turns one smartphone photo into a triage decision, clinical note, and clinic referral in 8&ndash;12 seconds</li>
+                    <li>Coordinated 4 agent VMs running Claude Haiku 4.5 through one shared message contract: WHO-criteria image staging, clinical-note generation, localized referral routing, and haversine outbreak clustering with automated alerts</li>
+                    <li>Designed the pipeline so a failure in one stage degraded the result instead of dropping the case</li>
+                </ul>
+                <div class="links"><a href="https://github.com/Devin-M5706/HackPrinceton26" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Pixel Truth</h3>
+                <div class="meta">Winner, ROBLOX Civility Challenge, LA Hacks 2026</div>
+                <div class="tags"><span>Roblox Studio</span><span>Luau</span><span>Game Design</span></div>
+                <ul class="role-list">
+                    <li>Won the ROBLOX Civility Challenge by shipping a playable media-literacy game in under 36 hours</li>
+                    <li>Engineered server-authoritative dialogue and trust-scoring systems in Luau, syncing a real-time City Trust metric across client and server so scores could not be tampered with client-side</li>
+                </ul>
+                <div class="links"><a href="https://www.psu.edu/news/engineering/story/engineering-undergrads-win-award-roblox-media-literacy-game-la-hacks" target="_blank" rel="noopener noreferrer">penn state news</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Is It Done Yet</h3>
+                <div class="meta">Hack the North 2026, University of Waterloo</div>
+                <div class="tags"><span>Meta Quest 3S</span><span>Mixed Reality</span></div>
+                <ul class="role-list">
+                    <li>Built a mixed reality cooking coach on Meta Quest 3S with a 4-person team</li>
+                </ul>
+                <div class="links"><a href="https://github.com/Devin-M5706/Is-It-Done-Yet-" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Outta Time</h3>
+                <div class="meta">GMTK Game Jam 2026</div>
+                <div class="tags"><span>Unreal Engine 5</span><span>C++</span></div>
+                <ul class="role-list">
+                    <li>Sole programmer on a 3-person team shipping a UE5 bullet-hell game within the jam window</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Winner, Datadog NYC Agentic Hackathon</h3>
+                <div class="meta">2026</div>
+                <ul class="role-list">
+                    <li>Won Datadog&rsquo;s agentic hackathon at Datadog NYC</li>
+                </ul>
+            </div>
+
+            <h2>personal &amp; open source</h2>
+
+            <div class="item">
+                <h3>Storedog A/B Traffic Split</h3>
+                <div class="meta">Datadog DASH 2026, ongoing</div>
+                <div class="tags"><span>Docker</span><span>nginx</span><span>Python</span><span>Java</span><span>Datadog APM</span></div>
+                <ul class="role-list">
+                    <li>Replaced Storedog&rsquo;s Java ads service with a Python one under live traffic in Datadog&rsquo;s Dockerized demo store (about 10 services with failures built in on purpose)</li>
+                    <li>Ran both services side by side behind an nginx split that sent a set percentage of banner requests to Python, then compared the two in Datadog while the same traffic hit both. Same endpoints, port, and failure modes; different runtime</li>
+                    <li>Started at DASH as a Builder and kept going after the conference</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Nook</h3>
+                <div class="tags"><span>macOS</span><span>Datadog APM</span></div>
+                <ul class="role-list">
+                    <li>Built a free, open-source macOS Dynamic Island / notch app with Spotify controls through the native macOS Spotify integration (no API), as a free alternative to paid apps like Alcove</li>
+                    <li>Instrumented with Datadog traces and APM</li>
+                </ul>
+                <div class="links"><a href="https://github.com/Devin-M5706/nook" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Bamboo</h3>
+                <div class="tags"><span>CLI</span></div>
+                <ul class="role-list">
+                    <li>Built a job-ledger CLI to track internship applications; used it to run a search that reached interview pipelines at Datadog, IBM, D. E. Shaw, Amazon, Riot Games, and Stripe</li>
+                </ul>
+                <div class="links"><a href="https://github.com/Devin-M5706/bamboo" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Local Trace Capture CLI</h3>
+                <div class="meta">in progress</div>
+                <div class="tags"><span>Observability</span><span>CLI</span></div>
+                <ul class="role-list">
+                    <li>Building a CLI for capturing traces locally, in the same shape as Datadog&rsquo;s Lapdog</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Datadog Open Source Contributions</h3>
+                <div class="tags"><span>Logging</span><span>APM</span></div>
+                <ul class="role-list">
+                    <li>Contributed to Datadog open source logging; automated logging and APM workflows with Datadog tooling</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <h3>Minecraft Neural Network</h3>
+                <div class="tags"><span>Python</span><span>NumPy</span><span>Neural Networks</span><span>Algorithm Design</span></div>
+                <ul class="role-list">
+                    <li>Hit 83% MNIST accuracy with no ML libraries and no mods, implementing a full network (784 inputs, 10-node hidden layer, 10 outputs) in Minecraft redstone</li>
+                    <li>Hand-derived and hand-placed the forward pass as physical circuitry, building matrix multiplication and activation functions out of redstone logic</li>
+                    <li>Drew 500K+ LinkedIn impressions and a comment from Yann LeCun, Chief AI Scientist at Meta</li>
+                </ul>
+                <div class="links"><a href="https://github.com/Devin-M5706/MNSIT-NEURAL-NETWORK" target="_blank" rel="noopener noreferrer">source</a></div>
+            </div>
+
+            <div class="item">
+                <h3>Patches&rsquo; Postmates</h3>
+                <div class="meta">in progress</div>
+                <div class="tags"><span>Unreal Engine 5</span><span>C++</span><span>Blueprints</span><span>Perforce</span></div>
+                <ul class="role-list">
+                    <li>Solo food-delivery game starring my cat; built player movement, the delivery/order loop, NPC AI, UI/HUD, and a custom visual look in C++ and Blueprints, versioned in Perforce</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ───────── Leadership ───────── -->
+        <section id="leadership">
+            <h1>Leadership &amp; Involvement</h1>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">National Society of Black Engineers (NSBE), Penn State</span>
+                    <span class="when">Aug 2024 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Technical Committee Member &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li>Run the Penn State NSBE chapter website and manage the team of engineers who build it</li>
+                    <li>Build and maintain the site, including the API endpoints behind it</li>
+                    <li>Set up the CI/CD pipeline and automated workflows for routine site updates</li>
+                    <li>Scope work in GitHub issues and split it across the team; review the team&rsquo;s PRs and hold the codebase to best practices</li>
+                    <li>Keep the site current with photos from chapter events</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">PSU Quantum Student Society</span>
+                    <span class="when">Nov 2026 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Treasurer &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li>Run the club budget and plan spending around a trip to a quantum conference</li>
+                    <li>Host speaker events with guests from NVIDIA, Columbia University, the University of Miami, and other schools and companies</li>
+                    <li>Work with event sponsors and network with other quantum chapters through the Quantum Coalition</li>
+                    <li>Help manage the team and e-board for a club teaching quantum and classical computing from the science side, from superposition to the materials science behind qubits</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">ACM Penn State</span>
+                    <span class="when">Sep 2026 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Quantum Committee Member &middot; University Park, PA</div>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">MICS by ColorStack, Penn State</span>
+                    <span class="when">Apr 2024 &ndash; Aug 2026</span>
+                </div>
+                <div class="exp-role">Co-Communications Director &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li>Ran requirements gathering and scheduling with 8+ corporate sponsors, then connected 120+ students to internships and industry events through those sessions</li>
+                    <li>Grew cross-platform reach 45% for a 300-member chapter</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">ColorStack Fellow</span>
+                    <span class="when">Aug 2025 &ndash; Present</span>
+                </div>
+                <ul class="role-list">
+                    <li>Selected as 1 of 250 Fellows from 3,000+ applicants for technical excellence, community leadership, and commitment to diversifying computer science</li>
+                    <li>Completed 15 mock interviews inside a nationwide network of Black and Latinx technologists; interview prep, career development, and peer mentorship</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">Builder&rsquo;s Collective at Penn State</span>
+                    <span class="when">Apr 2026 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Builder &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li>Compete at hackathons including Hack the North, LA Hacks, HackPrinceton, UC Berkeley AI Hackathon, and the NYC Agentic Hackathon at Datadog</li>
+                    <li>Build and ship functional projects end to end within 24&ndash;48 hour windows</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">FIRST Robotics</span>
+                    <span class="when">Oct 2025 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Mentor &middot; Chesapeake, VA (Remote)</div>
+                <ul class="role-list">
+                    <li>Mentor high school students in control systems, vision processing, and autonomous development across Python, Java, and C++</li>
+                    <li>Teach circuit design, wiring, and field diagnostics; work with the team on a TensorFlow Lite CV pipeline and PLC electrical troubleshooting</li>
+                    <li>Coach match strategy and train drivers to make data-driven calls under pressure</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">FIRST Robotics Competition</span>
+                    <span class="when">2022 &ndash; 2024</span>
+                </div>
+                <div class="exp-role">Team Founder; Penn State RI3D Programming Lead &middot; Richmond, VA</div>
+                <ul class="role-list">
+                    <li>Founded an FRC team from zero in high school and led it to a top-20 global finish at the FIRST World Championship across two seasons</li>
+                    <li>Architected the full robot software stack in Java (WPILib, Phoenix 6) and published it as an open reference reaching 500+ FIRST teams</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">TikTok &amp; LinkedIn</span>
+                    <span class="when">Apr 2025 &ndash; Present</span>
+                </div>
+                <div class="exp-role">Content Creator</div>
+                <ul class="role-list">
+                    <li>Post daily computer engineering advice plus study and career resources for a growing student audience</li>
+                    <li>Collaborate with other creators and share wins and failures openly to build an authentic following</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">Society of Hispanic Professional Engineers (SHPE), Penn State</span>
+                </div>
+                <div class="exp-role">Member</div>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">Varsity Football (High School)</span>
+                </div>
+                <div class="exp-role">Team Captain, Linebacker</div>
+            </div>
+        </section>
+
+        <!-- ───────── Education ───────── -->
+        <section id="education">
+            <h1>Education</h1>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">The Pennsylvania State University</span>
+                    <span class="when">Aug 2024 &ndash; May 2028 (Expected)</span>
+                </div>
+                <div class="exp-role">B.S. Computer Engineering, Minor in Mechatronics &middot; GPA: 3.5 &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li><strong>Coursework:</strong> Data Structures &amp; Algorithms, AI Fundamentals, Object-Oriented Programming, Differential Equations, Digital Design (CMPEN 270), Multivariable Calculus (MATH 231)</li>
+                    <li><strong>Certifications:</strong> Datadog Backend Engineering, DASH 2026 Storedog Workshop (APM tracing, distributed debugging), CodePath Technical Interview Prep (TIP)</li>
+                    <li>First-generation college student</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">MIT OpenCourseWare &amp; MIT RAISE</span>
+                    <span class="when">Self-Directed</span>
+                </div>
+                <div class="exp-role">Cambridge, MA</div>
+                <ul class="role-list">
+                    <li>6.033 Computer Systems, 6.036 Intro to ML, 6.004 Computation Structures, 18.06 Linear Algebra</li>
+                    <li>Responsible AI (RAISE)</li>
+                </ul>
+            </div>
+
+            <div class="exp">
+                <div class="exp-head">
+                    <span class="exp-org">Harvard CS50x</span>
+                    <span class="when">Online</span>
+                </div>
+                <div class="exp-role">Introduction to Computer Science</div>
+            </div>
+        </section>
+
+        <!-- ───────── Awards ───────── -->
+        <section id="awards">
+            <h1>Awards &amp; Honors</h1>
+            <ul class="plain">
+                <li>Top 10 North America, Google Solution Challenge 2026 (Rethread); presented at Google HQ</li>
+                <li>1st Place Climate Track, GDG Solution Challenge (Rethread)</li>
+                <li>Winner, Datadog NYC Agentic Hackathon (2026)</li>
+                <li>Winner, ROBLOX Civility Challenge, LA Hacks 2026 (Pixel Truth)</li>
+                <li>Best Use of Dedalus VM Swarm &amp; Sonar Track Runner-Up, HackPrinceton 2025 (Lumos.health)</li>
+                <li>ColorStack Fellow (1 of 250 from 3,000+ applicants)</li>
+                <li>Origin Foundation backing (HandsForHearts)</li>
+                <li>Top-20 global finish, FIRST Robotics World Championship</li>
+            </ul>
+
+            <h2>conferences &amp; events</h2>
+            <ul class="plain">
+                <li>Datadog DASH 2026 (Builder) and Datadog NYC office visit</li>
+                <li>AfroTech</li>
+                <li>NYC Tech Week</li>
+                <li>Activision Press Play Early Careers</li>
+                <li>Riot Games LA office visit</li>
+                <li>Hack the North 2026 &middot; LA Hacks 2026 &middot; HackPrinceton 2025 &middot; UC Berkeley AI Hackathon 2026</li>
+            </ul>
+        </section>
+
+        <!-- ───────── Skills ───────── -->
+        <section id="skills">
+            <h1>Technical Skills</h1>
+            <ul class="plain">
+                <li><strong>Languages:</strong> Swift, Python, C++, Java, JavaScript, TypeScript, HTML, SQL, Luau, C#, C, Go, Bash</li>
+                <li><strong>AI/ML:</strong> PyTorch, TensorFlow, TensorFlow Lite, scikit-learn, Core ML, NumPy, RAG, OCR, LangChain, MCP, Claude Code SDK, Gemini, AI Agents, Computer Vision</li>
+                <li><strong>Backend &amp; Cloud:</strong> Node.js, Express, Flask, REST APIs, Next.js, PostgreSQL, MongoDB, Redis, Firebase, GCP (Cloud Vision, BigQuery), AWS, Docker, nginx, CI/CD, Linux</li>
+                <li><strong>Observability:</strong> Datadog (APM, distributed tracing, logs)</li>
+                <li><strong>Embedded &amp; Robotics:</strong> ROS2, NVIDIA Jetson, LiDAR, Arduino, Teensy, watchOS, HealthKit, APNs, WPILib, Phoenix 6, PLCs</li>
+                <li><strong>Frontend, Games &amp; XR:</strong> React, Three.js, Unreal Engine 5 (C++, Blueprints), Roblox Studio, Meta Quest</li>
+                <li><strong>Tools:</strong> Git, GitHub, Perforce</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- ───────── Latest News ───────── -->
+    <aside class="news-col">
+        <h1>Latest News</h1>
+        <ul class="news">
+            <li>
+                <span class="when">Nov 2026</span>
+                <span>Became treasurer of the <strong>PSU Quantum Student Society</strong>. Speaker events with guests from NVIDIA, Columbia, and the University of Miami.</span>
+            </li>
+            <li>
+                <span class="when">Sep 2026</span>
+                <span>Joined the quantum committee at <strong>ACM Penn State</strong>.</span>
+            </li>
+            <li class="featured">
+                <span class="when">Apr 2026</span>
+                <span>Won the ROBLOX Civility Challenge at <strong>LA Hacks</strong> with Pixel Truth, then toured <strong>Riot Games</strong> HQ. <a href="https://www.linkedin.com/posts/devinmyerscodes_i-almost-missed-my-flight-to-la-but-ugcPost-7455344002633134080-Jlm0/" target="_blank" rel="noopener noreferrer">post</a> &middot; <a href="https://www.psu.edu/news/engineering/story/engineering-undergrads-win-award-roblox-media-literacy-game-la-hacks" target="_blank" rel="noopener noreferrer">penn state news</a></span>
+            </li>
+            <li>
+                <span class="when">Apr 2026</span>
+                <span>Joined the <strong>Builder&rsquo;s Collective</strong> at Penn State.</span>
+            </li>
+            <li class="featured">
+                <span class="when">2026</span>
+                <span>Rethread placed <strong>Top 10 in North America</strong> in the Google Solution Challenge. Presented it to Google engineers at Google HQ.</span>
+            </li>
+            <li class="featured">
+                <span class="when">2026</span>
+                <span>Won the <strong>Datadog NYC Agentic Hackathon</strong>.</span>
+            </li>
+            <li>
+                <span class="when">2026</span>
+                <span>At <strong>Datadog DASH</strong> as a Builder. Swapped Storedog&rsquo;s Java ads service for a Python one under live traffic and kept going after the conference.</span>
+            </li>
+            <li>
+                <span class="when">2026</span>
+                <span>Built ClaudeDJ at the <strong>UC Berkeley AI Hackathon</strong>. Reposted by Deepgram and freeCodeCamp.</span>
+            </li>
+            <li>
+                <span class="when">2026</span>
+                <span>Built a mixed reality cooking coach at <strong>Hack the North</strong>, and a UE5 bullet-hell for the GMTK Game Jam.</span>
+            </li>
+            <li>
+                <span class="when">Oct 2025</span>
+                <span>Started mentoring a <strong>FIRST Robotics</strong> team in Chesapeake, VA.</span>
+            </li>
+            <li class="featured">
+                <span class="when">Aug 2025</span>
+                <span>Selected as a <strong>ColorStack Fellow</strong>, 1 of 250 from 3,000+ applicants.</span>
+            </li>
+            <li>
+                <span class="when">2025</span>
+                <span>Lumos.health took Best Use of Dedalus VM Swarm and Sonar Track runner-up at <strong>HackPrinceton</strong>.</span>
+            </li>
+            <li>
+                <span class="when">2025</span>
+                <span>The Minecraft neural network post passed 500K impressions and got a comment from <strong>Yann LeCun</strong>.</span>
+            </li>
+            <li>
+                <span class="when">Jan 2025</span>
+                <span>Started <strong>HandsForHearts</strong> at Y-Hack. Later backed by the Origin Foundation.</span>
+            </li>
+        </ul>
+    </aside>
+    </div>
+
+    <footer class="site-footer">
+        <div>
+            Devin Myers<br>
+            Computer Engineering, Penn State
+        </div>
+        <div>
+            <a href="https://github.com/Devin-M5706" target="_blank" rel="noopener noreferrer">github.com/Devin-M5706</a><br>
+            <a href="https://www.linkedin.com/in/devinmyerscodes/" target="_blank" rel="noopener noreferrer">linkedin.com/in/devinmyerscodes</a><br>
+            <a href="mailto:Dmyers5706@gmail.com">Dmyers5706@gmail.com</a>
+        </div>
+    </footer>
+
+</main>
+</body>
+</html>
