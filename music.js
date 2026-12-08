@@ -9,7 +9,7 @@
     const VIDEO = 'zZRfaa7v7gg';
     const START = 0; // from the beginning
     const KEY = 'musicOn';
-    const TIME_KEY = 'musicTime';
+    const TIME_KEY = 'musicTimeV2'; // renamed so old saved positions (from the 20:14 start) are ignored
 
     const button = document.createElement('button');
     button.className = 'music-toggle';
