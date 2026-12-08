@@ -156,7 +156,7 @@ h2 {
     opacity: 0.8;
 }
 
-.news-col > h1:first-child {
+.news-col > h1:first-of-type {
     margin-top: 0;
 }
 
@@ -401,7 +401,7 @@ h2 {
         gap: 0;
     }
 
-    .news-col > h1:first-child {
+    .news-col > h1:first-of-type {
         margin-top: 2.6rem;
     }
 }
@@ -787,19 +787,21 @@ a:focus-visible {
     }
 }
 
-/* ---- dithered rubik's cube on the homepage ---- */
+/* ---- dithered rubik's cube: small, top of the latest news column ---- */
 
 .cube-art {
     display: block;
     width: 100%;
-    height: 300px;
-    margin: 1.5rem 0 0.5rem;
+    height: 170px;
+    margin: -1.5rem 0 1.25rem;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1080px) {
     .cube-art {
-        height: 240px;
+        max-width: 320px;
+        height: 150px;
+        margin: 2.6rem 0 0;
     }
 }

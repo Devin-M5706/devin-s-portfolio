@@ -8,7 +8,7 @@
     const canvas = document.getElementById('cube');
     if (!canvas || !canvas.getContext) return;
 
-    const DOT = 1.25; // CSS pixels per dither dot
+    const DOT = 1; // CSS pixels per dither dot
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Ink color comes from the page so it always matches the text.
@@ -120,8 +120,8 @@
         const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
         const turning = move ? rotAxis[move.axis](move.dir * eased * Math.PI / 2) : I;
 
-        const cx = W / 2, cy = H * 0.43;
-        const scale = Math.min(W, H) * 0.118;
+        const cx = W / 2, cy = H * 0.42;
+        const scale = Math.min(W, H) * 0.16;
         const camera = 9;
         const project = (p) => {
             const k = camera / (camera - p[2]);
@@ -158,8 +158,8 @@
         bctx.fillRect(0, 0, W, H);
 
         // Halftone floor: a soft pool of light under the cube.
-        const fy = cy + scale * 2.9;
-        const g = bctx.createRadialGradient(cx, fy, 0, cx, fy, scale * 5);
+        const fy = cy + scale * 2.6;
+        const g = bctx.createRadialGradient(cx, fy, 0, cx, fy, scale * 4.2);
         g.addColorStop(0, 'rgba(255,255,255,0.3)');
         g.addColorStop(0.5, 'rgba(255,255,255,0.09)');
         g.addColorStop(1, 'rgba(255,255,255,0)');
