@@ -805,3 +805,9 @@ a:focus-visible {
         margin: 2.6rem 0 0;
     }
 }
+
+@media (max-width: 600px) {
+    .cube-art {
+        display: none;
+    }
+}
