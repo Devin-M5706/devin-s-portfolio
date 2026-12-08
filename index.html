@@ -190,80 +190,121 @@
 
             <h2>personal &amp; open source</h2>
 
-            <div class="item">
-                <h3>Storedog A/B Traffic Split</h3>
-                <div class="meta">Datadog DASH 2026, ongoing</div>
-                <div class="tags"><span>Docker</span><span>nginx</span><span>Python</span><span>Java</span><span>Datadog APM</span></div>
-                <ul class="role-list">
-                    <li>Replaced Storedog&rsquo;s Java ads service with a Python one under live traffic in Datadog&rsquo;s Dockerized demo store (about 10 services with failures built in on purpose)</li>
-                    <li>Ran both services side by side behind an nginx split that sent a set percentage of banner requests to Python, then compared the two in Datadog while the same traffic hit both. Same endpoints, port, and failure modes; different runtime</li>
-                    <li>Started at DASH as a Builder and kept going after the conference</li>
-                </ul>
+            <div class="item item--logo">
+                <img class="exp-logo" src="logos/datadog.png" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>Storedog A/B Traffic Split</h3>
+                    <div class="meta">Datadog DASH 2026, ongoing</div>
+                    <div class="tags"><span>Docker</span><span>nginx</span><span>Python</span><span>Java</span><span>Datadog APM</span></div>
+                    <ul class="role-list">
+                        <li>Replaced Storedog&rsquo;s Java ads service with a Python one under live traffic in Datadog&rsquo;s Dockerized demo store (about 10 services with failures built in on purpose)</li>
+                        <li>Ran both services side by side behind an nginx split that sent a set percentage of banner requests to Python, then compared the two in Datadog while the same traffic hit both. Same endpoints, port, and failure modes; different runtime</li>
+                        <li>Started at DASH as a Builder and kept going after the conference</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Nook</h3>
-                <div class="tags"><span>macOS</span><span>Datadog APM</span></div>
-                <ul class="role-list">
-                    <li>Built a free, open-source macOS Dynamic Island / notch app with Spotify controls through the native macOS Spotify integration (no API), as a free alternative to paid apps like Alcove</li>
-                    <li>Instrumented with Datadog traces and APM</li>
-                </ul>
-                <div class="links"><a href="https://github.com/Devin-M5706/nook" target="_blank" rel="noopener noreferrer">source</a></div>
+            <div class="item item--logo">
+                <img class="exp-logo" src="logos/jane-street.png" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>Jane Street Puzzles</h3>
+                    <div class="meta">11x solver</div>
+                    <div class="tags"><span>Math</span><span>Logic</span><span>Probability</span></div>
+                    <ul class="role-list">
+                        <li>Solved Jane Street&rsquo;s monthly puzzle 11 times. They post one hard math or logic problem a month and list everyone who gets it right</li>
+                    </ul>
+                    <div class="links"><a href="https://www.janestreet.com/puzzles/" target="_blank" rel="noopener noreferrer">puzzles</a></div>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Bamboo</h3>
-                <div class="tags"><span>CLI</span></div>
-                <ul class="role-list">
-                    <li>Built a job-ledger CLI to track internship applications; used it to run a search that reached interview pipelines at Datadog, IBM, D. E. Shaw, Amazon, Riot Games, and Stripe</li>
-                </ul>
-                <div class="links"><a href="https://github.com/Devin-M5706/bamboo" target="_blank" rel="noopener noreferrer">source</a></div>
+            <div class="item item--logo">
+                <span class="exp-logo exp-logo--text">NOOK</span>
+                <div class="exp-body">
+                    <h3>Nook</h3>
+                    <div class="meta">Open source macOS app</div>
+                    <div class="tags"><span>macOS</span><span>Datadog APM</span></div>
+                    <ul class="role-list">
+                        <li>Built a free, open-source macOS Dynamic Island / notch app with Spotify controls through the native macOS Spotify integration (no API), as a free alternative to paid apps like Alcove</li>
+                        <li>Instrumented with Datadog traces and APM</li>
+                    </ul>
+                    <div class="links"><a href="https://github.com/Devin-M5706/nook" target="_blank" rel="noopener noreferrer">source</a></div>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Local Trace Capture CLI</h3>
-                <div class="meta">in progress</div>
-                <div class="tags"><span>Observability</span><span>CLI</span></div>
-                <ul class="role-list">
-                    <li>Building a CLI for capturing traces locally, in the same shape as Datadog&rsquo;s Lapdog</li>
-                </ul>
+            <div class="item item--logo">
+                <span class="exp-logo exp-logo--text">BAM</span>
+                <div class="exp-body">
+                    <h3>Bamboo</h3>
+                    <div class="meta">Open source CLI</div>
+                    <div class="tags"><span>CLI</span></div>
+                    <ul class="role-list">
+                        <li>Built a job-ledger CLI to track internship applications; used it to run a search that reached interview pipelines at Datadog, IBM, D. E. Shaw, Amazon, Riot Games, and Stripe</li>
+                    </ul>
+                    <div class="links"><a href="https://github.com/Devin-M5706/bamboo" target="_blank" rel="noopener noreferrer">source</a></div>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Datadog Open Source Contributions</h3>
-                <div class="tags"><span>Logging</span><span>APM</span></div>
-                <ul class="role-list">
-                    <li>Contributed to Datadog open source logging; automated logging and APM workflows with Datadog tooling</li>
-                </ul>
+            <div class="item item--logo">
+                <img class="exp-logo" src="logos/datadog.png" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>Local Trace Capture CLI</h3>
+                    <div class="meta">in progress</div>
+                    <div class="tags"><span>Observability</span><span>CLI</span></div>
+                    <ul class="role-list">
+                        <li>Building a CLI for capturing traces locally, in the same shape as Datadog&rsquo;s Lapdog</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Minecraft Neural Network</h3>
-                <div class="tags"><span>Python</span><span>NumPy</span><span>Neural Networks</span><span>Algorithm Design</span></div>
-                <ul class="role-list">
-                    <li>Hit 83% MNIST accuracy with no ML libraries and no mods, implementing a full network (784 inputs, 10-node hidden layer, 10 outputs) in Minecraft redstone</li>
-                    <li>Hand-derived and hand-placed the forward pass as physical circuitry, building matrix multiplication and activation functions out of redstone logic</li>
-                    <li>Drew 500K+ LinkedIn impressions and a comment from Yann LeCun, Chief AI Scientist at Meta</li>
-                </ul>
-                <div class="links"><a href="https://github.com/Devin-M5706/MNSIT-NEURAL-NETWORK" target="_blank" rel="noopener noreferrer">source</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7314837008021950464/" target="_blank" rel="noopener noreferrer">post</a></div>
+            <div class="item item--logo">
+                <img class="exp-logo" src="logos/datadog.png" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>Datadog Open Source Contributions</h3>
+                    <div class="meta">Open source</div>
+                    <div class="tags"><span>Logging</span><span>APM</span></div>
+                    <ul class="role-list">
+                        <li>Contributed to Datadog open source logging; automated logging and APM workflows with Datadog tooling</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>DRIVU</h3>
-                <div class="meta">1st Place, MICS by ColorStack Penn State Project Presentation (2025)</div>
-                <ul class="role-list">
-                    <li>Full-stack rideshare platform connecting Penn State students, built to cut travel costs and make getting around campus easier for international and domestic students</li>
-                </ul>
-                <div class="links"><a href="https://github.com/Devin-M5706/RIDE-SHARE-PSU" target="_blank" rel="noopener noreferrer">source</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7322085872630194176/" target="_blank" rel="noopener noreferrer">post</a></div>
+            <div class="item item--logo">
+                <span class="exp-logo exp-logo--text">MC</span>
+                <div class="exp-body">
+                    <h3>Minecraft Neural Network</h3>
+                    <div class="meta">Personal project, 2025</div>
+                    <div class="tags"><span>Python</span><span>NumPy</span><span>Neural Networks</span><span>Algorithm Design</span></div>
+                    <ul class="role-list">
+                        <li>Hit 83% MNIST accuracy with no ML libraries and no mods, implementing a full network (784 inputs, 10-node hidden layer, 10 outputs) in Minecraft redstone</li>
+                        <li>Hand-derived and hand-placed the forward pass as physical circuitry, building matrix multiplication and activation functions out of redstone logic</li>
+                        <li>Drew 500K+ LinkedIn impressions and a comment from Yann LeCun, Chief AI Scientist at Meta</li>
+                    </ul>
+                    <div class="links"><a href="https://github.com/Devin-M5706/MNSIT-NEURAL-NETWORK" target="_blank" rel="noopener noreferrer">source</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7314837008021950464/" target="_blank" rel="noopener noreferrer">post</a></div>
+                </div>
             </div>
 
-            <div class="item">
-                <h3>Patches&rsquo; Postmates</h3>
-                <div class="meta">in progress</div>
-                <div class="tags"><span>Unreal Engine 5</span><span>C++</span><span>Blueprints</span><span>Perforce</span></div>
-                <ul class="role-list">
-                    <li>Solo food-delivery game starring my cat; built player movement, the delivery/order loop, NPC AI, UI/HUD, and a custom visual look in C++ and Blueprints, versioned in Perforce</li>
-                </ul>
+            <div class="item item--logo">
+                <img class="exp-logo" src="logos/mics.png" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>DRIVU</h3>
+                    <div class="meta">1st Place, MICS by ColorStack Penn State Project Presentation (2025)</div>
+                    <ul class="role-list">
+                        <li>Full-stack rideshare platform connecting Penn State students, built to cut travel costs and make getting around campus easier for international and domestic students</li>
+                    </ul>
+                    <div class="links"><a href="https://github.com/Devin-M5706/RIDE-SHARE-PSU" target="_blank" rel="noopener noreferrer">source</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7322085872630194176/" target="_blank" rel="noopener noreferrer">post</a></div>
+                </div>
+            </div>
+
+            <div class="item item--logo">
+                <img class="exp-logo exp-logo--photo" src="photos/my-cat.jpg" alt="" width="40" height="40">
+                <div class="exp-body">
+                    <h3>Patches&rsquo; Postmates</h3>
+                    <div class="meta">in progress</div>
+                    <div class="tags"><span>Unreal Engine 5</span><span>C++</span><span>Blueprints</span><span>Perforce</span></div>
+                    <ul class="role-list">
+                        <li>Solo food-delivery game starring my cat; built player movement, the delivery/order loop, NPC AI, UI/HUD, and a custom visual look in C++ and Blueprints, versioned in Perforce</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -314,6 +355,9 @@
                     <span class="when">Sep 2026 &ndash; Present</span>
                 </div>
                 <div class="exp-role">Quantum Committee Member &middot; University Park, PA</div>
+                <ul class="role-list">
+                    <li>Part of the committee that runs the chapter&rsquo;s quantum computing programming</li>
+                </ul>
             </div>
             </div>
 
@@ -339,6 +383,7 @@
                     <span class="exp-org">ColorStack Fellow</span>
                     <span class="when">Aug 2025 &ndash; Present</span>
                 </div>
+                <div class="exp-role">Fellowship &middot; National</div>
                 <ul class="role-list">
                     <li>Selected as 1 of 250 Fellows from 3,000+ applicants for technical excellence, community leadership, and commitment to diversifying computer science</li>
                     <li>Completed 15 mock interviews inside a nationwide network of Black and Latinx technologists; interview prep, career development, and peer mentorship</li>
@@ -413,6 +458,9 @@
                 <div class="exp-head">
                     <span class="exp-org">Society of Hispanic Professional Engineers (SHPE), Penn State</span>
                 </div>
+                <ul class="role-list">
+                    <li>Member of the Penn State chapter: professional development, networking, and community for Hispanic engineers</li>
+                </ul>
                 <div class="exp-role">Member</div>
             </div>
             </div>
@@ -424,6 +472,9 @@
                     <span class="exp-org">Varsity Football (High School)</span>
                 </div>
                 <div class="exp-role">Team Captain, Linebacker</div>
+                <ul class="role-list">
+                    <li>Captained the varsity team and played linebacker</li>
+                </ul>
             </div>
             </div>
         </section>
@@ -517,6 +568,9 @@
                     <span class="when">Online</span>
                 </div>
                 <div class="exp-role">Introduction to Computer Science</div>
+                <ul class="role-list">
+                    <li>Harvard&rsquo;s intro CS course: C, Python, SQL, data structures, algorithms, and web basics</li>
+                </ul>
             </div>
             </div>
         </section>

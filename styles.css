@@ -183,6 +183,10 @@ h2 {
     letter-spacing: 0.02em;
 }
 
+.exp-logo--photo {
+    object-fit: cover;
+}
+
 .exp-body {
     min-width: 0;
 }
