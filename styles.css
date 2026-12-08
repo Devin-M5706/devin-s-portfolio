@@ -183,6 +183,11 @@ h2 {
     letter-spacing: 0.02em;
 }
 
+.exp-logo--dark {
+    background: #000;
+    padding: 3px;
+}
+
 .exp-logo--photo {
     object-fit: cover;
 }
