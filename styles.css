@@ -604,25 +604,3 @@ h2 {
         animation: none;
     }
 }
-
-/* certifications: normal bullets, each with a small logo hanging to its left */
-.exp-logo--blank {
-    height: 0;
-    background: none;
-}
-
-.role-list .cert {
-    position: relative;
-}
-
-.cert-logo {
-    position: absolute;
-    /* centered in the 40px logo column: -(1rem gap + 40px) + (40px - 24px) / 2 */
-    left: calc(-1rem - 32px);
-    top: 0.15em;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    background: #fff;
-    border-radius: 4px;
-}
