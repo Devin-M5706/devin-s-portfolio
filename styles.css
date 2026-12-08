@@ -719,3 +719,40 @@ a:focus-visible {
         animation: none;
     }
 }
+
+/* ---- music toggle: small pill, bottom right, on every page ---- */
+
+.music-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    font-size: 13px;
+    color: var(--muted);
+    background: rgba(18, 19, 18, 0.85);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+    color: #c4b5fd;
+    border-color: #a78bfa;
+    outline: none;
+}
+
+.music-toggle.is-on {
+    color: var(--fg);
+}
+
+@media (max-width: 600px) {
+    .music-toggle {
+        right: 0.8rem;
+        bottom: 0.8rem;
+        font-size: 12px;
+    }
+}
