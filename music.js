@@ -7,7 +7,7 @@
 // "on" resumes on the first one.
 (function music() {
     const VIDEO = 'zZRfaa7v7gg';
-    const START = 1214; // 20:14
+    const START = 0; // from the beginning
     const KEY = 'musicOn';
     const TIME_KEY = 'musicTime';
 
