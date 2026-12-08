@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devin Myers</title>
+    <meta name="description" content="Join the room before the idea, kill ideas early, and build the part that can&#x27;t break first.">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../favicon.png">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="container">
+
+    <header class="title">
+        <a class="name" href="/">Devin Myers</a>
+        <a class="extra current" href="../writing.html">Writing</a>
+        <a class="extra" href="../photography.html">Photography</a>
+        <a class="extra" href="../recruiter.html">For Recruiters</a>
+        <a class="extra" href="https://github.com/Devin-M5706" target="_blank" rel="noopener noreferrer">Github</a>
+    </header>
+
+    <article class="article">
+        <p class="article-meta"><a href="../writing.html">back</a><span>Dec 7, 2026</span></p>
+        <h1 class="article-title">How I Pick (and Kill) Hackathon Projects</h1>
+        <p>The best hackathon project I&rsquo;ve been part of started at 2am, and I wasn&rsquo;t even on the team yet.</p>
+        <p>I showed up to the GDG hackathon with no team. The plan was to hang out with friends and take a break from hackathons for once. Around 2am I got bored, walked over to some friends who were grinding on an idea, and asked if they needed another pair of hands. About 10 hours later we won. That project was <a href="https://rethread.studio" target="_blank" rel="noopener noreferrer">Rethread</a>, and it went on to place Top 10 in North America in the Google Solution Challenge and got us a trip to Google HQ.</p>
+        <p>Since then I&rsquo;ve built at TartanHacks, HackPrinceton, LA Hacks, the UC Berkeley AI Hackathon, Hack the North, and a one-day agentic hack in NYC. Some weekends we won. Some we didn&rsquo;t finish. Either way, most of what decided how the weekend went happened before anyone wrote real code.</p>
+        <h2>Join the room, not the idea</h2>
+        <p>I care more about who I&rsquo;m building with than what we start building.</p>
+        <p>At TartanHacks I messaged a Penn State team I&rsquo;d never met through the event site, and they took me in. At GDG I joined at 2am. At Hack the North my team was from all over the world.</p>
+        <p>Ideas get thrown out all the time. The people are what carry you through that.</p>
+        <p><strong>Lesson:</strong> find people first. A good team with a mid idea beats a great idea with nobody to build it.</p>
+        <h2>Kill the idea early</h2>
+        <p>At TartanHacks we started on Fortuna, a prediction market where you bet on real-world outcomes. We had the architecture mapped out and the frontend scaffolded. Then we actually read the BNY track requirements and realized it wasn&rsquo;t the right fit.</p>
+        <p>It hurt, hours in with the clock running. We pivoted anyway. Fortuna became Assisto, a back-office HR tool for PTO: employees and managers request, approve, and see time off, with scheduling conflict detection, coverage checks, and approval workflows. I spent 3am writing PTO accrual logic and edge cases on Red Bull and matcha.</p>
+        <p>It was the best call we made that weekend. It also taught me that enterprise software looks boring from the outside and is deep once you&rsquo;re in it.</p>
+        <p><strong>Lesson:</strong> knowing when to kill an idea matters as much as knowing how to build one. Read the track before you fall in love with anything.</p>
+        <h2>Build the part that can&rsquo;t break first</h2>
+        <p>Demos don&rsquo;t die because a feature is missing. They die because something stalls on stage.</p>
+        <p>At HackPrinceton we built Lumos.health, an AI triage tool for noma: one smartphone photo in, a triage decision, a clinical note, and a referral out in 8 to 12 seconds. Four agent VMs shared one message contract, and we set it up so a failure in one stage made the result worse instead of dropping the case. It won two tracks.</p>
+        <p>ClaudeDJ at Berkeley was the same idea. The model plans transitions ahead, but a plain deterministic executor handles the fades and swaps at exact track boundaries. The smart part is allowed to be slow. The music is not allowed to stop.</p>
+        <p><strong>Lesson:</strong> split the part that has to work every time from the part that gets to be clever, and build the boring part first.</p>
+        <h2>Check your gut against real data</h2>
+        <p>At Hack the North we built Is It Done Yet, a cooking coach on a Meta Quest 3S. It scans your counter, only suggests dishes you can actually make, walks you through each step in AR, and calls out what went wrong. Every action gets logged, so it only calls out mistakes it actually saw.</p>
+        <p>We wrote our list of 16 cooking mistakes from gut feeling. Then we checked it against CaptainCook4D, a dataset of 384 recorded cooking sessions with around 2,400 annotated errors. It lined up almost exactly.</p>
+        <p>We didn&rsquo;t get it fully fleshed out by the deadline. I&rsquo;d still do that weekend again.</p>
+        <p><strong>Lesson:</strong> one quick check against real data turns "trust me" into something people believe. And not finishing is not the same thing as failing.</p>
+        <h2>Make the last screen do something</h2>
+        <p>With Rethread, the point wasn&rsquo;t the environmental impact number. It was what happens after: where to donate, resell, or repair that piece of clothing nearby, and a couple taps to list it on Depop. We wanted doing the right thing to be the path of least resistance.</p>
+        <p><strong>Lesson:</strong> end your demo on an action someone can take, not just a stat.</p>
+        <h2>My checklist for the next one</h2>
+        <ul>
+            <li>Find your people before you find your idea.</li>
+            <li>Read every track&rsquo;s requirements before you commit to anything.</li>
+            <li>Write down the one thing the demo has to do, and build that first.</li>
+            <li>Give the idea a deadline. If it&rsquo;s not working by midnight, pivot.</li>
+            <li>Keep the part that can never fail simple and deterministic.</li>
+            <li>Check one assumption against real data.</li>
+            <li>Post about it after, even if you didn&rsquo;t win.</li>
+        </ul>
+        <p>Most of my best weekends came from a project I didn&rsquo;t start or an idea we threw away halfway. That&rsquo;s the game.</p>
+    </article>
+
+    <footer class="site-footer">
+        <div>
+            Devin Myers<br>
+            Computer Engineering, Penn State
+        </div>
+        <div>
+            <a href="https://github.com/Devin-M5706" target="_blank" rel="noopener noreferrer">github.com/Devin-M5706</a><br>
+            <a href="https://www.linkedin.com/in/devinmyerscodes/" target="_blank" rel="noopener noreferrer">linkedin.com/in/devinmyerscodes</a><br>
+            <a href="mailto:Dmyers5706@gmail.com">Dmyers5706@gmail.com</a>
+        </div>
+    </footer>
+
+</main>
+</body>
+</html>

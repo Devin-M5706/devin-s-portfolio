@@ -631,3 +631,62 @@ h2 {
         animation: none;
     }
 }
+
+/* ---- essays ---- */
+
+.article {
+    max-width: var(--measure);
+}
+
+.article-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 13px;
+    color: var(--faint);
+    margin-bottom: 0.8rem;
+}
+
+.article-meta a {
+    color: var(--muted);
+}
+
+.article-title {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-transform: none;
+    color: var(--fg);
+    margin: 0 0 2rem;
+}
+
+.article-title::before {
+    content: none;
+}
+
+.article h2 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--fg);
+    margin: 2.6rem 0 0.8rem;
+}
+
+.article p,
+.article li {
+    font-size: 16.5px;
+    line-height: 1.75;
+}
+
+.article p {
+    margin-bottom: 1.1rem;
+}
+
+.article ul {
+    margin: 0 0 1.2rem 1.2rem;
+}
+
+.article li {
+    margin-bottom: 0.4rem;
+}
