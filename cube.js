@@ -226,6 +226,10 @@
 
     let visible = true, last = 0;
     function frame(t) {
+        if (!canvas.isConnected) { // page was swapped out (music keeps playing between pages)
+            window.removeEventListener('resize', resize);
+            return;
+        }
         requestAnimationFrame(frame);
         if (!visible || t - last < 33) return; // ~30 fps is plenty
         last = t;

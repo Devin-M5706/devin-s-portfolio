@@ -102,6 +102,87 @@
         on ? play() : stop();
     });
 
+    // While music is on, moving between pages of this site swaps the page in
+    // place instead of reloading it, so the player (and the song) keep going.
+    // With music off, links behave normally.
+    let shownPath = location.pathname;
+    const loaded = new Set([...document.scripts].map((s) => s.src).filter(Boolean));
+
+    function internalLink(e) {
+        if (!on || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+        const a = e.target.closest && e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin) return null;
+        if (!/(\.html?|\/[^.]*)$/.test(url.pathname)) return null; // pages only, not images or files
+        if (url.pathname === location.pathname && url.search === location.search) return null; // same-page anchors
+        return url;
+    }
+
+    async function swapTo(url, push) {
+        const asked = url;
+        let html;
+        try {
+            const res = await fetch(url.href, { credentials: 'same-origin' });
+            if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) throw new Error();
+            html = await res.text();
+            url = new URL(res.url || url.href); // follows clean-URL redirects (writing.html -> /writing)
+            if (url.hash === '' && asked.hash) url.hash = asked.hash;
+        } catch {
+            location.href = url.href;
+            return;
+        }
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        if (push) history.pushState({ swapped: true }, '', url.href);
+        shownPath = url.pathname;
+        document.title = doc.title;
+        const desc = doc.querySelector('meta[name="description"]');
+        const here = document.querySelector('meta[name="description"]');
+        if (desc && here) here.setAttribute('content', desc.getAttribute('content'));
+
+        // Replace everything in <body> except the music button and player.
+        [...document.body.children].forEach((el) => {
+            if (el !== button && el !== box) el.remove();
+        });
+        const scripts = [];
+        [...doc.body.children].forEach((el) => {
+            if (el.tagName === 'SCRIPT') { scripts.push(el); return; }
+            document.body.insertBefore(document.importNode(el, true), button);
+        });
+        // Run the new page's scripts, except ones already loaded (like this one).
+        for (const old of scripts) {
+            const src = old.src ? new URL(old.getAttribute('src'), url.href).href : '';
+            if (src && loaded.has(src) && !/\/(highfive|cube)\.js$/.test(src)) continue;
+            if (/music\.js$/.test(src)) continue;
+            await new Promise((resolve) => {
+                const s = document.createElement('script');
+                if (src) { s.src = src; s.onload = s.onerror = resolve; }
+                else { s.textContent = old.textContent; }
+                document.body.appendChild(s);
+                if (!src) resolve();
+            });
+            if (src) loaded.add(src);
+        }
+        if (url.hash) {
+            const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+            if (target) { target.scrollIntoView({ behavior: 'instant' }); return; }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.addEventListener('click', (e) => {
+        const url = internalLink(e);
+        if (!url) return;
+        e.preventDefault();
+        swapTo(url, true);
+    });
+
+    window.addEventListener('popstate', () => {
+        if (location.pathname === shownPath) return; // just a #anchor on the same page
+        if (on) swapTo(new URL(location.href), false);
+        else location.reload();
+    });
+
     // Saved as on: start with the first interaction anywhere on the page.
     if (on) {
         const resume = (e) => {
