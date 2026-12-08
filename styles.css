@@ -604,3 +604,18 @@ h2 {
         animation: none;
     }
 }
+
+/* certifications: one row per cert, each with its own logo */
+.exp--certs {
+    row-gap: 0.7rem;
+    align-items: center;
+}
+
+.exp-logo--blank {
+    height: 0;
+    background: none;
+}
+
+.exp--certs .exp-head {
+    margin-bottom: -0.2rem;
+}
