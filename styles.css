@@ -690,3 +690,32 @@ h2 {
 .article li {
     margin-bottom: 0.4rem;
 }
+
+/* ---- hover: name and every text link shift through a purple gradient ---- */
+
+:root {
+    --purple-grad: linear-gradient(90deg, #a78bfa, #d8b4fe, #7c3aed, #c084fc, #a78bfa);
+}
+
+a:hover,
+a:focus-visible {
+    background-image: var(--purple-grad);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration-color: #a78bfa;
+    animation: purple-shift 2.4s linear infinite;
+}
+
+@keyframes purple-shift {
+    from { background-position: 0% 50%; }
+    to { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a:hover,
+    a:focus-visible {
+        animation: none;
+    }
+}
