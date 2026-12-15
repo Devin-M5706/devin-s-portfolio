@@ -11,8 +11,8 @@
     const DOT = 1; // CSS pixels per dither dot
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Ink color comes from the canvas's CSS color (white on the teal theme).
-    const ink = getComputedStyle(canvas).color.match(/\d+/g).map(Number);
+    // Ink color comes from the page so it always matches the text.
+    const ink = getComputedStyle(document.body).color.match(/\d+/g).map(Number);
 
     const bayer = [
         0, 32, 8, 40, 2, 34, 10, 42,
