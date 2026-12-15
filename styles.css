@@ -1,10 +1,11 @@
-/* Ink palette: near-black paper, warm off-white type, hairlines for structure. */
+/* Teal palette: soft teal paper, deep teal type, white as the accent. */
 :root {
-    --bg: #121312;
-    --fg: #f0e9dd;
-    --muted: rgba(240, 233, 221, 0.62);
-    --faint: rgba(240, 233, 221, 0.38);
-    --rule: rgba(240, 233, 221, 0.14);
+    --bg: #a8dfe1;
+    --fg: #0d3236;
+    --muted: rgba(13, 50, 54, 0.78);
+    --faint: rgba(13, 50, 54, 0.6);
+    --rule: rgba(13, 50, 54, 0.2);
+    --accent: #ffffff;
     --font: 'Inter', -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --measure: 672px;
     --side: 300px;
@@ -694,7 +695,7 @@ h2 {
 /* ---- hover: name and every text link shift through a purple gradient ---- */
 
 :root {
-    --purple-grad: linear-gradient(90deg, #a78bfa, #d8b4fe, #7c3aed, #c084fc, #a78bfa);
+    --purple-grad: linear-gradient(90deg, #5b21b6, #7c3aed, #4c1d95, #6d28d9, #5b21b6);
 }
 
 a:hover,
@@ -704,7 +705,7 @@ a:focus-visible {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-decoration-color: #a78bfa;
+    text-decoration-color: #6d28d9;
     animation: purple-shift 2.4s linear infinite;
 }
 
@@ -731,7 +732,7 @@ a:focus-visible {
     font: inherit;
     font-size: 13px;
     color: var(--muted);
-    background: rgba(18, 19, 18, 0.85);
+    background: rgba(255, 255, 255, 0.55);
     border: 1px solid var(--rule);
     border-radius: 999px;
     cursor: pointer;
@@ -740,8 +741,8 @@ a:focus-visible {
 
 .music-toggle:hover,
 .music-toggle:focus-visible {
-    color: #c4b5fd;
-    border-color: #a78bfa;
+    color: #5b21b6;
+    border-color: #6d28d9;
     outline: none;
 }
 
@@ -810,4 +811,14 @@ a:focus-visible {
     .cube-art {
         display: none;
     }
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--fg);
+}
+
+/* The cube is drawn in white dots, like the white shapes on the teal reference. */
+.cube-art {
+    color: var(--accent);
 }
